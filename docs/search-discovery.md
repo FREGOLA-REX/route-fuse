@@ -2,9 +2,9 @@
 
 ## 当前判断
 
-仓库已经 public，精确短语搜索仍没有命中。当前仓库很新，外部链接很少，没有独立产品页面、sitemap 或 Search Console property。更名不能保证索引，还会破坏已有链接，所以先保留 `codex-plan-router` slug。
+仓库已经 public。2026-12-30 的 Ego Lite 外部审计显示，Google 精确搜索 `"codex-plan-router"` 仍没有结果，远端 `main` 可见历史落后于当前本地 checkout，Pages workflow 和 sitemap 更新尚未发布。更名不能保证索引，还会破坏已有链接，所以继续保留 `codex-plan-router` slug。
 
-产品名可以继续保留 Codex Plan Router，同时把首页标题和描述扩展为真实能力。建议首屏使用“Local AI CLI routing for Codex, CC Switch, and API failover”这一类自然描述，避免声明尚未实测的 Antigravity 或 Gemini 支持。
+产品名继续保留 Codex Plan Router，首屏定位使用 `Codex Plan failover`、`CC Switch subscription routing` 和 `local Codex recovery`。这些词补充产品名的独特语义，同时避免声明尚未实测的 Antigravity 或 Gemini 支持。当前本地 SEO contract tests 已覆盖 title、canonical、JSON-LD、sitemap 和 robots。
 
 ## 三十天行动
 
