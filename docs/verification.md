@@ -37,6 +37,8 @@ The local two-hop harness `tests/smoke_persistent.py` runs the installed Codex C
 
 The opt-in harness `tests/live_persistent_cc_probe.py` additionally completed one real `gpt-6.3-astra` Plan request through the CC Switch bridge using `model_reasoning_effort="persistent"`, with API routes removed from the temporary Router. The user's native Codex configuration digest remained unchanged. This proves the real Plan path and boundary fix. It does not prove API fallback, natural quota recovery, or a real upstream request body inspection.
 
+A separate real Plan-to-API continuation canary returned the upstream error `Quota exceeded` on the API route. That result is recorded as an API quota condition and is not counted as a Router protocol failure. API fallback remains unaccepted until an authorized API organization with available quota completes the same continuation case.
+
 The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The current source test gate has 19 passing unit tests, and the local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, source audit, and package scan all passed in this batch.
 
 ## What remains unverified
