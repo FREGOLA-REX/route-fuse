@@ -2,9 +2,9 @@
 
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases">Download</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
 
-# Codex Plan Router — Local AI CLI routing for Codex
+# Codex Plan Router — Codex Plan failover for macOS
 
-**Subscription-first routing, API standby, and conversation continuity for Codex.**
+**CC Switch subscription-first routing, Codex Plan failover, API standby, and conversation continuity.**
 
 Codex Plan Router connects Codex to the accounts you manage in CC Switch through a local macOS companion and Codex plugin. It automatically selects eligible credentials, preserves your chosen model, and keeps conversations under one connection as you move between subscription and API access.
 

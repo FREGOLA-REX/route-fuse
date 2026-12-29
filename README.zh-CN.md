@@ -2,9 +2,9 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases">下载安装</a> · <a href="docs/architecture.md">架构设计</a> · <a href="docs/roadmap.md">路线图</a></p>
 
-# Codex Plan Router — Codex 本地 AI CLI 路由
+# Codex Plan Router — macOS Codex Plan 接续路由
 
-**为 Codex 提供订阅优先路由、API 备用通道和连续的会话体验。**
+**为 Codex 提供 CC Switch 订阅优先路由、Plan 接续、API 备用通道和连续的会话体验。**
 
 Codex Plan Router 通过 macOS 本机配套应用和 Codex 插件，将 CC Switch 管理的账号接入 Codex。它自动选择可用凭据，保留你选择的模型，让订阅和 API 通道之间的切换保持同一个连接与会话分组。
 
