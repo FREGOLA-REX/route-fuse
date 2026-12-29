@@ -85,6 +85,7 @@ python3 plugin/scripts/router.py stop
 - [跨 CLI 架构](docs/cross-cli-architecture.md)：适配器边界与 persistent 字段兼容层
 - [真实 E2E 计划](docs/real-e2e-program.md)：模型、CLI、手机和恢复验收
 - [搜索与发现](docs/search-discovery.md)：可测量的公开发布方案
+- [产品页面](site/index.html)：用于第一方托管的静态 SEO 页面
 - [使用场景](docs/use-cases.md)：工作流程、账号边界与计费
 - [兼容性与验证说明](docs/verification.md)：版本支持与发布范围
 - [路线图](docs/roadmap.md)：后续产品计划
