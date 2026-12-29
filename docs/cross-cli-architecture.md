@@ -56,7 +56,7 @@ ProtocolAdapter
 
 ## `persistent` 兼容层
 
-兼容层需要一个登记表，包含客户端版本、上游协议、支持的字段、等价映射和不可映射行为。收到未知 `persistent` 时先检查该登记表。没有等价映射时返回错误，错误中包含支持版本和下一步操作。
+Codex 的真实请求会把 `persistent` 表达为 `reasoning.effort="disabled"`，同时在 `developer` items 中携带 persistent instructions。Router 需要把 `disabled` 加入该模型的引擎允许级别，并保持 developer items 原样传递。它不能被猜成 `max`、`ultra` 或其他 reasoning 等级。
 
 如果目标协议真正支持持久会话，就映射到会话字段并保留开发者 items。如果目标协议只支持 reasoning effort，产品必须先明确同意语义变化，才能提供显式配置项。默认行为不能静默把持久性变成推理强度。
 

@@ -14,7 +14,7 @@
 - 当前路由核心依赖 CLIProxyAPI 8.0.76，采用 `fill-first`，没有请求级重试和跨凭据重试。
 - CC Switch 仍然拥有账号、刷新凭据和 Codex 原生配置写入。路由插件只取得短时投影。
 - Codex 适配器只写 Codex `config.toml`。当前没有 Antigravity、Gemini 或通用 CLI 写入器。
-- 维护源码和模型目录中没有 `persistent` 字段，也没有请求兼容层。
+- 维护仓库的 bundled catalog 当前没有把任何模型的 `supported_reasoning_levels` 声明为 `persistent`。本机最新刷新目录已经为 `gpt-6.3-astra` 声明了该模式，并带有 `persistent_instructions`。此前没有把客户端模式投影到引擎校验边界的兼容层。
 - 已有 18 个单元测试通过，历史记录有 Plan 到 Plan 和 Plan 到 API 的真实请求级验证。
 - 历史验收没有覆盖自然耗尽、真实恢复回切、流中断安全重放、跨 CLI、多模态和工具协议。
 - GitHub 仓库公开，当前快照为 4 stars、0 forks、没有 Pages。Google 对精确短语 `"codex-plan-router"` 没有返回该仓库。
@@ -46,7 +46,7 @@ Router Core 是唯一的路由决策者。客户端适配器只负责发现、�
 
 ## `persistent` 的验收条件
 
-`persistent` 不能先被猜成 `max`、`ultra` 或任何 reasoning 等级。先收集一条真实失败请求的脱敏 body、上游响应状态、错误码、字段路径、协议版本和目标客户端期望。
+Codex 的真实请求会把 `persistent` 表达为 `reasoning.effort="disabled"`，同时在 `developer` items 中携带 persistent instructions。`disabled` 不能被猜成 `max`、`ultra` 或其他 reasoning 等级。Router 的引擎 catalog 必须接受这个边界值，并保持客户端 instructions 原样传递。
 
 兼容层只有在以下条件同时满足时才合并：
 
@@ -56,6 +56,8 @@ Router Core 是唯一的路由决策者。客户端适配器只负责发现、�
 4. 未知值默认给出可操作错误，不静默改变请求语义。
 5. 日志只记录适配器版本、字段路径、映射 reason code 和请求收据，不记录提示词、密钥或原始音频。
 6. 跨凭据切换时重新建立会话上下文，不声称模型内部状态可以跨账号迁移。
+
+当前本地 mock 两跳验证已经证明 Router 可以接受 `disabled` 并把 developer instructions 传到上游。真实上游模型请求、自然额度变化和跨账号恢复仍然单独验收。
 
 ## 产品阶段
 

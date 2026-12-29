@@ -31,6 +31,12 @@ Covered: both executable installer commands; full Python installer; companion pl
 
 **First-download security approval remains an open manual gate.** The runner reported `assessments enabled` and `spctl --assess` rejected the ad-hoc-signed companion. The test did not set browser-download quarantine, disable Gatekeeper, approve an OS prompt, or perform interactive OAuth. A successful unquarantined VM installation therefore does not establish a frictionless Finder/browser installation on a physical Mac. Developer ID signing/notarization and interactive first-install/login acceptance remain outstanding.
 
+## Persistent mode boundary acceptance — 2026-12-30
+
+The local two-hop harness `tests/smoke_persistent.py` runs the installed Codex CLI through CLIProxyAPI and a local mock upstream. It verified that Codex sends `reasoning.effort="disabled"` for the `persistent` client mode, that the router accepts this value after catalog normalization, and that the developer items still contain the persistent instructions. The harness does not call a real upstream model and does not prove natural quota recovery.
+
+The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The current source test gate has 19 passing unit tests, and the local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, source audit, and package scan all passed in this batch.
+
 ## What remains unverified
 
 These tests begin with already-exhausted credentials. They do not observe natural depletion from available to exhausted, quota reset, automatic return after real replenishment, or replay of an already-streaming response. Simulated cooldown/recovery tests remain separate evidence. A retained synthetic marker is not a guarantee that arbitrary encrypted reasoning state can move between accounts/projects. No Intel or Apple-notarization claim is made.

@@ -93,6 +93,24 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(catalog.prepare(self.store)["generation"], previous["generation"])
         self.assertEqual(read(self.store.config_path)["models"], catalog.sources(self.store))
 
+    def test_persistent_mode_accepts_disabled_at_engine_boundary_and_keeps_client_instructions(self):
+        routing = {tier: [{"id": "gpt-6.3-astra", "thinking": {"levels": ["low", "max"], "modes": ["persistent"]}}]
+                   for tier in ("codex-free", "codex-plus", "codex-team", "codex-pro")}
+        instructions = "persistent developer instructions fixture"
+        client = {"models": [{
+            "slug": "gpt-6.3-astra", "base_instructions": "fixture",
+            "display_name": "GPT-6.3 Astra", "description": "fixture",
+            "minimal_client_version": "0.177.0", "visibility": "list",
+            "default_reasoning_level": "medium", "context_window": 128000,
+            "max_context_window": 128000,
+            "supported_reasoning_levels": [{"effort": "medium"}, {"effort": "persistent"}],
+            "model_messages": {"persistent_instructions": instructions},
+        }]}
+        normalized = catalog.normalize_routing(routing, client)
+        for tier in routing:
+            self.assertEqual(normalized[tier][0]["thinking"]["levels"], ["disabled", "low", "max"])
+        self.assertEqual(client["models"][0]["model_messages"]["persistent_instructions"], instructions)
+
 
 if __name__ == "__main__":
     unittest.main()

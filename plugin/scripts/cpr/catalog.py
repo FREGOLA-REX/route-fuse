@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
+import copy
 from pathlib import Path
 import hashlib
 import json
@@ -45,9 +46,41 @@ def validate(routing, client):
             raise ValueError("invalid_client_catalog")
 
 
+def normalize_routing(routing, client):
+    """Project client-only persistent mode compatibility into the engine catalog.
+
+    Codex sends persistent mode as ``reasoning.effort=disabled`` and carries the
+    persistent behavior in a developer instruction. CLIProxyAPI validates the
+    effort against the engine catalog before forwarding a request, so models
+    that expose persistent mode must also accept disabled at that boundary.
+    The client catalog remains untouched and keeps its developer instructions.
+    """
+    normalized = copy.deepcopy(routing)
+    persistent_slugs = {
+        item.get("slug") for item in client.get("models", [])
+        if isinstance(item, dict)
+        and (
+            any(level.get("effort") == "persistent"
+                for level in item.get("supported_reasoning_levels", [])
+                if isinstance(level, dict))
+            or bool((item.get("model_messages") or {}).get("persistent_instructions"))
+        )
+    }
+    for tier in ("codex-free", "codex-plus", "codex-team", "codex-pro"):
+        for model in normalized.get(tier, []):
+            if model.get("id") not in persistent_slugs:
+                continue
+            thinking = model.setdefault("thinking", {})
+            levels = thinking.setdefault("levels", [])
+            if "disabled" not in levels:
+                thinking["levels"] = ["disabled", *levels]
+    return normalized
+
+
 def stage(store, payloads, source):
     routing, client = (json.loads(x) for x in payloads)
     validate(routing, client)
+    routing = normalize_routing(routing, client)
     digest = hashlib.sha256(b"\0".join(payloads)).hexdigest()
     directory = store.data / "model-catalogs" / digest
     for filename, value in zip(FILENAMES, (routing, client)):
