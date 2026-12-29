@@ -33,6 +33,8 @@ ProtocolAdapter
 
 `ClientAdapter` 不决定路由。`RouterCore` 不写客户端私有配置。`ProtocolAdapter` 不拥有凭据。每个动作都带 adapter version、client version、protocol version 和 evidence id。
 
+当前代码中的 `cpr.cross_cli.ReadOnlyCliAdapter` 只允许版本发现并明确拒绝写入。它把非 Codex 客户端接入到同一 discovery owner，同时阻止在真实配置、恢复和权限验收前误开路由写入。Antigravity 和 Gemini 仍然没有被标记为正式支持适配器。
+
 ## 归一化请求
 
 ```json
