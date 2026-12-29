@@ -35,6 +35,8 @@ Covered: both executable installer commands; full Python installer; companion pl
 
 The local two-hop harness `tests/smoke_persistent.py` runs the installed Codex CLI through CLIProxyAPI and a local mock upstream. It verified that Codex sends `reasoning.effort="disabled"` for the `persistent` client mode, that the router accepts this value after catalog normalization, and that the developer items still contain the persistent instructions. The harness does not call a real upstream model and does not prove natural quota recovery.
 
+The opt-in harness `tests/live_persistent_cc_probe.py` additionally completed one real `gpt-6.3-astra` Plan request through the CC Switch bridge using `model_reasoning_effort="persistent"`, with API routes removed from the temporary Router. The user's native Codex configuration digest remained unchanged. This proves the real Plan path and boundary fix. It does not prove API fallback, natural quota recovery, or a real upstream request body inspection.
+
 The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The current source test gate has 19 passing unit tests, and the local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, source audit, and package scan all passed in this batch.
 
 ## What remains unverified
