@@ -18,6 +18,7 @@ from cpr import cc_switch, engine
 from cpr.cli import setup, stop, ready
 from cpr.controller import Controller
 from cpr.storage import Store, save, read
+from smoke_support import router_binary
 
 fixture = {"generation": 1, "removed": False, "key": "sk-test-" + "a" * 60, "plan_calls": 0}
 bridge_token = "fixture-only-bridge-" + "z" * 44
@@ -65,7 +66,7 @@ with tempfile.TemporaryDirectory(prefix="cc-linked-router-") as temporary:
     threading.Thread(target=server.serve_forever, daemon=True).start()
     save(cc_home / "plan-router-bridge/connection.json", {"schema": 1, "host": "127.0.0.1",
          "port": server.server_port, "token": bridge_token})
-    old = Path((BASE / "dist/smoke-path").read_text()) / "router/bin/8.0.76/cli-proxy-api"
+    old = router_binary()
     target = engine.binary(store)
     target.parent.mkdir(parents=True)
     shutil.copy2(old, target)

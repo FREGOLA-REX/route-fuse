@@ -1,0 +1,85 @@
+# Codex Plan Router 跨 CLI 架构候选
+
+## 现状
+
+当前项目的核心链路是 Codex → 本地 CLIProxyAPI → Plan 或 API。CC Switch 管理账号和刷新凭据，插件取得短时 access lease，Codex adapter 写入 `config.toml`。这套边界清楚，适合保留为第一个 adapter。
+
+Antigravity CLI 和 Gemini CLI 不能通过复制 `codex.py` 增加。它们可能使用不同的配置文件、会话协议、模型能力和后台进程。每个新客户端都必须先声明配置所有权、传输方式、会话恢复语义和可观测证据。
+
+## 统一契约
+
+```text
+ClientAdapter
+  discover() -> ClientIdentity + Capabilities
+  read_state() -> OwnedState
+  write_route(RouteProjection) -> WriteReceipt
+  restore(WriteReceipt) -> RestoreReceipt
+  health() -> HealthState
+  subscribe() -> NormalizedEvent stream
+
+RouterCore
+  admit(NormalizedRequest)
+  choose(RouteCandidates)
+  record(RouteReceipt)
+  recover(FailureContext)
+
+ProtocolAdapter
+  normalize_request()
+  preserve_developer_items()
+  map_persistence()
+  normalize_stream()
+  normalize_error()
+```
+
+`ClientAdapter` 不决定路由。`RouterCore` 不写客户端私有配置。`ProtocolAdapter` 不拥有凭据。每个动作都带 adapter version、client version、protocol version 和 evidence id。
+
+## 归一化请求
+
+```json
+{
+  "schema": "router.request.v1",
+  "requestId": "uuid",
+  "client": {"id": "codex", "version": "..."},
+  "session": {"id": "...", "continuation": true},
+  "model": "...",
+  "developerItems": [{"type": "text", "text": "..."}],
+  "input": [{"type": "text", "text": "..."}],
+  "tools": [],
+  "attachments": [],
+  "persistence": {"requested": "persistent", "raw": "..."},
+  "capabilitiesRequired": ["responses", "streaming"],
+  "dataScope": "local-approved"
+}
+```
+
+归一化只增加明确的结构化字段，不把未知字段隐式降级。开发者指令必须以独立序列保留，避免被拼接到普通用户输入后改变优先级。
+
+## `persistent` 兼容层
+
+兼容层需要一个登记表，包含客户端版本、上游协议、支持的字段、等价映射和不可映射行为。收到未知 `persistent` 时先检查该登记表。没有等价映射时返回错误，错误中包含支持版本和下一步操作。
+
+如果目标协议真正支持持久会话，就映射到会话字段并保留开发者 items。如果目标协议只支持 reasoning effort，产品必须先明确同意语义变化，才能提供显式配置项。默认行为不能静默把持久性变成推理强度。
+
+## 自动切换状态机
+
+```text
+eligible → leased → request_started → streaming → completed
+                         │                 │
+                         │                 └→ stream_interrupted
+                         └→ rejected_before_output
+
+rejected_before_output → cooldown candidate → next candidate
+stream_interrupted      → unknown side effect → user-visible recovery
+completed               → receipt persisted
+```
+
+在首 token 之前失败，可以尝试下一个候选，并携带可证明可重放的输入。已经开始输出或执行工具后失败，不自动重放可能产生副作用的请求。回切到首选 Plan 需要真实健康和新请求收据，不以冷却计时器单独证明。
+
+## 真实验证顺序
+
+1. 在 Codex adapter 上重跑已知 Plan 到 Plan 和 Plan 到 API 证据。
+2. 记录自然耗尽和恢复前后的 provider receipts。
+3. 注入首 token 前 429、首 token 后断流、工具调用中断和图像请求。
+4. 验证同一 thread 的用户上下文可到达备用 provider，但不声称内部加密推理状态可迁移。
+5. 只读发现 Antigravity 和 Gemini 的版本、登录、模型列表和事件流。
+6. 通过真实 CLI 会话确认 adapter 写入、恢复和事件顺序后，再开启路由写入。

@@ -3,6 +3,7 @@ import json
 import pathlib
 import socket
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -11,8 +12,10 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = pathlib.Path(__file__).resolve().parents[1] / 'dist'
-WORK = pathlib.Path((ROOT / 'smoke-path').read_text())
-BIN = WORK / 'router/bin/8.0.76/cli-proxy-api'
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from smoke_support import router_binary
+
+BIN = router_binary()
 state = {'plan-a': 'ok', 'plan-b': 'ok', 'api': 'ok'}
 calls = []
 context_calls = []

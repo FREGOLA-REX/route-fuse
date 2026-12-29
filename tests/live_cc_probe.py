@@ -15,6 +15,7 @@ from cpr import catalog, cc_switch, engine
 from cpr.cli import setup, stop, ready
 from cpr.host import native_cli
 from cpr.storage import Store, save, read
+from smoke_support import router_binary
 
 if os.environ.get("CODEX_ROUTER_LIVE_PROBE") != "1":
     raise SystemExit("Opt in with CODEX_ROUTER_LIVE_PROBE=1; uses two short inference requests.")
@@ -30,7 +31,7 @@ with tempfile.TemporaryDirectory(prefix="cc-linked-live-") as temporary:
     cli = native_cli(os.environ.get("CODEX_ROUTER_TEST_CLI"))
     target = engine.binary(store)
     target.parent.mkdir(parents=True)
-    original = Path((BASE / "dist/smoke-path").read_text()) / "router/bin/8.0.76/cli-proxy-api"
+    original = router_binary()
     shutil.copy2(original, target)
     shutil.copy2(original.with_suffix(".sha256"), target.with_suffix(".sha256"))
     process_pid = None

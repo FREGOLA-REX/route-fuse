@@ -17,6 +17,7 @@ from catalog_fixture import seed
 from cpr.cli import setup, stop, ready
 from cpr.controller import Controller
 from cpr.storage import Store, read, save
+from smoke_support import router_binary
 
 with tempfile.TemporaryDirectory(prefix="catalog-reload-fixture-") as temporary:
     root = Path(temporary)
@@ -27,7 +28,7 @@ with tempfile.TemporaryDirectory(prefix="catalog-reload-fixture-") as temporary:
     seed(store)
     target = engine.binary(store)
     target.parent.mkdir(parents=True)
-    source = Path((BASE / "dist/smoke-path").read_text()) / "router/bin/8.0.76/cli-proxy-api"
+    source = router_binary()
     shutil.copy2(source, target)
     shutil.copy2(source.with_suffix(".sha256"), target.with_suffix(".sha256"))
     checks = {}

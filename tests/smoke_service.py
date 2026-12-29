@@ -14,11 +14,14 @@ sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor"
 import tomlkit
 from cpr.cli import ready, setup, stop, plist
 from cpr.storage import Store
+from smoke_support import smoke_work
 
-work = Path((BASE / "dist/smoke-path").read_text())
+work = smoke_work()
 store = Store(work / "router")
+codex_home = work / "codex"
+codex_home.mkdir(parents=True, exist_ok=True)
 if not ready(store):
-    setup(store, no_service=True, no_browser=True)
+    setup(store, str(codex_home), no_service=True, no_browser=True, source="local")
 access = store.access()
 origin = "http://127.0.0.1:%s" % store.settings()["ui_port"]
 

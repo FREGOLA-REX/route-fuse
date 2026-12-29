@@ -2,13 +2,17 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases">下载安装</a> · <a href="docs/architecture.md">架构设计</a> · <a href="docs/roadmap.md">路线图</a></p>
 
-# Codex Plan Router
+# Codex Plan Router — Codex 本地 AI CLI 路由
 
 **为 Codex 提供订阅优先路由、API 备用通道和连续的会话体验。**
 
 Codex Plan Router 通过 macOS 本机配套应用和 Codex 插件，将 CC Switch 管理的账号接入 Codex。它自动选择可用凭据，保留你选择的模型，让订阅和 API 通道之间的切换保持同一个连接与会话分组。
 
 > **公开测试版 · macOS · Apple Silicon**
+
+## 当前支持范围
+
+当前正式支持 macOS Apple Silicon 上的 Codex 集成。仓库同时记录了 Antigravity CLI 和 Gemini CLI 的统一控制面设计，只有完成真实配置、协议和端到端验收后才会列为已支持适配器。
 
 ## 核心功能
 
@@ -78,6 +82,9 @@ python3 plugin/scripts/router.py stop
 ## 文档
 
 - [架构设计](docs/architecture.md)：组件职责与本机联动原理
+- [跨 CLI 架构](docs/cross-cli-architecture.md)：适配器边界与 persistent 字段兼容层
+- [真实 E2E 计划](docs/real-e2e-program.md)：模型、CLI、手机和恢复验收
+- [搜索与发现](docs/search-discovery.md)：可测量的公开发布方案
 - [使用场景](docs/use-cases.md)：工作流程、账号边界与计费
 - [兼容性与验证说明](docs/verification.md)：版本支持与发布范围
 - [路线图](docs/roadmap.md)：后续产品计划

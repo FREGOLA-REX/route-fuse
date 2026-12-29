@@ -2,13 +2,17 @@
 
 <p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases">Download</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
 
-# Codex Plan Router
+# Codex Plan Router — Local AI CLI routing for Codex
 
 **Subscription-first routing, API standby, and conversation continuity for Codex.**
 
 Codex Plan Router connects Codex to the accounts you manage in CC Switch through a local macOS companion and Codex plugin. It automatically selects eligible credentials, preserves your chosen model, and keeps conversations under one connection as you move between subscription and API access.
 
 > **Public beta · macOS · Apple Silicon**
+
+## Current support
+
+The supported integration is Codex on macOS Apple Silicon. The repository also documents a single-control-plane design for Antigravity CLI and Gemini CLI. Those adapters are design work until their real configuration, protocol, and end-to-end acceptance gates pass.
 
 ## Features
 
@@ -78,6 +82,9 @@ Standalone credential management is available through `setup --source local`. Se
 ## Documentation
 
 - [Architecture](docs/architecture.md) — component responsibilities and local integration
+- [Cross-CLI architecture](docs/cross-cli-architecture.md) — adapter boundaries and persistent-field compatibility
+- [Real E2E program](docs/real-e2e-program.md) — staged model, CLI, mobile, and recovery acceptance
+- [Search and discovery](docs/search-discovery.md) — measured public-release visibility plan
 - [Use cases](docs/use-cases.md) — workflows, account boundaries, and billing
 - [Compatibility and verification](docs/verification.md) — supported evidence and release scope
 - [Roadmap](docs/roadmap.md) — upcoming product work

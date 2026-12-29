@@ -18,13 +18,14 @@ from cpr import engine
 from cpr.cli import setup, stop, ready
 from cpr.codex import activate, restore
 from cpr.storage import Store, save
+from smoke_support import router_binary
 
 if os.environ.get("CODEX_ROUTER_LIVE_PROBE") != "1":
     raise SystemExit("Opt-in developer probe only.")
 home = Path.home()
 native = json.loads((home / ".codex/auth.json").read_text())["tokens"]
 claims = json.loads(base64.urlsafe_b64decode(native["access_token"].split(".")[1] + "==="))
-smoke = Path((BASE / "dist/smoke-path").read_text())
+smoke = router_binary()
 cli = Path(os.environ["CODEX_ROUTER_TEST_CLI"]) if os.environ.get("CODEX_ROUTER_TEST_CLI") else sorted((home / ".vscode/extensions").glob("openai.chatgpt-*/bin/macos-aarch64/codex"))[-1]
 report = {}
 with tempfile.TemporaryDirectory(prefix="codex-router-live-") as temp:
@@ -36,7 +37,7 @@ with tempfile.TemporaryDirectory(prefix="codex-router-live-") as temp:
     store = Store(root / "router")
     target = engine.binary(store)
     target.parent.mkdir(parents=True)
-    shutil.copy2(smoke / "router/bin/8.0.76/cli-proxy-api", target)
+    shutil.copy2(smoke, target)
     target.chmod(0o700)
     target.with_suffix(".sha256").write_text(hashlib.sha256(target.read_bytes()).hexdigest() + "\n")
     setup(store, str(ch), no_service=True, no_browser=True)
