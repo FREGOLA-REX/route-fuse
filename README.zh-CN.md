@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/hero.svg" alt="Plan Relay — Codex Plan Router 本机 AI CLI 路由" width="860"></p>
 
-<p align="center"><a href="README.md">English</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases">下载安装</a> · <a href="docs/ai-setup.md">AI 操作说明</a> · <a href="docs/architecture.md">架构设计</a> · <a href="docs/roadmap.md">路线图</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases/latest">下载安装 beta3</a> · <a href="docs/ai-setup.md">AI 操作说明</a> · <a href="docs/architecture.md">架构设计</a> · <a href="docs/roadmap.md">路线图</a></p>
 
 # Plan Relay — Codex Plan Router 与 AI CLI 接续路由
 
@@ -8,7 +8,7 @@
 
 Plan Relay 是 Codex Plan Router 的产品名。它通过一个 macOS 本机控制面接入多个 AI CLI。Codex 使用 CC Switch 配套应用和订阅优先路由，Gemini CLI 与 Antigravity CLI 使用各自的非交互流式协议，并继续由各自客户端管理登录和配置。每个适配器都通过统一本机接口报告版本、会话、模型、工具事件和恢复收据。
 
-> **公开测试版 · macOS · Apple Silicon**
+> **公开 beta3 · macOS · Apple Silicon**
 
 ## 当前支持范围
 
@@ -58,7 +58,7 @@ Plan Relay 是 Codex Plan Router 的产品名。它通过一个 macOS 本机控�
 
 ### 安装步骤
 
-1. 在 [Releases](https://github.com/yyfmi-dot/codex-plan-router/releases) 下载 macOS **share.zip 完整安装包**。
+1. 在[最新 beta3 Release](https://github.com/yyfmi-dot/codex-plan-router/releases/latest)下载 macOS **share.zip 完整安装包**。
 2. 保存编辑，并退出正在运行的 CC Switch 一次。
 3. 解压后打开 **安装.command** 或 **Install.command**。
 4. 运行 `python3 plugin/scripts/router.py clients` 查看可用 CLI 适配器。

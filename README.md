@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/hero.svg" alt="Plan Relay — Codex Plan Router for local AI CLI routing" width="860"></p>
 
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases">Download</a> · <a href="docs/ai-setup.md">AI setup guide</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases/latest">Download beta3</a> · <a href="docs/ai-setup.md">AI setup guide</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
 
 # Plan Relay — Codex Plan Router and AI CLI failover for macOS
 
@@ -8,7 +8,7 @@
 
 Plan Relay is the product name for Codex Plan Router. It connects local AI CLIs through one macOS control plane. Codex uses the CC Switch companion and the subscription-first router. Gemini CLI and Antigravity CLI use their native non-interactive stream protocols and keep their own authentication and client configuration. Every adapter reports version, session, model, tool events and recovery receipts through the same local interface.
 
-> **Public beta · macOS · Apple Silicon**
+> **Public beta3 · macOS · Apple Silicon**
 
 ## Current support
 
@@ -58,7 +58,7 @@ The settings page currently uses Chinese. The companion is ad-hoc signed and is 
 
 ### Install
 
-1. Download the **macOS share ZIP** from [Releases](https://github.com/yyfmi-dot/codex-plan-router/releases).
+1. Download the **macOS share ZIP** from the [latest beta3 Release](https://github.com/yyfmi-dot/codex-plan-router/releases/latest).
 2. Save your edits and quit the running CC Switch once.
 3. Extract the archive and open **Install.command** or **安装.command**.
 4. Run `python3 plugin/scripts/router.py clients` to inspect available CLI adapters.
