@@ -120,6 +120,26 @@ class CrossCliTests(unittest.TestCase):
         self.assertEqual(completed["payload"]["selectedClient"], "antigravity-cli")
         self.assertEqual([item["status"] for item in completed["payload"]["attempts"]], ["failed", "success"])
 
+    def test_auto_run_stops_after_partial_output_instead_of_replaying(self):
+        fake_candidates = [("codex", Path("/fake/codex")), ("antigravity-cli", Path("/fake/agy"))]
+        partial = subprocess.CompletedProcess(
+            [], 1, '{"type":"item.completed","item":{"type":"agent_message","text":"partial"}}\n',
+            "stream interrupted")
+        agy_success = subprocess.CompletedProcess([], 0,
+            '{"event":"result","result":{"status":"SUCCESS","response":"OK"}}\n', '')
+        output = io.StringIO()
+        with mock.patch("routefuse.cross_cli._auto_candidates", return_value=fake_candidates), \
+             mock.patch("routefuse.cross_cli.subprocess.run", side_effect=[partial, agy_success]) as runner, \
+             redirect_stdout(output):
+            code = cross_cli.auto_run(None, "Reply OK", ["codex", "antigravity-cli"], timeout=5)
+        lines = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertEqual(code, 1)
+        self.assertEqual(runner.call_count, 1)
+        failed = next(item for item in lines if item["type"] == "attempt_failed")
+        completed = next(item for item in lines if item["type"] == "auto_failed")
+        self.assertEqual(failed["payload"]["reason"], "partial_output_no_retry")
+        self.assertEqual(len(completed["payload"]["attempts"]), 1)
+
     def test_auto_run_timeout_with_byte_output_keeps_failover_receipt_serializable(self):
         fake_candidates = [("gemini-cli", Path("/fake/gemini"))]
         output = io.StringIO()

@@ -379,6 +379,31 @@ def _text_output(value: str | bytes | None) -> str:
     return str(value)
 
 
+def _attempt_produced_output(client_id: str, events: list[dict[str, Any]]) -> bool:
+    """Return whether a failed attempt crossed the no-replay boundary.
+
+    A failed process may be retried only before it emits a model message or
+    tool event. Once output or a tool result is observed, replay could duplicate
+    user-visible text or an external side effect, so the router stops and
+    leaves recovery to the caller.
+    """
+    for event in events:
+        kind = event.get("type")
+        if kind in {"text_delta", "tool_call", "tool_result"}:
+            return True
+        payload = event.get("payload")
+        if not isinstance(payload, Mapping):
+            continue
+        if client_id == "antigravity-cli":
+            step = payload.get("step_update")
+            if isinstance(step, Mapping) and step.get("text_delta"):
+                return True
+        if kind == "completed" and isinstance(payload.get("result"), Mapping):
+            if payload["result"].get("response"):
+                return True
+    return False
+
+
 def auto_run(store, prompt: str, clients: Iterable[str] | None = None,
              timeout: int = 90) -> int:
     """Run one prompt across native CLIs in memory, preserving attempt receipts.
@@ -429,11 +454,15 @@ def auto_run(store, prompt: str, clients: Iterable[str] | None = None,
                              ensure_ascii=False), flush=True)
             return 0
         receipt["status"] = "failed"
-        receipt["reason"] = _failure_reason(client_id, events, returncode, stderr)
+        receipt["reason"] = (_failure_reason(client_id, events, returncode, stderr)
+                             if not _attempt_produced_output(client_id, events)
+                             else "partial_output_no_retry")
         attempts.append(receipt)
         print(json.dumps({"schema": "router.cli.event.v1", "client": client_id,
                           "type": "attempt_failed", "autoRunId": run_id,
                           "attempt": index, "payload": receipt}, ensure_ascii=False), flush=True)
+        if receipt["reason"] == "partial_output_no_retry":
+            break
     print(json.dumps({"schema": "router.cli.event.v1", "client": "router",
                       "type": "auto_failed", "autoRunId": run_id,
                       "payload": {"attempts": attempts}}, ensure_ascii=False), flush=True)

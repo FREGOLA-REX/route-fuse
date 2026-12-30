@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0-beta.6 — RouteFuse partial-output failover fix
+
+- Stop cross-CLI automatic replay after a failed attempt has emitted model text or tool events.
+- Preserve the failed attempt receipt with `partial_output_no_retry` for caller-visible recovery.
+- Add a regression test for the no-replay boundary and publish RouteFuse beta6 assets.
+
 - Add non-secret native-auth readiness hints to `clients` discovery for Gemini CLI and Antigravity CLI. Hints remain explicitly unverified until a real short request succeeds, and the Gemini auth-boundary probe now records browser-login waits without claiming a model response.
 
 ## 0.3.0-beta.3 — compatibility maintenance release
@@ -15,7 +21,7 @@
 - Persistent Plan compatibility boundary and real cross-CLI E2E evidence.
 - Updated bilingual AI setup instructions and release verification records.
 
-## 0.3.0-beta.5 — RouteFuse unified product release
+## 0.3.0-beta.6 — RouteFuse unified product release
 
 - Unified product-facing name as RouteFuse across plugin UI, installer, README, Pages and release assets.
 - Added cross-CLI authentication readiness hints and hardened Gemini timeout failover handling.

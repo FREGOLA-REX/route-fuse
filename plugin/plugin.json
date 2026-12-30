@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "route-fuse",
-  "version": "0.3.0-beta.5",
+  "version": "0.3.0-beta.6",
   "description": "Local AI CLI router and automatic failover for Codex, Gemini CLI and Antigravity CLI on macOS.",
   "author": {
     "name": "Rex",

@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/hero.svg" alt="RouteFuse — local AI CLI routing" width="860"></p>
 
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/route-fuse/releases/latest">Download beta5</a> · <a href="docs/ai-setup.md">AI setup guide</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/route-fuse/releases/latest">Download beta6</a> · <a href="docs/ai-setup.md">AI setup guide</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
 
 # RouteFuse — Local AI CLI router and automatic failover for macOS
 
@@ -8,7 +8,7 @@
 
 RouteFuse is a local macOS control plane for AI CLI routing. It connects local AI CLIs through one macOS control plane. Codex uses the CC Switch companion and the subscription-first router. Gemini CLI and Antigravity CLI use their native non-interactive stream protocols and keep their own authentication and client configuration. Every adapter reports version, session, model, tool events and recovery receipts through the same local interface.
 
-> **Public beta5 · macOS · Apple Silicon**
+> **Public beta6 · macOS · Apple Silicon**
 
 ## Current support
 
@@ -58,7 +58,7 @@ The settings page currently uses Chinese. The companion is ad-hoc signed and is 
 
 ### Install
 
-1. Download the **macOS share ZIP** from the [latest beta5 Release](https://github.com/yyfmi-dot/route-fuse/releases/latest).
+1. Download the **macOS share ZIP** from the [latest beta6 Release](https://github.com/yyfmi-dot/route-fuse/releases/latest).
 2. Save your edits and quit the running CC Switch once.
 3. Extract the archive and open **Install.command** or **安装.command**.
 4. Run `python3 plugin/scripts/router.py clients` to inspect available CLI adapters. The output includes a non-secret native-auth readiness hint. `credential_present_unverified` and `native_state_present_unverified` still require a real short request before the CLI is considered usable.

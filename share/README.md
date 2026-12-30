@@ -1,4 +1,4 @@
-# RouteFuse · local AI CLI routing beta5
+# RouteFuse · local AI CLI routing beta6
 
 Save edits and quit CC Switch once, then open **Install.command**. The installer UI currently uses Chinese. See the English [project README](https://github.com/yyfmi-dot/route-fuse#install) for the complete walkthrough, requirements, recovery steps, and limitations. 中文说明见同目录「给同事的说明.md」。
 

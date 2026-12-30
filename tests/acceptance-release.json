@@ -1,6 +1,6 @@
 {
-  "router_version": "0.3.0-beta.5",
-  "share_url": "https://github.com/yyfmi-dot/route-fuse/releases/download/v0.3.0-beta.5/RouteFuse-macOS-0.3.0-beta.5-share.zip",
+  "router_version": "0.3.0-beta.6",
+  "share_url": "https://github.com/yyfmi-dot/route-fuse/releases/download/v0.3.0-beta.6/RouteFuse-macOS-0.3.0-beta.6-share.zip",
   "share_sha256": "f0b6aedfb0c2c27f696da00e4184b628afb3526e71df9c3e73cb6e2ed173891b",
   "cli_version": "0.169.0",
   "cli_url": "https://github.com/openai/codex/releases/download/rust-v0.169.0/codex-aarch64-apple-darwin.tar.gz",

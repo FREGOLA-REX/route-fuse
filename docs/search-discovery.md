@@ -2,7 +2,7 @@
 
 ## 当前判断
 
-仓库已经 public。当前公开品牌和仓库 slug 都是 `route-fuse`，Pages、sitemap、beta5 Release 和 Search Console property 已完成配置。新 Pages property 已通过 HTML 文件自动完成所有权验证，`sitemap.xml` 已成功提交，根页面和架构页的 URL Inspection 已请求优先抓取。当前检查结果仍是“尚未收录”，Google 的抓取和排名需要异步等待，不能提前写成已收录。仓库改名后所有公开入口都以新 slug 为准。
+仓库已经 public。当前公开品牌和仓库 slug 都是 `route-fuse`，Pages、sitemap、beta6 Release 和 Search Console property 已完成配置。新 Pages property 已通过 HTML 文件自动完成所有权验证，`sitemap.xml` 已成功提交，根页面和架构页的 URL Inspection 已请求优先抓取。当前检查结果仍是“尚未收录”，Google 的抓取和排名需要异步等待，不能提前写成已收录。仓库改名后所有公开入口都以新 slug 为准。
 
 对外品牌和仓库统一采用 **RouteFuse**，首屏同时使用 `Codex Plan failover`、`CC Switch subscription routing`、`Gemini CLI`、`Antigravity CLI` 和 `local AI CLI routing`。README、GitHub description、topics、canonical、JSON-LD、sitemap 和 robots 已统一到这个入口。客户端能力按真实适配器收据分层描述，不把发现或协议检查写成完整的写入与恢复支持。
 
