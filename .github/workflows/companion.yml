@@ -24,7 +24,7 @@ jobs:
           cache-dependency-path: companion/cc-switch/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
         working-directory: companion/cc-switch
-      - run: pnpm tauri build --features plan-relay-bridge --config src-tauri/tauri.plan-relay.conf.json --bundles app --ci
+      - run: pnpm tauri build --features route-fuse-bridge --config src-tauri/tauri.route-fuse.conf.json --bundles app --ci
         working-directory: companion/cc-switch
       - run: python build_companion.py
       - run: python build.py
@@ -33,5 +33,5 @@ jobs:
           name: macOS-beta
           path: |
             dist/*-share.zip
-            dist/plan-relay-macos-*.zip
+            dist/route-fuse-macos-*.zip
             dist/package-verification.json
