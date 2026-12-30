@@ -38,7 +38,7 @@
   <div class="eyebrow">Open source · beta3 · macOS · Apple Silicon</div>
   <h1>Plan Relay for uninterrupted AI CLI work.</h1>
   <p class="lead">Plan Relay connects Codex, Gemini CLI and Antigravity through one local control plane. Codex Plan Router keeps CC Switch managed accounts and official OpenAI API standby in one recovery-aware path while every CLI keeps its native authentication.</p>
-  <div class="actions"><a class="button" href="https://github.com/yyfmi-dot/codex-plan-router">View source</a><a class="button alt" href="https://github.com/yyfmi-dot/codex-plan-router/releases/latest">Download releases</a></div>
+  <div class="actions"><a class="button" href="https://github.com/yyfmi-dot/codex-plan-router">View source</a><a class="button alt" href="https://github.com/yyfmi-dot/codex-plan-router/releases/latest">Download releases</a><a class="button alt" href="why-plan-relay.html">Read the architecture story</a></div>
   <section class="grid">
     <article class="card"><h2>Codex Plan failover</h2><p>Eligible Plan credentials are preferred before the configured API standby route.</p></article>
     <article class="card"><h2>Model stays yours</h2><p>The router keeps the requested Codex model and preserves the local model catalog.</p></article>
@@ -48,6 +48,7 @@
     <article class="card"><h2>Recovery built in</h2><p>Restore the original connection and history grouping while preserving later settings and messages.</p></article>
   </section>
   <section class="card" style="margin-top:16px"><h2>Current support</h2><p>Codex has the complete routing, persistence and recovery path. Antigravity CLI and Gemini CLI have native discovery, stream execution and one-shot in-memory failover adapters. Native login, project access and tool permissions remain owned by each CLI, and persistent native route writes require their own write and restore receipts.</p></section>
+  <section class="card" style="margin-top:16px"><h2>Measured architecture</h2><p>Read <a href="why-plan-relay.html">Why Plan Relay exists</a> for the persistent compatibility boundary, receipt-based failover, and the capabilities that remain intentionally open.</p></section>
   <p class="small">Plan Relay is the product name for Codex Plan Router, an independent community project. It is not affiliated with OpenAI, Google or CC Switch maintainers.</p>
 </main>
 </body>

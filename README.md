@@ -102,6 +102,7 @@ Standalone credential management is available through `setup --source local`. Se
 - [Real E2E program](docs/real-e2e-program.md) — staged model, CLI, mobile, and recovery acceptance
 - [Search and discovery](docs/search-discovery.md) — measured public-release visibility plan
 - [Product site](site/index.html) — static SEO landing page for first-party hosting
+- [Why Plan Relay exists](site/why-plan-relay.html) — architecture story and measured capability boundaries
 - [Use cases](docs/use-cases.md) — workflows, account boundaries, and billing
 - [Compatibility and verification](docs/verification.md) — supported evidence and release scope
 - [Roadmap](docs/roadmap.md) — upcoming product work
