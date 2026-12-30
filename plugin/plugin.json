@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-plan-router",
-  "version": "0.3.0-beta.1",
+  "version": "0.3.0-beta.2",
   "description": "Local AI CLI routing for Codex with CC Switch integration, model choice, API failover, and conversation continuity.",
   "author": {
     "name": "Rex",

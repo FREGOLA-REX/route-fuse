@@ -1,4 +1,4 @@
-# Codex Plan Router · public beta
+# Plan Relay · Codex Plan Router public beta
 
 Save edits and quit CC Switch once, then open **Install.command**. The installer UI currently uses Chinese. See the English [project README](https://github.com/yyfmi-dot/codex-plan-router#install) for the complete walkthrough, requirements, recovery steps, and limitations. 中文说明见同目录「给同事的说明.md」。
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0-beta.2 — Plan Relay cross-CLI beta
+
+- Plan Relay product name and public product site updates.
+- Codex, Antigravity CLI and Gemini CLI discovery with normalized headless events.
+- In-memory `cross-auto-run` failover with attempt receipts and no native config writes.
+- Persistent Plan compatibility boundary and real cross-CLI E2E evidence.
+- Updated bilingual AI setup instructions and release verification records.
+
 ## 0.3.0-beta.1 — first public beta
 
 - Product-facing English and Simplified Chinese documentation, use cases, security boundaries, roadmap, and contribution guide.
