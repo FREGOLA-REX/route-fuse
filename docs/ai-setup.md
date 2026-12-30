@@ -12,6 +12,14 @@ python3 plugin/scripts/router.py setup --source cc-switch --auto
 python3 plugin/scripts/router.py status
 ```
 
+发现完成后可以直接通过公开 headless 协议运行一次跨 CLI 请求，命令不要求 Router 先写入原生 CLI 配置：
+
+```sh
+python3 plugin/scripts/router.py cross-run antigravity-cli \
+  --print "Reply exactly OK. Do not use tools." \
+  --output-format stream-json
+```
+
 已安装版本把 `plugin/scripts/router.py` 换成安装目录中的 `scripts/router.py`。`clients` 只输出版本、可用能力和验证状态，不输出令牌、请求体或账号内容。
 
 ## Agent 的执行顺序

@@ -62,6 +62,7 @@ The settings page currently uses Chinese. The companion is ad-hoc signed and is 
 2. Save your edits and quit the running CC Switch once.
 3. Extract the archive and open **Install.command** or **安装.command**.
 4. Run `python3 plugin/scripts/router.py clients` to inspect available CLI adapters.
+   To run a verified headless request through an installed adapter, use `python3 plugin/scripts/router.py cross-run antigravity-cli --print "Reply exactly OK" --output-format stream-json`.
 5. Run `python3 plugin/scripts/router.py setup --source cc-switch --auto` to prepare the service and activate the current eligible Codex model. If the current model is not in the verified catalog, the command stops before changing the route and opens the local settings page for an explicit choice.
 6. Fully quit and reopen Codex to load the model catalog. For an IDE extension, restart the editor window.
 

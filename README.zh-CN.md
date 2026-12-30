@@ -62,6 +62,7 @@ Plan Relay 是 Codex Plan Router 的产品名。它通过一个 macOS 本机控�
 2. 保存编辑，并退出正在运行的 CC Switch 一次。
 3. 解压后打开 **安装.command** 或 **Install.command**。
 4. 运行 `python3 plugin/scripts/router.py clients` 查看可用 CLI 适配器。
+   如需通过已发现的适配器执行一次真实 headless 请求，可运行 `python3 plugin/scripts/router.py cross-run antigravity-cli --print "Reply exactly OK" --output-format stream-json`。
 5. 运行 `python3 plugin/scripts/router.py setup --source cc-switch --auto` 准备服务，并用当前已验证的 Codex 模型自动激活。如果当前模型不在已验证目录中，命令会在改路由前停止并打开设置页，等待明确选择。
 6. 完全退出并重新打开 Codex，载入模型目录；使用 IDE 扩展时，重启编辑器窗口。
 
