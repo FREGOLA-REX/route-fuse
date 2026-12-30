@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import sys
+import shutil
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
@@ -11,7 +12,7 @@ from cpr.cross_cli import ReadOnlyCliAdapter
 
 
 def main() -> None:
-    executable = "/Users/rex/.gemini/bin/agy"
+    executable = shutil.which("agy") or "agy"
     identity = ReadOnlyCliAdapter("antigravity", executable).discover()
     checks = {
         "client": identity.client_id == "antigravity",
