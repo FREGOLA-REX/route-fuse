@@ -2,7 +2,7 @@
 
 ## 当前判断
 
-仓库已经 public。当前公开品牌和仓库 slug 都是 `route-fuse`，Pages、sitemap、beta6 Release 和 Search Console property 已完成配置。新 Pages property 已通过 HTML 文件自动完成所有权验证，`sitemap.xml` 已成功提交，根页面和架构页的 URL Inspection 已请求优先抓取。当前检查结果仍是“尚未收录”，Google 的抓取和排名需要异步等待，不能提前写成已收录。仓库改名后所有公开入口都以新 slug 为准。
+仓库已经 public。当前公开品牌和仓库 slug 都是 `route-fuse`，Pages、sitemap、beta6 Release 和 Search Console property 已完成配置。新 Pages property 已通过 HTML 文件自动完成所有权验证，`sitemap.xml` 已成功提交。2026-12-30 的 URL Inspection 已明确返回“网址已收录到 Google”和“网页已编入索引”。普通 Google 搜索也已经能返回 RouteFuse Pages 根页面和架构页。Google 结果仍会有延迟，普通搜索的排名和覆盖范围需要持续观察，不能把一次查询当成稳定排名。
 
 对外品牌和仓库统一采用 **RouteFuse**，首屏同时使用 `Codex Plan failover`、`CC Switch subscription routing`、`Gemini CLI`、`Antigravity CLI` 和 `local AI CLI routing`。README、GitHub description、topics、canonical、JSON-LD、sitemap 和 robots 已统一到这个入口。客户端能力按真实适配器收据分层描述，不把发现或协议检查写成完整的写入与恢复支持。
 
@@ -24,8 +24,8 @@
 ### 第 3 周
 
 - 已用 Google Search Console 验证 RouteFuse Pages property 并提交 sitemap。
-- 已对根页面和架构页执行 URL Inspection 并请求编入索引。
-- 后续检查 `site:` 查询、索引覆盖、查询词、下载和 issue 转化，不把提交请求当作已经收录。
+- 已对根页面和架构页执行 URL Inspection。根页面当前显示已收录，架构页已能出现在 `site:yyfmi-dot.github.io/route-fuse` 的普通搜索结果中。
+- 后续检查 `site:` 查询、索引覆盖、查询词、下载和 issue 转化。GitHub 仓库本身的 `site:github.com/yyfmi-dot/route-fuse` 结果尚未观察到，不能把 Pages 收录写成仓库页已经收录。
 - 通过 release、文档引用和真实用户教程获得外部链接，不使用自动评论、批量私信或虚假 star。
 
 ### 第 4 周
