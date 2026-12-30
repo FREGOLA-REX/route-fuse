@@ -39,13 +39,25 @@ The opt-in harness `tests/live_persistent_cc_probe.py` additionally completed on
 
 A separate real Plan-to-API continuation canary returned the upstream error `Quota exceeded` on the API route. That result is recorded as an API quota condition and is not counted as a Router protocol failure. API fallback remains unaccepted until an authorized API organization with available quota completes the same continuation case.
 
-The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The current source test gate has 30 passing unit tests, and the local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, source audit, cross-CLI normalization, and package scan all passed in this batch.
+The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The beta3 source test gate has 34 passing Router unit tests and 117 audited source files. The local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, cross-CLI normalization, in-memory cross-CLI failover, and package scan all passed in the final batch.
 
 ## Cross-CLI adapter acceptance — 2026-12-30
 
 The Router discovers installed `agy` and `gemini` executables and normalizes their public headless JSONL events into `router.cli.event.v1`. A real Antigravity 1.6.5 or newer stream-json request and a real Gemini CLI 0.74.1 version/help probe passed. The Gemini headless invocation reached the native CLI and stopped at its current account-authentication boundary. No client configuration or credential file was copied.
 
-The cross-CLI adapter currently accepts discovery and stream observation. Native route writes, automatic provider switching, and restore stay refused until each client has a real write receipt, restore receipt, tool-call receipt, and failure/recovery receipt. This is a capability boundary rather than a simulated support claim.
+The cross-CLI adapter currently accepts discovery, stream observation and one-shot in-memory failover. Native route writes and restore stay refused until each client has a real write receipt, restore receipt, tool-call receipt and failure/recovery receipt. This is a capability boundary rather than a simulated support claim.
+
+## Current beta3 full-chain acceptance — 2026-12-30
+
+The repository acceptance runner passed 22 suites at `2026-12-30T05:43:52Z`.
+It includes 34 Router tests, 117 source files audited, real Codex and
+Antigravity `agy 1.6.6` requests, Gemini authentication-boundary probing,
+persistent Plan verification, cross-CLI automatic failover, physical
+ScreenCaptureKit, a real local HTTPS Skydive bridge contract, an HTTPS
+read-only control surface, official `@modelcontextprotocol/server-filesystem`
+execution, 49 Agent Habitat tests and 34 Interview Coach tests. Evidence hashes
+and screenshots are listed in
+the workspace evidence manifest `acceptance-evidence-manifest-20261230.json`.
 
 ## What remains unverified
 
