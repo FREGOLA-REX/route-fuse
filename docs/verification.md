@@ -43,7 +43,7 @@ The bundled catalog projection adds `disabled` only for models whose client cata
 
 ## Cross-CLI adapter acceptance — 2026-12-30
 
-The Router discovers installed `agy` and `gemini` executables and normalizes their public headless JSONL events into `router.cli.event.v1`. A real Antigravity 1.6.5 stream-json request and a real Gemini CLI 0.74.1 version/help probe passed. The Gemini headless invocation reached the native CLI and stopped at its current account-authentication boundary. No client configuration or credential file was copied.
+The Router discovers installed `agy` and `gemini` executables and normalizes their public headless JSONL events into `router.cli.event.v1`. A real Antigravity 1.6.5 or newer stream-json request and a real Gemini CLI 0.74.1 version/help probe passed. The Gemini headless invocation reached the native CLI and stopped at its current account-authentication boundary. No client configuration or credential file was copied.
 
 The cross-CLI adapter currently accepts discovery and stream observation. Native route writes, automatic provider switching, and restore stay refused until each client has a real write receipt, restore receipt, tool-call receipt, and failure/recovery receipt. This is a capability boundary rather than a simulated support claim.
 

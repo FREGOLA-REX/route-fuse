@@ -9,7 +9,7 @@ import os
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
-from cpr.cross_cli import ReadOnlyCliAdapter, discover_installed
+from cpr.cross_cli import ReadOnlyCliAdapter, discover_installed, version_at_least
 
 
 def main() -> None:
@@ -18,7 +18,7 @@ def main() -> None:
     identity = ReadOnlyCliAdapter("antigravity", executable).discover()
     checks = {
         "client": identity.client_id == "antigravity",
-        "version_contains_1_6_5": "1.6.5" in identity.version,
+        "version_at_least_1_6_5": version_at_least(identity.version, (1, 6, 5)),
         "discovery_enabled": identity.capabilities.can_discover,
         "write_route_disabled": not identity.capabilities.can_write_route,
         "restore_disabled": not identity.capabilities.can_restore,

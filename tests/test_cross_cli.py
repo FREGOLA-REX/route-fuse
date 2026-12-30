@@ -14,7 +14,7 @@ sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor"
 
 from cpr import cross_cli
 from cpr.cross_cli import (AdapterRegistry, ReadOnlyCliAdapter, discover_installed,
-                           normalize_event, normalize_stream)
+                           normalize_event, normalize_stream, version_at_least)
 
 
 class CrossCliTests(unittest.TestCase):
@@ -70,6 +70,11 @@ class CrossCliTests(unittest.TestCase):
                          ["session_started", "progress", "completed"])
         self.assertEqual(events[-1]["rawType"], "result")
 
+    def test_discovery_accepts_newer_antigravity_patch_versions(self):
+        self.assertTrue(version_at_least("agy 1.6.5", (1, 6, 5)))
+        self.assertTrue(version_at_least("agy 1.6.6", (1, 6, 5)))
+        self.assertFalse(version_at_least("agy 1.6.4", (1, 6, 5)))
+
     def test_codex_events_map_to_common_lifecycle(self):
         events = list(normalize_stream("codex", [
             '{"type":"thread.started","thread_id":"t1"}\n',
@@ -103,7 +108,7 @@ class CrossCliTests(unittest.TestCase):
         if "antigravity-cli" not in clients:
             self.skipTest("agy is not installed on this machine")
         item = clients["antigravity-cli"]
-        self.assertEqual(item.version, "1.6.5")
+        self.assertTrue(version_at_least(item.version, (1, 6, 5)))
         self.assertTrue(item.capabilities.can_stream)
         self.assertFalse(item.capabilities.can_write_route)
         self.assertFalse(item.capabilities.can_restore)

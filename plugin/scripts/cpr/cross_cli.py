@@ -136,6 +136,14 @@ def _probe(executable: Path) -> str:
     return output.splitlines()[0][:160]
 
 
+def version_at_least(value: str, minimum: tuple[int, int, int]) -> bool:
+    """Check a CLI semantic version without pinning discovery to a patch release."""
+    match = re.search(r"(?<!\d)(\d+)\.(\d+)\.(\d+)(?!\d)", value)
+    if not match:
+        return False
+    return tuple(int(part) for part in match.groups()) >= minimum
+
+
 def discover_installed() -> list[CliDescriptor]:
     """Discover installed clients without opening or copying credential files."""
     descriptors: list[CliDescriptor] = []
