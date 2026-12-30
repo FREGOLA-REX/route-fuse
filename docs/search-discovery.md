@@ -1,10 +1,10 @@
-# codex-plan-router 开源增长与搜索可见性方案
+# plan-relay 开源增长与搜索可见性方案
 
 ## 当前判断
 
-仓库已经 public。2026-12-30 的 Search Console URL Inspection 已显示 Plan Relay 根 URL 已收录到 Google。当前公开品牌为 Plan Relay，仓库 slug 仍保留 `codex-plan-router`，Pages、sitemap、beta3 Release 和 Search Console property 已完成配置。更名不能保证索引，还会破坏已有链接，所以继续保留 `codex-plan-router` slug。
+仓库已经 public。2026-12-30 的 Search Console URL Inspection 已显示 Plan Relay 根 URL 已收录到 Google。当前公开品牌和仓库 slug 都是 `plan-relay`，Pages、sitemap、beta4 Release 和 Search Console property 已完成配置。仓库改名后所有公开入口都以新 slug 为准。
 
-对外品牌采用 **Plan Relay**，仓库名继续保留 `codex-plan-router` 以保持现有链接和搜索信号。首屏同时使用 `Codex Plan failover`、`CC Switch subscription routing`、`Gemini CLI`、`Antigravity CLI` 和 `local AI CLI routing`。README、GitHub description、topics、canonical、JSON-LD、sitemap 和 robots 已统一到这个入口。客户端能力按真实适配器收据分层描述，不把发现或协议检查写成完整的写入与恢复支持。
+对外品牌和仓库统一采用 **Plan Relay**，首屏同时使用 `Codex Plan failover`、`CC Switch subscription routing`、`Gemini CLI`、`Antigravity CLI` 和 `local AI CLI routing`。README、GitHub description、topics、canonical、JSON-LD、sitemap 和 robots 已统一到这个入口。客户端能力按真实适配器收据分层描述，不把发现或协议检查写成完整的写入与恢复支持。
 
 ## 三十天行动
 
@@ -29,7 +29,7 @@
 
 ### 第 4 周
 
-- 根据查询词和安装转化改写标题与首屏，不修改仓库 slug。
+- 根据查询词和安装转化改写标题与首屏，保持 `plan-relay` 作为唯一公开仓库 slug。
 - 发布一个可复现的跨 CLI adapter 里程碑，只有真实 E2E 通过的客户端才加入首页支持列表。
 - 把增长指标写入每周报告。核心指标是独立访问、release 下载、安装成功率、真实 issue、贡献者和重复使用，不把 star 单独当作产品价值。
 

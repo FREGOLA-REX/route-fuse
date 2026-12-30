@@ -32,7 +32,7 @@ def prepare(destination):
                     raise RuntimeError("Unsafe upstream archive entry.")
             source.extractall(stage)
         tree = next(p for p in stage.iterdir() if p.is_dir())
-        patch = ROOT / "companion/patches/plan-router-bridge.patch"
+        patch = ROOT / "companion/patches/plan-relay-bridge.patch"
         subprocess.run(["git", "apply", "--check", str(patch)], cwd=tree, check=True)
         subprocess.run(["git", "apply", str(patch)], cwd=tree, check=True)
         tree.rename(destination)

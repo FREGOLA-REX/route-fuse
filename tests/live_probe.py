@@ -28,7 +28,7 @@ claims = json.loads(base64.urlsafe_b64decode(native["access_token"].split(".")[1
 smoke = router_binary()
 cli = Path(os.environ["CODEX_ROUTER_TEST_CLI"]) if os.environ.get("CODEX_ROUTER_TEST_CLI") else sorted((home / ".vscode/extensions").glob("openai.chatgpt-*/bin/macos-aarch64/codex"))[-1]
 report = {}
-with tempfile.TemporaryDirectory(prefix="codex-router-live-") as temp:
+with tempfile.TemporaryDirectory(prefix="plan-relay-live-") as temp:
     root = Path(temp)
     ch = root / "codex"
     ch.mkdir()

@@ -2,7 +2,7 @@
 
 | Component | Role | License / provenance |
 | --- | --- | --- |
-| [CC Switch](https://github.com/farion1231/cc-switch) 4.0.34 | Companion UI, account manager, native config writer | MIT, Copyright 2025 Jason Young. Pinned commit and archive hash in `companion/UPSTREAM.json`; changes in `companion/patches/plan-router-bridge.patch` |
+| [CC Switch](https://github.com/farion1231/cc-switch) 4.0.34 | Companion UI, account manager, native config writer | MIT, Copyright 2025 Jason Young. Pinned commit and archive hash in `companion/UPSTREAM.json`; changes in `companion/patches/plan-relay-bridge.patch` |
 | [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) 8.0.76 | Routing engine | MIT; official binary URLs and SHA-256 in `plugin/scripts/engine-release.json`; its license is retained when downloaded |
 | CLIProxyAPI 8.0.76 embedded catalogs | Offline bootstrap definitions | Copied from the MIT-licensed release source. File hashes and source are in `plugin/scripts/catalog/ORIGIN.json`, license alongside the files |
 | [TOMLKit](https://github.com/python-poetry/tomlkit) 0.13.3 | TOML editing | MIT, full notice at `plugin/scripts/vendor/TOMLKIT-LICENSE`, provenance at `plugin/scripts/vendor/ORIGIN.json` |

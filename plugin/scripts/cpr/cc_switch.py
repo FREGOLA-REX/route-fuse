@@ -29,9 +29,9 @@ def launch_companion(store):
         # A custom source may belong to another installation or an isolated test.
         return False
     candidates = [Path(store.settings()["companion_app"])] if store.settings().get("companion_app") else [
-        Path.home() / "Applications/CC Switch Plan Router.app", Path("/Applications/CC Switch Plan Router.app")]
+        Path.home() / "Applications/Plan Relay Companion.app", Path("/Applications/Plan Relay Companion.app")]
     for app in candidates:
-        if (app / "Contents/Resources/plan-router-companion.json").is_file():
+        if (app / "Contents/Resources/plan-relay-companion.json").is_file():
             subprocess.run(["open", "-g", str(app)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
             return True
     return False
@@ -42,7 +42,7 @@ def linked(store):
 
 
 def connection_path(store):
-    return Path(store.settings().get("cc_switch_home") or (Path.home() / ".cc-switch")) / "plan-router-bridge/connection.json"
+    return Path(store.settings().get("cc_switch_home") or (Path.home() / ".cc-switch")) / "plan-relay-bridge/connection.json"
 
 
 def request(store, path, value=None, timeout=5):

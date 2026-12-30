@@ -23,7 +23,7 @@ from smoke_support import router_binary
 if os.environ.get("CODEX_ROUTER_PERSISTENT_PROBE") != "1":
     raise SystemExit("Opt in with CODEX_ROUTER_PERSISTENT_PROBE=1; uses only local mock inference.")
 
-catalog_path = Path(os.environ.get("CODEX_ROUTER_PERSISTENT_CATALOG", "~/.codex/codex-plan-router-models.json")).expanduser()
+catalog_path = Path(os.environ.get("CODEX_ROUTER_PERSISTENT_CATALOG", "~/.codex/plan-relay-models.json")).expanduser()
 client_catalog = json.loads(catalog_path.read_text())
 client_model = next((item for item in client_catalog["models"] if item.get("slug") == "gpt-6.3-astra"), None)
 if not client_model or not client_model.get("model_messages", {}).get("persistent_instructions"):
@@ -104,7 +104,7 @@ with tempfile.TemporaryDirectory(prefix="persistent-router-probe-") as temporary
             f'[model_providers.custom]\nname="fixture"\nbase_url="http://127.0.0.1:{gateway_port}/v1"\n'
             'wire_api="responses"\nrequires_openai_auth=false\nexperimental_bearer_token="fixture"\n'
             'supports_websockets=false\n')
-        shutil.copy2(catalog_path, home / "codex-plan-router-models.json")
+        shutil.copy2(catalog_path, home / "plan-relay-models.json")
         cli = native_cli(os.environ.get("CODEX_ROUTER_TEST_CLI"))
         result = subprocess.run([str(cli), "exec", "--json", "--skip-git-repo-check",
                                  "Reply OK. Do not use tools."], cwd=root,

@@ -1,14 +1,14 @@
-<p align="center"><img src="docs/hero.svg" alt="Plan Relay — Codex Plan Router for local AI CLI routing" width="860"></p>
+<p align="center"><img src="docs/hero.svg" alt="Plan Relay — local AI CLI routing" width="860"></p>
 
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases/latest">Download beta3</a> · <a href="docs/ai-setup.md">AI setup guide</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/plan-relay/releases/latest">Download beta4</a> · <a href="docs/ai-setup.md">AI setup guide</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
 
-# Plan Relay — Codex Plan Router and AI CLI failover for macOS
+# Plan Relay — AI CLI failover for macOS
 
 **Local routing for Codex, Gemini CLI and Antigravity CLI with Codex Plan failover, API standby and conversation continuity.**
 
-Plan Relay is the product name for Codex Plan Router. It connects local AI CLIs through one macOS control plane. Codex uses the CC Switch companion and the subscription-first router. Gemini CLI and Antigravity CLI use their native non-interactive stream protocols and keep their own authentication and client configuration. Every adapter reports version, session, model, tool events and recovery receipts through the same local interface.
+Plan Relay is a local macOS control plane for AI CLI routing. It connects local AI CLIs through one macOS control plane. Codex uses the CC Switch companion and the subscription-first router. Gemini CLI and Antigravity CLI use their native non-interactive stream protocols and keep their own authentication and client configuration. Every adapter reports version, session, model, tool events and recovery receipts through the same local interface.
 
-> **Public beta3 · macOS · Apple Silicon**
+> **Public beta4 · macOS · Apple Silicon**
 
 ## Current support
 
@@ -58,7 +58,7 @@ The settings page currently uses Chinese. The companion is ad-hoc signed and is 
 
 ### Install
 
-1. Download the **macOS share ZIP** from the [latest beta3 Release](https://github.com/yyfmi-dot/codex-plan-router/releases/latest).
+1. Download the **macOS share ZIP** from the [latest beta4 Release](https://github.com/yyfmi-dot/plan-relay/releases/latest).
 2. Save your edits and quit the running CC Switch once.
 3. Extract the archive and open **Install.command** or **安装.command**.
 4. Run `python3 plugin/scripts/router.py clients` to inspect available CLI adapters. The output includes a non-secret native-auth readiness hint. `credential_present_unverified` and `native_state_present_unverified` still require a real short request before the CLI is considered usable.
@@ -113,4 +113,4 @@ Standalone credential management is available through `setup --source local`. Se
 
 This project's code is released under the [MIT License](LICENSE). It builds on [CC Switch](https://github.com/farion1231/cc-switch), [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI), and TOMLKit; see [third-party notices](THIRD_PARTY_NOTICES.md) for licenses and provenance.
 
-Codex Plan Router is an independent community project, unaffiliated with OpenAI or the upstream maintainers.
+Plan Relay is an independent community project, unaffiliated with OpenAI or the upstream maintainers.

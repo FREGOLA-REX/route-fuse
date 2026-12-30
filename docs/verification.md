@@ -23,7 +23,7 @@ Both requests and successful upstream responses retained `gpt-6.2-sol`. The user
 
 ## Clean macOS installation acceptance — 2026-11-18
 
-[GitHub run](https://github.com/yyfmi-dot/codex-plan-router/actions/runs/44253380230) · [redacted report](acceptance/clean-macos-2026-11-18.json) · harness: `tests/clean_macos_install.py`.
+[GitHub run](https://github.com/yyfmi-dot/plan-relay/actions/runs/44253380230) · [redacted report](acceptance/clean-macos-2026-11-18.json) · harness: `tests/clean_macos_install.py`.
 
 All **18 checks passed** on a new GitHub-hosted Apple Silicon VM running **macOS 15.8.2**, with **official Codex CLI 0.169.0**. The test used the real VM user's home, first asserted no existing CC Switch/router/native authentication/configuration, then downloaded the published `0.3.0-beta.1` share ZIP and verified its SHA-256. No developer checkout, existing engine binary, user login, or credential fixture was used as the installed payload.
 
@@ -39,7 +39,7 @@ The opt-in harness `tests/live_persistent_cc_probe.py` additionally completed on
 
 A separate real Plan-to-API continuation canary returned the upstream error `Quota exceeded` on the API route. That result is recorded as an API quota condition and is not counted as a Router protocol failure. API fallback remains unaccepted until an authorized API organization with available quota completes the same continuation case.
 
-The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The beta3 source test gate has 34 passing Router unit tests and 118 audited source files. The local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, cross-CLI normalization, in-memory cross-CLI failover, and package scan all passed in the final batch.
+The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The beta4 source test gate has 37 passing Router unit tests and 119 audited source files. The local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, cross-CLI normalization, in-memory cross-CLI failover, and package scan all passed in the final batch.
 
 ## Cross-CLI adapter acceptance — 2026-12-30
 
@@ -47,7 +47,7 @@ The Router discovers installed `agy` and `gemini` executables and normalizes the
 
 The cross-CLI adapter currently accepts discovery, stream observation and one-shot in-memory failover. Native route writes and restore stay refused until each client has a real write receipt, restore receipt, tool-call receipt and failure/recovery receipt. This is a capability boundary rather than a simulated support claim.
 
-## Current beta3 full-chain acceptance — 2026-12-30
+## Current beta4 full-chain acceptance — 2026-12-30
 
 The repository acceptance runner passed 22 suites at `2026-12-30T05:43:52Z`.
 It includes 34 Router tests, 118 source files audited, real Codex and

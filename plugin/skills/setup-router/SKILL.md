@@ -1,6 +1,6 @@
 ---
 name: setup-router
-description: Set up the macOS Codex Plan Router, connect an installed CC Switch companion, and open local routing settings; also supports explicitly requested independent OAuth setup.
+description: Set up the macOS Plan Relay, connect an installed CC Switch companion, and open local routing settings; also supports explicitly requested independent OAuth setup.
 ---
 
 Resolve ../../scripts/router.py relative to this SKILL.md. Use the packaged controller, not a guessed installed path.
@@ -13,7 +13,7 @@ In linked mode CC Switch owns accounts, API Keys, refresh tokens and Codex confi
 
 Gemini CLI and Antigravity CLI retain their own native login and configuration. Use the discovered headless adapters through `cross-run` only after checking their version and protocol. The adapters normalize `stream-json` events for observation, but do not claim route failover or native configuration writes until separate write and restore receipts are accepted.
 
-In the local page select an actually offered model and enable routing. CC Switch's Codex mode must be direct; its Plan Router card points to the local engine. Unsupported models are reported, never silently renamed. Installation alone does not activate routing. Restart Codex once after activation, then run python3 "<router.py>" status and report actual running/active state and pending history work.
+In the local page select an actually offered model and enable routing. CC Switch's Codex mode must be direct; its Plan Relay card points to the local engine. Unsupported models are reported, never silently renamed. Installation alone does not activate routing. Restart Codex once after activation, then run python3 "<router.py>" status and report actual running/active state and pending history work.
 
 If the user explicitly chooses independent credential management, use setup --source local. Users authorize fresh OAuth or enter Keys only in the local page, never chat or tool arguments. This mode refuses activation while CC Switch owns the same Codex directory. Restore the current route before changing source.
 

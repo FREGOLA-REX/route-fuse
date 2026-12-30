@@ -32,7 +32,7 @@ def port():
 
 
 def label(store):
-    return "dev.codex-plan-router." + hashlib.sha256(str(store.root).encode()).hexdigest()[:10]
+    return "dev.plan-relay." + hashlib.sha256(str(store.root).encode()).hexdigest()[:10]
 
 
 def plist(store):
@@ -180,7 +180,7 @@ def stop(store):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Codex Plan Router 本地插件")
+    parser = argparse.ArgumentParser(description="Plan Relay 本地插件")
     parser.add_argument("--root", help="独立的本机运行目录（测试/多实例时使用）")
     sub = parser.add_subparsers(dest="command", required=True)
     setup_parser = sub.add_parser("setup", help="准备路由程序和本机设置页面")

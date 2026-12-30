@@ -64,7 +64,7 @@ with tempfile.TemporaryDirectory(prefix="cc-linked-router-") as temporary:
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), Bridge)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    save(cc_home / "plan-router-bridge/connection.json", {"schema": 1, "host": "127.0.0.1",
+    save(cc_home / "plan-relay-bridge/connection.json", {"schema": 1, "host": "127.0.0.1",
          "port": server.server_port, "token": bridge_token})
     old = router_binary()
     target = engine.binary(store)

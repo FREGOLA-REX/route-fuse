@@ -4,7 +4,7 @@
  [features]
  default = []
  test-hooks = []
-+plan-router-bridge = []
++plan-relay-bridge = []
  
  [build-dependencies]
  tauri-build = { version = "2.4.0", features = [] }
@@ -22,7 +22,7 @@
              }
  
              // 自动更新：开关打开时后台定时检查并下载新版本（装不装由用户确认）
-+            #[cfg(not(feature = "plan-router-bridge"))]
++            #[cfg(not(feature = "plan-relay-bridge"))]
              crate::app_update::spawn_background_loop(app.handle().clone());
  
              // 异常退出恢复 + 代理状态自动恢复
@@ -30,7 +30,7 @@
                  // 定下各应用的直连 / 代理模式（处理旧版遗留的接管状态），再把代理模式的
                  // 应用接上。要排在通用配置片段的自动提取之后：它读的是直连的 live。
                  crate::mode::controller::startup(&state).await;
-+                #[cfg(feature = "plan-router-bridge")]
++                #[cfg(feature = "plan-relay-bridge")]
 +                {
 +                    let bridge_state = (*state).clone();
 +                    tauri::async_runtime::spawn(async move {
@@ -49,12 +49,12 @@
  
  pub fn auto_install_supported() -> bool {
 -    !is_portable() && platform_supports_self_install()
-+    !cfg!(feature = "plan-router-bridge") && !is_portable() && platform_supports_self_install()
++    !cfg!(feature = "plan-relay-bridge") && !is_portable() && platform_supports_self_install()
  }
  
  fn enabled() -> bool {
 -    crate::settings::get_settings().auto_update_enabled
-+    !cfg!(feature = "plan-router-bridge") && crate::settings::get_settings().auto_update_enabled
++    !cfg!(feature = "plan-relay-bridge") && crate::settings::get_settings().auto_update_enabled
  }
  
  fn pending_guard() -> std::sync::MutexGuard<'static, Option<PendingUpdate>> {
@@ -62,8 +62,8 @@
  }
  
  pub fn build_updater(app: &AppHandle) -> Result<Updater, String> {
-+    if cfg!(feature = "plan-router-bridge") {
-+        return Err("CC Switch Plan Router 联动版通过配套安装包更新，请勿覆盖为普通版本。".into());
++    if cfg!(feature = "plan-relay-bridge") {
++        return Err("Plan Relay Companion 联动版通过配套安装包更新，请勿覆盖为普通版本。".into());
 +    }
      let builder = app.updater_builder();
      // Windows 上 updater 以 `msiexec /passive /promptrestart` 安装 MSI。passive 没有模态框、
@@ -74,7 +74,7 @@
  /// 目标供应商对 `auth.json` 的要求。
  #[derive(Debug, Clone, Copy)]
  pub(crate) enum AuthTarget<'a> {
-+    /// The authenticated loopback Plan Router keeps the current native login.
++    /// The authenticated loopback Plan Relay keeps the current native login.
 +    PreserveCurrent,
      /// 直连的第三方：保留登录开关关闭时删掉 `auth.json`。
      ThirdParty { preserve: bool },
@@ -242,7 +242,7 @@
 +use tokio::sync::Mutex;
 +use crate::{AppState, AppType, Provider, ProviderService};
 +
-+const PROVIDER_ID: &str = "codex-plan-router-linked";
++const PROVIDER_ID: &str = "plan-relay-linked";
 +const SCHEMA: u32 = 1;
 +
 +#[derive(Clone)]
@@ -261,7 +261,7 @@
 +    failure(StatusCode::CONFLICT, "cc_operation_failed")
 +}
 +fn directory() -> PathBuf {
-+    crate::config::get_app_config_dir().join("plan-router-bridge")
++    crate::config::get_app_config_dir().join("plan-relay-bridge")
 +}
 +
 +fn valid_endpoint(value: &str) -> bool {
@@ -280,7 +280,7 @@
 +/// Only our explicit loopback card preserves the managed native login. Ordinary
 +/// third-party cards retain upstream CC Switch's existing login policy.
 +pub(crate) fn owns_provider(provider: &Provider) -> bool {
-+    if !cfg!(feature = "plan-router-bridge") || provider.id != PROVIDER_ID {
++    if !cfg!(feature = "plan-relay-bridge") || provider.id != PROVIDER_ID {
 +        return false;
 +    }
 +    let config = provider.settings_config.get("config").and_then(Value::as_str).unwrap_or("");
@@ -381,7 +381,7 @@
 +            serde_json::to_string(&input.model).unwrap());
 +        // The router owns this derived native catalog, CC Switch owns the config
 +        // pointer. Keep all user-selectable models, rather than a single card model.
-+        let catalog_path = crate::codex_config::get_codex_config_dir().join("codex-plan-router-models.json");
++        let catalog_path = crate::codex_config::get_codex_config_dir().join("plan-relay-models.json");
 +        if catalog_path.is_file() {
 +            let bytes = std::fs::read(&catalog_path).map_err(internal)?;
 +            if bytes.len() > 8 * 1024 * 1024 {
@@ -393,9 +393,9 @@
 +            }
 +            config.push_str(&format!("model_catalog_json = {}\n", serde_json::to_string(&catalog_path).unwrap()));
 +        }
-+        config.push_str(&format!("[model_providers.custom]\nname = \"Plan Router\"\nbase_url = {}\nwire_api = \"responses\"\nexperimental_bearer_token = {}\nsupports_websockets = false\n",
++        config.push_str(&format!("[model_providers.custom]\nname = \"Plan Relay\"\nbase_url = {}\nwire_api = \"responses\"\nexperimental_bearer_token = {}\nsupports_websockets = false\n",
 +            serde_json::to_string(&input.base_url).unwrap(), serde_json::to_string(&input.bearer).unwrap()));
-+        let provider = Provider::with_id(PROVIDER_ID.into(), "Plan Router · CC 联动".into(),
++        let provider = Provider::with_id(PROVIDER_ID.into(), "Plan Relay · CC 联动".into(),
 +            json!({"config": config, "auth": {}}), None);
 +        ProviderService::activate_plan_router(&state.app, provider, &directory().join("route-before.json"))
 +            .map_err(route_failure)?;
@@ -517,7 +517,7 @@
 +        let native = json!({"auth_mode":"chatgpt", "tokens":{"access_token": "native-access", "refresh_token":"native-refresh", "id_token":id_token, "account_id":"plan-fixture"}});
 +        crate::config::write_json_file_private(&crate::codex_config::get_codex_auth_path(), &native).unwrap();
 +        let native_bytes = std::fs::read(crate::codex_config::get_codex_auth_path()).unwrap();
-+        let catalog_path = crate::codex_config::get_codex_config_dir().join("codex-plan-router-models.json");
++        let catalog_path = crate::codex_config::get_codex_config_dir().join("plan-relay-models.json");
 +        let catalog_models = crate::codex_config::load_codex_bundled_models().unwrap();
 +        assert!(catalog_models.len() > 1);
 +        crate::config::write_json_file_private(&catalog_path, &json!({"models": catalog_models})).unwrap();
@@ -529,7 +529,7 @@
 +        let config = std::fs::read_to_string(crate::codex_config::get_codex_config_path()).unwrap();
 +        assert!(config.contains("127.0.0.1:45678/v1"));
 +        assert!(config.contains("model_provider = \"custom\""));
-+        assert!(config.contains("codex-plan-router-models.json"));
++        assert!(config.contains("plan-relay-models.json"));
 +        let live: toml::Value = config.parse().unwrap();
 +        assert_eq!(live["model_reasoning_effort"].as_str(), Some("xhigh"));
 +        let catalog: Value = crate::config::read_json_file(&catalog_path).unwrap();
@@ -547,10 +547,10 @@
 +    }
 +}
 --- /dev/null
-+++ b/src-tauri/tauri.plan-router.conf.json
++++ b/src-tauri/tauri.plan-relay.conf.json
 @@ -0,0 +1,5 @@
 +{
-+  "productName": "CC Switch Plan Router",
++  "productName": "Plan Relay Companion",
 +  "bundle": {"targets": ["app"], "createUpdaterArtifacts": false},
 +  "plugins": {"updater": {"endpoints": []}}
 +}

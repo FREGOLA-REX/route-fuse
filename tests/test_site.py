@@ -18,13 +18,13 @@ class ProductSiteTests(unittest.TestCase):
         self.assertIn("CC Switch subscription-first routing", self.page)
 
     def test_canonical_and_structured_data_point_to_first_party_origin(self):
-        self.assertIn('rel="canonical" href="https://yyfmi-dot.github.io/codex-plan-router/"', self.page)
-        self.assertIn('"alternateName":["Codex Plan Router","Codex Plan Failover"]', self.page)
-        self.assertIn('"codeRepository":"https://github.com/yyfmi-dot/codex-plan-router"', self.page)
+        self.assertIn('rel="canonical" href="https://yyfmi-dot.github.io/plan-relay/"', self.page)
+        self.assertIn('"alternateName":["Plan Relay","Codex Plan Failover"]', self.page)
+        self.assertIn('"codeRepository":"https://github.com/yyfmi-dot/plan-relay"', self.page)
 
     def test_sitemap_and_robots_are_consistent(self):
-        self.assertIn("https://yyfmi-dot.github.io/codex-plan-router/sitemap.xml", self.robots)
-        self.assertRegex(self.sitemap, r"<loc>https://yyfmi-dot\.github\.io/codex-plan-router/</loc>")
+        self.assertIn("https://yyfmi-dot.github.io/plan-relay/sitemap.xml", self.robots)
+        self.assertRegex(self.sitemap, r"<loc>https://yyfmi-dot\.github\.io/plan-relay/</loc>")
         self.assertIn("<lastmod>", self.sitemap)
 
 

@@ -1,4 +1,4 @@
-# Codex Plan Router 跨 CLI 架构候选
+# Plan Relay 跨 CLI 架构
 
 ## 现状
 

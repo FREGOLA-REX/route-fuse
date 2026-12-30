@@ -47,7 +47,7 @@ def lock(path: Path, blocking=True, shared=False):
 class Store:
     def __init__(self, root=None):
         self.root = Path(root or os.environ.get("CODEX_PLAN_ROUTER_HOME") or
-                         (Path.home() / ".local/share/codex-plan-router")).expanduser().resolve()
+                         (Path.home() / ".local/share/plan-relay")).expanduser().resolve()
         self.data = self.root / "data"
         self.runtime = self.root / "runtime"
         self.settings_path = self.data / "settings.json"

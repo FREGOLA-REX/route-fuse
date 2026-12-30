@@ -51,7 +51,7 @@ try:
     checks["cross_origin_rejected"] = call("/api/status", origin_header="https://example.com")[0] == 403
     checks["dns_rebinding_host_rejected"] = call("/api/status", host="attacker.example")[0] == 403
     page = call("/", auth=False)
-    checks["settings_page_served"] = page[0] == 200 and b"Codex Plan Router" in page[1]
+    checks["settings_page_served"] = page[0] == 200 and b"Plan Relay" in page[1]
     login_code, login_body = call("/api/login", {})
     login = json.loads(login_body)
     checks["independent_oauth_flow_starts"] = login_code == 200 and login.get("url", "").startswith("https://auth.openai.com/") and bool(login.get("state"))

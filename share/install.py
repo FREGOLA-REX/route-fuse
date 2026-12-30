@@ -15,7 +15,7 @@ import tempfile
 import time
 
 BASE = Path(__file__).resolve().parent
-PAYLOAD = BASE / "plugins/codex-plan-router"
+PAYLOAD = BASE / "plugins/plan-relay"
 sys.path[:0] = [str(PAYLOAD / "scripts"), str(PAYLOAD / "scripts/vendor")]
 from cpr.storage import atomic
 from cpr.host import native_cli
@@ -28,8 +28,8 @@ def install_companion():
     archive = BASE / metadata["file"]
     if hashlib.sha256(archive.read_bytes()).hexdigest() != metadata["sha256"]:
         raise RuntimeError("CC Switch 配套包校验失败，未安装。")
-    target = Path.home() / "Applications/CC Switch Plan Router.app"
-    marker = target / "Contents/Resources/plan-router-companion.json"
+    target = Path.home() / "Applications/Plan Relay Companion.app"
+    marker = target / "Contents/Resources/plan-relay-companion.json"
     already_current = marker.exists() and json.loads(marker.read_text()).get("build") == metadata["build"]
     processes = subprocess.run(["pgrep", "-x", "cc-switch"], capture_output=True, text=True)
     running = processes.returncode == 0
@@ -46,7 +46,7 @@ def install_companion():
             info = plistlib.loads((target / "Contents/Info.plist").read_bytes())
             if info.get("CFBundleIdentifier") != metadata["bundle_id"] or not marker.exists():
                 raise RuntimeError("目标应用目录不是我们的联动版，未覆盖。")
-        with tempfile.TemporaryDirectory(prefix=".plan-router-install-", dir=target.parent) as temporary:
+        with tempfile.TemporaryDirectory(prefix=".plan-relay-install-", dir=target.parent) as temporary:
             stage = Path(temporary)
             subprocess.run(["ditto", "-x", "-k", str(archive), str(stage)], check=True, capture_output=True)
             incoming = stage / target.name
@@ -54,7 +54,7 @@ def install_companion():
             if info.get("CFBundleIdentifier") != metadata["bundle_id"]:
                 raise RuntimeError("配套应用标识校验失败。")
             subprocess.run(["codesign", "--verify", "--deep", "--strict", str(incoming)], check=True, capture_output=True)
-            backup = target.with_name("CC Switch Plan Router.previous.app")
+            backup = target.with_name("Plan Relay Companion.previous.app")
             if target.exists():
                 if backup.exists():
                     shutil.rmtree(backup)
@@ -84,23 +84,23 @@ def main():
     if not args.register_only and not args.plugin_only:
         print("正在安装 CC Switch 联动版，继续使用你现有的账号库…", flush=True)
         companion = install_companion()
-    destination = Path(args.destination or (Path.home() / ".local/share/codex-plan-router/marketplace")).expanduser().resolve()
+    destination = Path(args.destination or (Path.home() / ".local/share/plan-relay/marketplace")).expanduser().resolve()
     codex_home = Path(args.codex_home or os.environ.get("CODEX_HOME") or (Path.home() / ".codex")).expanduser().resolve()
     identity = json.loads((PAYLOAD / "plugin.json").read_text())
-    assert identity["name"] == "codex-plan-router"
-    target = destination / "plugins/codex-plan-router"
+    assert identity["name"] == "plan-relay"
+    target = destination / "plugins/plan-relay"
     if target.exists() and not (target / "plugin.json").exists():
         raise RuntimeError("安装目录里有其他文件，未覆盖。请更换 --destination。")
     if (target / "plugin.json").exists():
-        if json.loads((target / "plugin.json").read_text()).get("name") != "codex-plan-router":
+        if json.loads((target / "plugin.json").read_text()).get("name") != "plan-relay":
             raise RuntimeError("该安装目录由其他插件使用，未覆盖。")
     shutil.copytree(PAYLOAD, target, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     marketplace = {
-        "name": "codex-plan-router-local",
-        "interface": {"displayName": "Codex Plan Router 本机插件"},
+        "name": "plan-relay-local",
+        "interface": {"displayName": "Plan Relay 本机插件"},
         "plugins": [{
-            "name": "codex-plan-router",
-            "source": {"source": "local", "path": "./plugins/codex-plan-router"},
+            "name": "plan-relay",
+            "source": {"source": "local", "path": "./plugins/plan-relay"},
             "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
             "category": "Productivity",
         }],
@@ -115,11 +115,11 @@ def main():
     if result.returncode:
         raise RuntimeError("Codex 未接受插件源；请确认客户端版本并重试。你的模型路由未修改。")
     result = subprocess.run(
-        [str(cli), "plugin", "add", "codex-plan-router@codex-plan-router-local", "--json"],
+        [str(cli), "plugin", "add", "plan-relay@plan-relay-local", "--json"],
         env=env, capture_output=True, text=True)
     if result.returncode:
         raise RuntimeError("插件源已注册，但原生安装未完成；请在 Codex 插件目录中选择该插件并安装。")
-    print("插件已通过 Codex 原生命令安装。重新打开 Codex 后可看到 Codex Plan Router。", flush=True)
+    print("插件已通过 Codex 原生命令安装。重新打开 Codex 后可看到 Plan Relay。", flush=True)
     if not args.register_only:
         print("正在准备本机路由，完成后可在设置页查看联动账号并启用…", flush=True)
         result = subprocess.run([sys.executable, str(target / "scripts/router.py"), "setup",

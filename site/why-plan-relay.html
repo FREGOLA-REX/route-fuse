@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why Plan Relay exists | Local AI CLI routing with honest failover</title>
   <meta name="description" content="The architecture and measured boundaries behind Plan Relay, a local macOS control plane for Codex, Gemini CLI and Antigravity.">
-  <link rel="canonical" href="https://yyfmi-dot.github.io/codex-plan-router/why-plan-relay.html">
+  <link rel="canonical" href="https://yyfmi-dot.github.io/plan-relay/why-plan-relay.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Why Plan Relay exists">
   <meta property="og:description" content="How Plan Relay preserves native CLI ownership while adding local routing and measured cross-CLI failover.">
-  <meta property="og:url" content="https://yyfmi-dot.github.io/codex-plan-router/why-plan-relay.html">
+  <meta property="og:url" content="https://yyfmi-dot.github.io/plan-relay/why-plan-relay.html">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":"Why Plan Relay exists","description":"The architecture and measured boundaries behind Plan Relay.","author":{"@type":"Person","name":"yyfmi-dot"},"publisher":{"@type":"Organization","name":"yyfmi-dot"},"mainEntityOfPage":"https://yyfmi-dot.github.io/codex-plan-router/why-plan-relay.html","isPartOf":{"@type":"SoftwareApplication","name":"Plan Relay"}}
+  {"@context":"https://schema.org","@type":"Article","headline":"Why Plan Relay exists","description":"The architecture and measured boundaries behind Plan Relay.","author":{"@type":"Person","name":"yyfmi-dot"},"publisher":{"@type":"Organization","name":"yyfmi-dot"},"mainEntityOfPage":"https://yyfmi-dot.github.io/plan-relay/why-plan-relay.html","isPartOf":{"@type":"SoftwareApplication","name":"Plan Relay"}}
   </script>
   <style>
     :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0d1117;color:#f0f6fc}
@@ -29,10 +29,10 @@
   <p>A client may expose a developer-facing <code>persistent</code> mode while its upstream request schema accepts a different value. Plan Relay keeps the developer instruction and sends the accepted wire value at the request boundary. For the current Codex path, <code>persistent</code> is represented as <code>reasoning.effort=disabled</code> and the persistent instruction is retained. This is a compatibility boundary, not a claim that every upstream implements persistent semantics natively.</p>
   <h2>Failover with receipts</h2>
   <p>Each attempted adapter emits a versioned <code>router.cli.event.v1</code> lifecycle. A failed attempt is retained as a redacted receipt, and the next adapter is tried only within the request's in-memory policy. Native route writes and restore stay disabled for clients without client-specific write and restore evidence.</p>
-  <div class="card"><strong>What beta3 actually proves</strong><ul><li>Real Codex Plan requests and persistent compatibility checks</li><li>Real Antigravity CLI 1.6.6 stream execution</li><li>Gemini CLI discovery and authentication-boundary handling</li><li>Cross-CLI automatic failover with redacted failure receipts</li><li>Local macOS acceptance evidence and reproducible release assets</li></ul></div>
+  <div class="card"><strong>What beta4 actually proves</strong><ul><li>Real Codex Plan requests and persistent compatibility checks</li><li>Real Antigravity CLI 1.6.6 stream execution</li><li>Gemini CLI discovery and authentication-boundary handling</li><li>Cross-CLI automatic failover with redacted failure receipts</li><li>Local macOS acceptance evidence and reproducible release assets</li></ul></div>
   <h2>What remains open</h2>
   <p>Natural quota exhaustion and recovery need a usable external account combination. Gemini personal authentication remains owned by Gemini CLI. Native route writes, notarized distribution and search ranking require their own external evidence. We publish those boundaries so a release can be evaluated from receipts instead of marketing claims.</p>
-  <p><a href="index.html">Back to the product page</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router">Source and verification</a></p>
+  <p><a href="index.html">Back to the product page</a> · <a href="https://github.com/yyfmi-dot/plan-relay">Source and verification</a></p>
   <p class="small">Plan Relay is an independent community project and is not affiliated with OpenAI, Google or CC Switch maintainers.</p>
 </main></body>
 </html>

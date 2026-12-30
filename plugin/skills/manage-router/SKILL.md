@@ -1,6 +1,6 @@
 ---
 name: manage-router
-description: Inspect, reopen settings, restore, or stop the installed local Codex Plan Router; use for routing failures, missing history, or disabling this plugin's routing.
+description: Inspect, reopen settings, restore, or stop the installed local Plan Relay; use for routing failures, missing history, or disabling this plugin's routing.
 ---
 
 Resolve ../../scripts/router.py from this skill directory. Use that controller, not raw credential files.

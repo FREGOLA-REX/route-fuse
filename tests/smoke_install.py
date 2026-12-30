@@ -10,14 +10,14 @@ import time
 
 BASE = Path(__file__).resolve().parents[1]
 VERSION = json.loads((BASE / "plugin/plugin.json").read_text())["version"]
-BUNDLE = BASE / ("dist/Codex-Plan-Router-macOS-" + VERSION)
+BUNDLE = BASE / ("dist/Plan-Relay-macOS-" + VERSION)
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
 from cpr.history import History
 from cpr.storage import Store
 from cpr.storage import lock
 
 cli = Path(os.environ["CODEX_ROUTER_TEST_CLI"]) if os.environ.get("CODEX_ROUTER_TEST_CLI") else sorted((Path.home() / ".vscode/extensions").glob("openai.chatgpt-*/bin/macos-aarch64/codex"))[-1]
-with tempfile.TemporaryDirectory(prefix="codex-router-installer-") as folder:
+with tempfile.TemporaryDirectory(prefix="plan-relay-installer-") as folder:
     work = Path(folder)
     home = work / "codex"
     home.mkdir()
@@ -61,7 +61,7 @@ with tempfile.TemporaryDirectory(prefix="codex-router-installer-") as folder:
         process.stdin.write(b'{"method":"initialized","params":{}}\n')
         process.stdin.flush()
         listing = rpc(1, "plugin/list", {"cwds": [str(work)]})
-        details = rpc(4, "plugin/read", {"marketplacePath":str(work / "marketplace/.agents/plugins/marketplace.json"), "pluginName":"codex-plan-router"})
+        details = rpc(4, "plugin/read", {"marketplacePath":str(work / "marketplace/.agents/plugins/marketplace.json"), "pluginName":"plan-relay"})
         (BASE / "dist/native-plugin-read-debug.json").write_text(json.dumps(details,indent=2))
         skills = rpc(2, "skills/list", {"cwds": [str(work)], "forceReload": True})
         def objects(value):
@@ -73,10 +73,10 @@ with tempfile.TemporaryDirectory(prefix="codex-router-installer-") as folder:
         (BASE / "dist/native-plugin-list-debug.json").write_text(json.dumps(listing,indent=2))
         (BASE / "dist/native-skills-list-debug.json").write_text(json.dumps(skills,indent=2))
         names = {d.get("name") for d in objects(skills)}
-        report["native_host_discovered_setup_skill"] = "codex-plan-router:setup-router" in names
-        report["native_host_discovered_manage_skill"] = "codex-plan-router:manage-router" in names
+        report["native_host_discovered_setup_skill"] = "plan-relay:setup-router" in names
+        report["native_host_discovered_manage_skill"] = "plan-relay:manage-router" in names
         report["native_host_discovered_plugin"] = any(
-            d.get("name") == "codex-plan-router" for d in objects(listing))
+            d.get("name") == "plan-relay" for d in objects(listing))
         # Verify the migration's lease protocol against an actual native owner.
         started = rpc(3, "thread/start", {"modelProvider": "openai", "model": "gpt-6.1-sol",
                                          "cwd": str(work), "historyMode": "legacy"})

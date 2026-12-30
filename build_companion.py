@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib
 import json
+import plistlib
 import shutil
 import subprocess
 
@@ -10,18 +11,23 @@ SOURCE = BASE / "companion/cc-switch"
 DIST = BASE / "dist"
 DIST.mkdir(exist_ok=True)
 version = json.loads((BASE / "plugin/plugin.json").read_text())["version"]
-app = SOURCE / "src-tauri/target/release/bundle/macos/CC Switch Plan Router.app"
+app = SOURCE / "src-tauri/target/release/bundle/macos/Plan Relay Companion.app"
 executable = app / "Contents/MacOS/cc-switch"
-assert executable.is_file(), "Build the companion with the plan-router-bridge feature first."
+assert executable.is_file(), "Build the companion with the plan-relay-bridge feature first."
 build = hashlib.sha256(executable.read_bytes()).hexdigest()
 marker = {"bridge_schema": 1, "version": version, "build": build, "cc_switch_version": "4.0.34"}
 resources = app / "Contents/Resources"
 resources.mkdir(exist_ok=True)
-(resources / "plan-router-companion.json").write_text(json.dumps(marker, indent=2) + "\n")
+(resources / "plan-relay-companion.json").write_text(json.dumps(marker, indent=2) + "\n")
+info_path = app / "Contents/Info.plist"
+info = plistlib.loads(info_path.read_bytes())
+info["CFBundleDisplayName"] = "Plan Relay Companion"
+info["CFBundleName"] = "Plan Relay Companion"
+info_path.write_bytes(plistlib.dumps(info, fmt=plistlib.FMT_XML, sort_keys=False))
 shutil.copy2(SOURCE / "LICENSE", resources / "CC-Switch-LICENSE")
 subprocess.run(["codesign", "--force", "--deep", "--sign", "-", str(app)], check=True, capture_output=True)
 subprocess.run(["codesign", "--verify", "--deep", "--strict", str(app)], check=True, capture_output=True)
-filename = "CC-Switch-Plan-Router-4.0.34-cpr" + version + "-arm64.zip"
+filename = "CC-Switch-Plan-Relay-4.0.34-cpr" + version + "-arm64.zip"
 archive = DIST / filename
 subprocess.run(["ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", str(app), str(archive)], check=True)
 metadata = dict(marker, file=filename, architecture="arm64", bundle_id="com.ccswitch.desktop",

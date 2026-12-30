@@ -15,6 +15,12 @@
 - Persistent Plan compatibility boundary and real cross-CLI E2E evidence.
 - Updated bilingual AI setup instructions and release verification records.
 
+## 0.3.0-beta.4 — Plan Relay unified product release
+
+- Unified product-facing name as Plan Relay across plugin UI, installer, README, Pages and release assets.
+- Added cross-CLI authentication readiness hints and hardened Gemini timeout failover handling.
+- Added 25-suite acceptance evidence, including 54 Agent Habitat tests and 12/12 corner-case E2E.
+
 ## 0.3.0-beta.1 — first public beta
 
 - Product-facing English and Simplified Chinese documentation, use cases, security boundaries, roadmap, and contribution guide.

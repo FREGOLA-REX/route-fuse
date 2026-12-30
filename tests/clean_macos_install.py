@@ -32,19 +32,19 @@ def run():
             'quarantine_approval_tested':False,'interactive_login_tested':False,'checks':{}}
     checks=report['checks']
     current_stage='preconditions'
-    router=Path.home()/'.local/share/codex-plan-router/marketplace/plugins/codex-plan-router/scripts/router.py'
-    app=Path.home()/'Applications/CC Switch Plan Router.app'
+    router=Path.home()/'.local/share/plan-relay/marketplace/plugins/plan-relay/scripts/router.py'
+    app=Path.home()/'Applications/Plan Relay Companion.app'
     def execute(command,timeout=180,env=None):
         result=subprocess.run([str(x) for x in command],capture_output=True,text=True,timeout=timeout,env=env)
         if result.returncode:
             raise RuntimeError('Command failed during '+current_stage+' (exit '+str(result.returncode)+')')
         return result.stdout
     def fetch(url,digest,path):
-        with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'codex-plan-router-acceptance'}),timeout=90) as response,path.open('wb') as output:
+        with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'plan-relay-acceptance'}),timeout=90) as response,path.open('wb') as output:
             shutil.copyfileobj(response,output)
         assert hashlib.sha256(path.read_bytes()).hexdigest()==digest,'Release digest mismatch'
     try:
-        absent=[Path.home()/'.cc-switch',Path.home()/'.local/share/codex-plan-router',Path.home()/'.codex/auth.json',Path.home()/'.codex/config.toml',app]
+        absent=[Path.home()/'.cc-switch',Path.home()/'.local/share/plan-relay',Path.home()/'.codex/auth.json',Path.home()/'.codex/config.toml',app]
         checks['no_preexisting_router_cc_or_codex_configuration']=not any(p.exists() for p in absent)
         assert checks['no_preexisting_router_cc_or_codex_configuration'],'Runner has preexisting application data; refusing to reuse it.'
         assert platform.machine()=='arm64','Apple Silicon runner required'
@@ -62,7 +62,7 @@ def run():
         env=dict(os.environ,PATH=str(cli_dir)+os.pathsep+os.environ['PATH'],CODEX_ROUTER_TEST_CLI=str(cli))
         report['native_cli']=execute([cli,'--version'],env=env).strip()
         execute(['ditto','-x','-k',share,out])
-        bundle=out/('Codex-Plan-Router-macOS-'+manifest['router_version'])
+        bundle=out/('Plan-Relay-macOS-'+manifest['router_version'])
         checks['both_install_commands_executable']=all(os.access(bundle/name,os.X_OK) for name in ('Install.command','安装.command'))
         current_stage='full_colleague_installer'
         execute([sys.executable,bundle/'install.py','--codex-cli',cli],timeout=240,env=env)
@@ -87,7 +87,7 @@ def run():
         checks['api_sources_empty']=not status.get('api_keys')
         checks['routing_requires_explicit_activation']=status.get('active') is False
         checks['native_auth_not_created']=not (Path.home()/'.codex/auth.json').exists()
-        state_dir=Path.home()/'.local/share/codex-plan-router/data'
+        state_dir=Path.home()/'.local/share/plan-relay/data'
         checks['runtime_private_permissions']=all((state_dir/name).stat().st_mode&0o777==0o600 for name in ('settings.json','access.json','engine.json'))
         current_stage='native_plugin_loader_and_writer_lease'
         execute([sys.executable,ROOT/'tests/smoke_install.py'],env=env)
