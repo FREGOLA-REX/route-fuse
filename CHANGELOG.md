@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0-beta.3 — compatibility maintenance release
+
+- Accept Antigravity CLI 1.6.5 and newer patch versions during discovery and real stream execution.
+- Keep the cross-CLI acceptance suite resilient to client patch updates while preserving the minimum supported version boundary.
+
 ## 0.3.0-beta.2 — Plan Relay cross-CLI beta
 
 - Plan Relay product name and public product site updates.
