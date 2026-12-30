@@ -2,31 +2,39 @@
 
 Date: 2026-12-30
 
+This record is kept as the publication summary. The beta6-specific test and
+asset record is in `routefuse-beta6-publication-20261230.md`.
+
 ## Release
 
 - Repository: https://github.com/yyfmi-dot/route-fuse
-- Release: `v0.3.0-beta.5`
+- Release: `v0.3.0-beta.6`
 - Pages: https://yyfmi-dot.github.io/route-fuse/
 - Architecture page: https://yyfmi-dot.github.io/route-fuse/why-route-fuse.html
 - Search Console property ownership: passed through the existing HTML verification file
 - Sitemap submission: accepted by Search Console
-- URL Inspection: root page and architecture page submitted to the priority crawl queue
+- URL Inspection: the root page reports `网址已收录到 Google` and `网页已编入索引`. Ordinary Google search returns the Pages root and architecture page.
 
 ## Download verification
 
-All four release URLs returned HTTP 200. The downloaded SHA-256 values matched the local build manifest.
+The beta6 release assets returned HTTP 200 and match the local build manifest.
 
-- `route-fuse-macos-0.3.0-beta.5.zip` `c5d4aac3ad9adff72927143397931d6ea9035f25d3a4a1f0f146d31be6498843`
-- `RouteFuse-macOS-0.3.0-beta.5-share.zip` `f0b6aedfb0c2c27f696da00e4184b628afb3526e71df9c3e73cb6e2ed173891b`
-- `CC-Switch-RouteFuse-4.0.34-routefuse0.3.0-beta.5-arm64.zip` `4557f530c48599bcf40602d5eacf77474fbbdbd636e9700025496268ce2fac76`
-- `SHA256SUMS.txt` `31b1b4f62d0c64d06b2c098daeae1c0b1ac499ba9bfc185e30bd3814ba44fa3d`
+- `route-fuse-macos-0.3.0-beta.6.zip` `868e06ae6b9824323db2029cab155ae898c1ba02c4ec2f06325c7179c47051f8`
+- `RouteFuse-macOS-0.3.0-beta.6-share.zip` `e55a3d1af03edba28ff7d6af897d87c7438e59e42f099def7afb2d61ca83cb17`
+- `CC-Switch-RouteFuse-4.0.34-routefuse0.3.0-beta.6-arm64.zip` `ae80bccdc04f4b8f293b32e592ccf54d8feae41e04e0a3cd37aba08d60a770cd`
+- `SHA256SUMS.txt` `9de6f74188629326e7b589f91e9a7d6f4e606d8dec30da254a2056390e80085c`
 
-## Screenshot
+## Screenshot evidence
 
-The Search Console URL Inspection confirmation screenshot is stored at
-`output/search-console-routefuse-index-request-20261230.png` with SHA-256
-`96d887d1f535151e52661af4f8a2ffbfb66043b36f5d81d40592ee9d46a7c3f5`.
+The original request screenshot is stored at
+`output/search-console-routefuse-index-request-20261230.png`.
+
+The current indexed-state screenshot is recorded in the workspace evidence as
+`routefuse-search-console-indexed-20261230.png` with SHA-256
+`2281ad0a90a0968a0c9f94804c58e53d9c18c919deac5f62d57a1f5bbf494784`.
 
 ## Boundary
 
-Search Console reported that the new pages were not indexed at inspection time. The request was accepted for priority crawling. Search ranking and final indexing remain asynchronous outcomes.
+The RouteFuse Pages root is indexed. Direct GitHub repository indexing has not
+been observed, and search ranking remains asynchronous. The companion remains
+ad-hoc signed and not Apple-notarized.
