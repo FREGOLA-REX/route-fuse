@@ -16,6 +16,22 @@ import tempfile
 BASE = Path(__file__).resolve().parents[1]
 
 
+def public_attempts(value: object) -> list[dict[str, object]]:
+    """Keep real-client receipts useful without publishing local paths."""
+    if not isinstance(value, list):
+        return []
+    result: list[dict[str, object]] = []
+    for item in value:
+        if not isinstance(item, dict):
+            continue
+        safe = dict(item)
+        executable = safe.pop("executable", None)
+        if isinstance(executable, str) and executable:
+            safe["executableName"] = Path(executable).name
+        result.append(safe)
+    return result
+
+
 def run_case(prompt: str, clients: str, timeout: int) -> tuple[int, list[dict[str, object]], str]:
     with tempfile.TemporaryDirectory(prefix="routefuse-cross-auto-") as root:
         process = subprocess.run(
@@ -73,10 +89,12 @@ def main() -> None:
     summary = {
         "codex": {"checks": codex_checks,
                   "eventTypes": [item.get("type") for item in codex_events],
-                  "attempts": codex_payload.get("attempts") if isinstance(codex_payload, dict) else []},
+                  "attempts": public_attempts(codex_payload.get("attempts"))
+                  if isinstance(codex_payload, dict) else []},
         "fallback": {"checks": fallback_checks,
                       "eventTypes": [item.get("type") for item in fallback_events],
-                      "attempts": fallback_payload.get("attempts") if isinstance(fallback_payload, dict) else []},
+                      "attempts": public_attempts(fallback_payload.get("attempts"))
+                      if isinstance(fallback_payload, dict) else []},
         "stderrObserved": bool(codex_stderr.strip() or fallback_stderr.strip()),
     }
     print(json.dumps(summary, ensure_ascii=False))
