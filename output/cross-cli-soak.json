@@ -1,0 +1,281 @@
+{
+  "iterations": [
+    {
+      "iteration": 1,
+      "returncode": 0,
+      "durationSeconds": 20.345,
+      "receipt": {
+        "codex": {
+          "checks": {
+            "process_success": true,
+            "selected_codex": true,
+            "codex_events_normalized": true
+          },
+          "eventTypes": [
+            "session_started",
+            "error",
+            "error",
+            "error",
+            "error",
+            "progress",
+            "text_delta",
+            "completed",
+            "auto_completed"
+          ],
+          "attempts": [
+            {
+              "client": "codex",
+              "attempt": 1,
+              "executable": "/Users/rex/.vscode/extensions/openai.chatgpt-26.1218.102019-darwin-arm64/bin/macos-aarch64/codex",
+              "returnCode": 0,
+              "eventTypes": [
+                "session_started",
+                "error",
+                "error",
+                "error",
+                "error",
+                "progress",
+                "text_delta",
+                "completed"
+              ],
+              "stdoutBytes": 1584,
+              "stderrSha256": "962f9263d2cc27e0e8967499e9fa0b898b278d3056ca8b941edf94d17d029274",
+              "status": "success"
+            }
+          ]
+        },
+        "fallback": {
+          "checks": {
+            "process_success": true,
+            "gemini_attempt_recorded": true,
+            "selected_antigravity": true,
+            "antigravity_completed": true
+          },
+          "eventTypes": [
+            "attempt_failed",
+            "session_started",
+            "progress",
+            "progress",
+            "progress",
+            "completed",
+            "auto_completed"
+          ],
+          "attempts": [
+            {
+              "client": "gemini-cli",
+              "attempt": 1,
+              "executable": "/Users/rex/.local/bin/gemini",
+              "returnCode": 1,
+              "eventTypes": [],
+              "stdoutBytes": 0,
+              "stderrSha256": "b5237acb9da4bb0186930731c4d822ec41bf698318500126f6c30d94234e10ec",
+              "status": "failed",
+              "reason": "auth"
+            },
+            {
+              "client": "antigravity-cli",
+              "attempt": 2,
+              "executable": "/Users/rex/.gemini/bin/agy",
+              "returnCode": 0,
+              "eventTypes": [
+                "session_started",
+                "progress",
+                "progress",
+                "progress",
+                "completed"
+              ],
+              "stdoutBytes": 2262,
+              "status": "success"
+            }
+          ]
+        },
+        "stderrObserved": false
+      }
+    },
+    {
+      "iteration": 2,
+      "returncode": 0,
+      "durationSeconds": 21.008,
+      "receipt": {
+        "codex": {
+          "checks": {
+            "process_success": true,
+            "selected_codex": true,
+            "codex_events_normalized": true
+          },
+          "eventTypes": [
+            "session_started",
+            "error",
+            "error",
+            "error",
+            "error",
+            "progress",
+            "text_delta",
+            "completed",
+            "auto_completed"
+          ],
+          "attempts": [
+            {
+              "client": "codex",
+              "attempt": 1,
+              "executable": "/Users/rex/.vscode/extensions/openai.chatgpt-26.1218.102019-darwin-arm64/bin/macos-aarch64/codex",
+              "returnCode": 0,
+              "eventTypes": [
+                "session_started",
+                "error",
+                "error",
+                "error",
+                "error",
+                "progress",
+                "text_delta",
+                "completed"
+              ],
+              "stdoutBytes": 1585,
+              "stderrSha256": "d75036e2608950f786facf39c2fe2e289e23ad16f0ee9c8394e60170d4067134",
+              "status": "success"
+            }
+          ]
+        },
+        "fallback": {
+          "checks": {
+            "process_success": true,
+            "gemini_attempt_recorded": true,
+            "selected_antigravity": true,
+            "antigravity_completed": true
+          },
+          "eventTypes": [
+            "attempt_failed",
+            "session_started",
+            "progress",
+            "progress",
+            "progress",
+            "completed",
+            "auto_completed"
+          ],
+          "attempts": [
+            {
+              "client": "gemini-cli",
+              "attempt": 1,
+              "executable": "/Users/rex/.local/bin/gemini",
+              "returnCode": 1,
+              "eventTypes": [],
+              "stdoutBytes": 0,
+              "stderrSha256": "b5237acb9da4bb0186930731c4d822ec41bf698318500126f6c30d94234e10ec",
+              "status": "failed",
+              "reason": "auth"
+            },
+            {
+              "client": "antigravity-cli",
+              "attempt": 2,
+              "executable": "/Users/rex/.gemini/bin/agy",
+              "returnCode": 0,
+              "eventTypes": [
+                "session_started",
+                "progress",
+                "progress",
+                "progress",
+                "completed"
+              ],
+              "stdoutBytes": 2262,
+              "status": "success"
+            }
+          ]
+        },
+        "stderrObserved": false
+      }
+    },
+    {
+      "iteration": 3,
+      "returncode": 0,
+      "durationSeconds": 20.49,
+      "receipt": {
+        "codex": {
+          "checks": {
+            "process_success": true,
+            "selected_codex": true,
+            "codex_events_normalized": true
+          },
+          "eventTypes": [
+            "session_started",
+            "error",
+            "error",
+            "error",
+            "error",
+            "progress",
+            "text_delta",
+            "completed",
+            "auto_completed"
+          ],
+          "attempts": [
+            {
+              "client": "codex",
+              "attempt": 1,
+              "executable": "/Users/rex/.vscode/extensions/openai.chatgpt-26.1218.102019-darwin-arm64/bin/macos-aarch64/codex",
+              "returnCode": 0,
+              "eventTypes": [
+                "session_started",
+                "error",
+                "error",
+                "error",
+                "error",
+                "progress",
+                "text_delta",
+                "completed"
+              ],
+              "stdoutBytes": 1585,
+              "stderrSha256": "7c01f05a6a02d5dc8f56f47214b47284e035568c4e341e26ddf20329ae6c7126",
+              "status": "success"
+            }
+          ]
+        },
+        "fallback": {
+          "checks": {
+            "process_success": true,
+            "gemini_attempt_recorded": true,
+            "selected_antigravity": true,
+            "antigravity_completed": true
+          },
+          "eventTypes": [
+            "attempt_failed",
+            "session_started",
+            "progress",
+            "progress",
+            "progress",
+            "completed",
+            "auto_completed"
+          ],
+          "attempts": [
+            {
+              "client": "gemini-cli",
+              "attempt": 1,
+              "executable": "/Users/rex/.local/bin/gemini",
+              "returnCode": 1,
+              "eventTypes": [],
+              "stdoutBytes": 0,
+              "stderrSha256": "b5237acb9da4bb0186930731c4d822ec41bf698318500126f6c30d94234e10ec",
+              "status": "failed",
+              "reason": "auth"
+            },
+            {
+              "client": "antigravity-cli",
+              "attempt": 2,
+              "executable": "/Users/rex/.gemini/bin/agy",
+              "returnCode": 0,
+              "eventTypes": [
+                "session_started",
+                "progress",
+                "progress",
+                "progress",
+                "completed"
+              ],
+              "stdoutBytes": 2262,
+              "status": "success"
+            }
+          ]
+        },
+        "stderrObserved": false
+      }
+    }
+  ],
+  "passed": true
+}
