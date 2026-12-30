@@ -28,7 +28,7 @@ Plan Relay 是 Codex Plan Router 的产品名。它通过一个 macOS 本机控�
 | 订阅优先路由 | 优先使用可用 Plan；当前账号不可用时尝试其他 Plan，再使用 API 备用通道。 |
 | 自由选择模型 | 默认沿用当前模型，并向 Codex 提供支持的模型列表。切换凭据时保留请求中的模型。 |
 | 连续的会话体验 | 保持稳定的连接配置，将已有对话统一到本机会话分组，迁移前自动备份。 |
-| 跨 CLI 执行 | 发现 Codex、Antigravity CLI 和 Gemini CLI，并归一化 headless 流事件，不复制凭据。 |
+| 跨 CLI 执行 | 发现 Codex、Antigravity CLI 和 Gemini CLI，归一化 headless 流事件，并支持单次内存级自动切换，不复制凭据。 |
 | 本机凭据管理 | CC Switch 负责登录与刷新凭据；经过认证的本机桥接向路由提供短期访问凭据。 |
 | 配置恢复 | 恢复原连接和历史分组，同时保留新消息与其他设置。 |
 | AI 操作说明 | 用一套发现、配置、验证和恢复步骤指导 Agent，见 [docs/ai-setup.md](docs/ai-setup.md)。 |
@@ -63,6 +63,7 @@ Plan Relay 是 Codex Plan Router 的产品名。它通过一个 macOS 本机控�
 3. 解压后打开 **安装.command** 或 **Install.command**。
 4. 运行 `python3 plugin/scripts/router.py clients` 查看可用 CLI 适配器。
    如需通过已发现的适配器执行一次真实 headless 请求，可运行 `python3 plugin/scripts/router.py cross-run antigravity-cli --print "Reply exactly OK" --output-format stream-json`。
+   如需在一次请求中按 Codex、Antigravity CLI、Gemini CLI 顺序进行内存级自动切换，可运行 `python3 plugin/scripts/router.py cross-auto-run "Reply exactly OK"`。这个命令不会修改客户端原生配置，也不会复制凭据。
 5. 运行 `python3 plugin/scripts/router.py setup --source cc-switch --auto` 准备服务，并用当前已验证的 Codex 模型自动激活。如果当前模型不在已验证目录中，命令会在改路由前停止并打开设置页，等待明确选择。
 6. 完全退出并重新打开 Codex，载入模型目录；使用 IDE 扩展时，重启编辑器窗口。
 

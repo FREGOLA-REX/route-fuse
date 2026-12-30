@@ -210,6 +210,10 @@ def main():
     cross_run = sub.add_parser("cross-run", help="在单个子进程中使用跨 CLI 路由投影")
     cross_run.add_argument("client", choices=("gemini-cli", "antigravity-cli"))
     cross_run.add_argument("arguments", nargs=argparse.REMAINDER)
+    cross_auto = sub.add_parser("cross-auto-run", help="按优先级在本机 CLI 间内存级尝试请求")
+    cross_auto.add_argument("prompt")
+    cross_auto.add_argument("--clients", help="逗号分隔的尝试顺序，默认 codex,antigravity-cli,gemini-cli")
+    cross_auto.add_argument("--timeout", type=int, default=90)
     args = parser.parse_args()
     store = Store(args.root)
     if args.command == "setup":
@@ -228,6 +232,10 @@ def main():
         # A child CLI gets the projection only in its own environment. The
         # router process never exports API credentials to its parent shell.
         return_code = cross_cli.run(store, args.client, args.arguments)
+        sys.exit(return_code)
+    elif args.command == "cross-auto-run":
+        requested = [item.strip() for item in (args.clients or "").split(",") if item.strip()] or None
+        return_code = cross_cli.auto_run(store, args.prompt, requested, args.timeout)
         sys.exit(return_code)
     elif args.command in ("cross-activate", "cross-restore") and not store.settings():
         result = {"installed": False}

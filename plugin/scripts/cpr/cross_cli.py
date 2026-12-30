@@ -11,8 +11,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Protocol
+import hashlib
 import json
 import re
+import secrets
 import shutil
 import subprocess
 
@@ -168,7 +170,7 @@ def _descriptor(client_id: str) -> CliDescriptor:
 
 def normalize_event(client_id: str, event: Mapping[str, Any]) -> dict[str, Any]:
     """Map native JSONL events into a small, loss-aware router event schema."""
-    # Gemini uses `type`, while Antigravity stream-json uses `event`.
+    # Gemini/Codex use `type`, while Antigravity stream-json uses `event`.
     # Resolve both at the boundary so downstream routing sees one lifecycle.
     raw_type = str(event.get("type") or event.get("event") or "unknown")
     if client_id == "gemini-cli":
@@ -200,6 +202,16 @@ def normalize_event(client_id: str, event: Mapping[str, Any]) -> dict[str, Any]:
         mapping = {"init": "session_started", "step_update": "progress",
                    "result": "completed", "error": "error"}
         normalized_type = mapping.get(raw_type, "client_event")
+        return {"schema": "router.cli.event.v1", "client": client_id,
+                "type": normalized_type, "rawType": raw_type, "payload": dict(event)}
+    if client_id == "codex":
+        mapping = {"thread.started": "session_started", "turn.started": "progress",
+                   "turn.completed": "completed", "error": "error"}
+        normalized_type = mapping.get(raw_type, "client_event")
+        if raw_type == "item.completed":
+            item = event.get("item") if isinstance(event.get("item"), Mapping) else {}
+            normalized_type = "text_delta" if item.get("type") == "agent_message" else (
+                "error" if item.get("type") == "error" else "client_event")
         return {"schema": "router.cli.event.v1", "client": client_id,
                 "type": normalized_type, "rawType": raw_type, "payload": dict(event)}
     return {"schema": "router.cli.event.v1", "client": client_id,
@@ -243,6 +255,134 @@ def run(store, client_id: str, arguments: list[str]) -> int:
                           "type": "stderr", "text": stderr[-4096:]}, ensure_ascii=False),
               flush=True)
     return code
+
+
+
+
+def _codex_executable() -> Path | None:
+    found = shutil.which("codex")
+    if found:
+        return Path(found)
+    candidates = sorted(Path.home().glob(".vscode/extensions/openai.chatgpt-*/bin/*/codex"))
+    return candidates[-1] if candidates else None
+
+
+def _auto_candidates(requested: Iterable[str] | None = None) -> list[tuple[str, Path]]:
+    names = list(requested or ("codex", "antigravity-cli", "gemini-cli"))
+    result: list[tuple[str, Path]] = []
+    for name in names:
+        if name == "codex":
+            executable = _codex_executable()
+        else:
+            try:
+                executable = Path(_descriptor(name).executable)
+            except RuntimeError:
+                executable = None
+        if executable and executable.is_file():
+            result.append((name, executable))
+    return result
+
+
+def _auto_command(client_id: str, executable: Path, prompt: str, timeout: int) -> list[str]:
+    if client_id == "codex":
+        return [str(executable), "exec", "--json", "--ephemeral", "--skip-git-repo-check",
+                "--sandbox", "read-only", prompt]
+    if client_id == "antigravity-cli":
+        return [str(executable), "--print", prompt, "--output-format", "stream-json",
+                "--print-timeout", f"{timeout}s", "--disable-slash-commands", "--sandbox"]
+    if client_id == "gemini-cli":
+        return [str(executable), "--prompt", prompt, "--output-format", "stream-json", "--skip-trust"]
+    raise ValueError("unsupported_auto_client")
+
+
+def _attempt_succeeded(client_id: str, events: list[dict[str, Any]], returncode: int) -> bool:
+    if returncode != 0:
+        return False
+    for event in events:
+        if event.get("type") != "completed":
+            continue
+        payload = event.get("payload") or {}
+        if client_id == "antigravity-cli":
+            result = payload.get("result") if isinstance(payload, Mapping) else {}
+            return str((result or {}).get("status", "")).upper() == "SUCCESS"
+        if client_id == "gemini-cli":
+            status = str(payload.get("status", "")) if isinstance(payload, Mapping) else ""
+            return status.lower() in ("success", "completed", "complete", "ok", "")
+        return True
+    return False
+
+
+def _failure_reason(client_id: str, events: list[dict[str, Any]], returncode: int,
+                    stderr: str) -> str:
+    text = stderr.lower()
+    if any(marker in text for marker in ("authentication", "no longer supported", "code assist", "unauthorized", "login")):
+        return "auth"
+    if any(marker in text for marker in ("quota", "usage limit", "rate limit", "429")):
+        return "quota"
+    if returncode == 124:
+        return "timeout"
+    if any(event.get("type") == "error" for event in events):
+        return "client_error"
+    return "process_exit"
+
+
+def auto_run(store, prompt: str, clients: Iterable[str] | None = None,
+             timeout: int = 90) -> int:
+    """Run one prompt across native CLIs in memory, preserving attempt receipts.
+
+    This is an orchestration boundary only. It never edits native CLI config,
+    copies credentials, or creates a second scheduler state store.
+    """
+    del store
+    if not isinstance(prompt, str) or not prompt.strip() or len(prompt) > 100_000:
+        raise ValueError("invalid_prompt")
+    if timeout < 1 or timeout > 600:
+        raise ValueError("invalid_timeout")
+    requested = list(clients) if clients is not None else None
+    candidates = _auto_candidates(requested)
+    run_id = secrets.token_hex(8)
+    attempts: list[dict[str, Any]] = []
+    for index, (client_id, executable) in enumerate(candidates, start=1):
+        command = _auto_command(client_id, executable, prompt, timeout)
+        try:
+            process = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True,
+                                     text=True, timeout=timeout + 15, check=False)
+            stdout, stderr, returncode = process.stdout, process.stderr, process.returncode
+        except subprocess.TimeoutExpired as error:
+            stdout = error.stdout or ""
+            stderr = error.stderr or ""
+            returncode = 124
+        events = list(normalize_stream(client_id, stdout.splitlines()))
+        for event in events:
+            event["autoRunId"] = run_id
+            event["attempt"] = index
+            print(json.dumps(event, ensure_ascii=False), flush=True)
+        succeeded = _attempt_succeeded(client_id, events, returncode)
+        receipt: dict[str, Any] = {
+            "client": client_id, "attempt": index, "executable": str(executable),
+            "returnCode": returncode, "eventTypes": [event.get("type") for event in events],
+            "stdoutBytes": len(stdout.encode()),
+        }
+        if stderr:
+            receipt["stderrSha256"] = hashlib.sha256(stderr.encode()).hexdigest()
+        if succeeded:
+            receipt["status"] = "success"
+            attempts.append(receipt)
+            print(json.dumps({"schema": "router.cli.event.v1", "client": "router",
+                              "type": "auto_completed", "autoRunId": run_id,
+                              "payload": {"selectedClient": client_id, "attempts": attempts}},
+                             ensure_ascii=False), flush=True)
+            return 0
+        receipt["status"] = "failed"
+        receipt["reason"] = _failure_reason(client_id, events, returncode, stderr)
+        attempts.append(receipt)
+        print(json.dumps({"schema": "router.cli.event.v1", "client": client_id,
+                          "type": "attempt_failed", "autoRunId": run_id,
+                          "attempt": index, "payload": receipt}, ensure_ascii=False), flush=True)
+    print(json.dumps({"schema": "router.cli.event.v1", "client": "router",
+                      "type": "auto_failed", "autoRunId": run_id,
+                      "payload": {"attempts": attempts}}, ensure_ascii=False), flush=True)
+    return 1
 
 
 def status(store) -> dict[str, Any]:

@@ -18,7 +18,12 @@ python3 plugin/scripts/router.py status
 python3 plugin/scripts/router.py cross-run antigravity-cli \
   --print "Reply exactly OK. Do not use tools." \
   --output-format stream-json
+
+# 按 Codex → Antigravity CLI → Gemini CLI 顺序尝试一次请求
+python3 plugin/scripts/router.py cross-auto-run "Reply exactly OK. Do not use tools."
 ```
+
+`cross-auto-run` 是单次请求的内存级编排。它保留每次尝试的客户端、退出码、事件类型和失败原因，成功后停止。它不写 Gemini 或 Antigravity 的原生配置，不复制认证文件，也不建立第二个调度状态库。Codex 使用只读沙箱执行。已经产生输出或工具副作用后的断流不会被静默重放。
 
 已安装版本把 `plugin/scripts/router.py` 换成安装目录中的 `scripts/router.py`。`clients` 只输出版本、可用能力和验证状态，不输出令牌、请求体或账号内容。
 

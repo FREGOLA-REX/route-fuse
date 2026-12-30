@@ -1,12 +1,18 @@
-from pathlib import Path
 from tempfile import TemporaryDirectory
+import io
+import json
 import stat
+import subprocess
 import sys
 import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+from unittest import mock
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
 
+from cpr import cross_cli
 from cpr.cross_cli import (AdapterRegistry, ReadOnlyCliAdapter, discover_installed,
                            normalize_event, normalize_stream)
 
@@ -63,6 +69,34 @@ class CrossCliTests(unittest.TestCase):
         self.assertEqual([event["type"] for event in events],
                          ["session_started", "progress", "completed"])
         self.assertEqual(events[-1]["rawType"], "result")
+
+    def test_codex_events_map_to_common_lifecycle(self):
+        events = list(normalize_stream("codex", [
+            '{"type":"thread.started","thread_id":"t1"}\n',
+            '{"type":"turn.started"}\n',
+            '{"type":"item.completed","item":{"type":"agent_message","text":"OK"}}\n',
+            '{"type":"turn.completed","usage":{"output_tokens":1}}\n',
+        ]))
+        self.assertEqual([event["type"] for event in events],
+                         ["session_started", "progress", "text_delta", "completed"])
+
+    def test_auto_run_preserves_failed_receipt_before_next_client(self):
+        fake_candidates = [("codex", Path("/fake/codex")), ("antigravity-cli", Path("/fake/agy"))]
+        codex_failure = subprocess.CompletedProcess([], 1, '{"type":"error"}\n', 'quota exceeded')
+        agy_success = subprocess.CompletedProcess([], 0,
+            '{"event":"init"}\n{"event":"result","result":{"status":"SUCCESS","response":"OK"}}\n', '')
+        output = io.StringIO()
+        with mock.patch("cpr.cross_cli._auto_candidates", return_value=fake_candidates), \
+             mock.patch("cpr.cross_cli.subprocess.run", side_effect=[codex_failure, agy_success]), \
+             redirect_stdout(output):
+            code = cross_cli.auto_run(None, "Reply OK", ["codex", "antigravity-cli"], timeout=5)
+        lines = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertEqual(code, 0)
+        failed = next(item for item in lines if item["type"] == "attempt_failed")
+        completed = next(item for item in lines if item["type"] == "auto_completed")
+        self.assertEqual(failed["payload"]["reason"], "quota")
+        self.assertEqual(completed["payload"]["selectedClient"], "antigravity-cli")
+        self.assertEqual([item["status"] for item in completed["payload"]["attempts"]], ["failed", "success"])
 
     def test_real_antigravity_discovery_has_stream_only_write_boundary(self):
         clients = {item.client_id: item for item in discover_installed()}

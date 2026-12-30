@@ -28,7 +28,7 @@ The cross-CLI adapters execute through the clients' public headless protocols. N
 | Subscription-first routing | Prefers eligible Plan credentials, tries another available Plan when needed, and uses an API key as standby. |
 | Your choice of model | Inherits your current default and makes supported models available in Codex. Credential switching preserves the requested model. |
 | Conversation continuity | Keeps a stable connection provider and brings existing conversations into one local history group, with backups before migration. |
-| Cross-CLI execution | Discovers Codex, Antigravity CLI and Gemini CLI and normalizes their headless stream events without copying credentials. |
+| Cross-CLI execution | Discovers Codex, Antigravity CLI and Gemini CLI, normalizes their headless stream events, and supports one-shot in-memory failover without copying credentials. |
 | Local credential management | CC Switch manages sign-ins and refresh credentials. The authenticated local bridge provides short-lived access leases to the router. |
 | Restore and recovery | Restores the previous connection and original history grouping while preserving new messages and unrelated settings. |
 | AI operator guide | Gives an Agent a single discovery, setup, verification and restore sequence through [docs/ai-setup.md](docs/ai-setup.md). |
@@ -63,6 +63,7 @@ The settings page currently uses Chinese. The companion is ad-hoc signed and is 
 3. Extract the archive and open **Install.command** or **安装.command**.
 4. Run `python3 plugin/scripts/router.py clients` to inspect available CLI adapters.
    To run a verified headless request through an installed adapter, use `python3 plugin/scripts/router.py cross-run antigravity-cli --print "Reply exactly OK" --output-format stream-json`.
+   To try Codex, Antigravity CLI and Gemini CLI in one in-memory failover request, use `python3 plugin/scripts/router.py cross-auto-run "Reply exactly OK"`. This command never edits native CLI configuration or copies credentials.
 5. Run `python3 plugin/scripts/router.py setup --source cc-switch --auto` to prepare the service and activate the current eligible Codex model. If the current model is not in the verified catalog, the command stops before changing the route and opens the local settings page for an explicit choice.
 6. Fully quit and reopen Codex to load the model catalog. For an IDE extension, restart the editor window.
 
