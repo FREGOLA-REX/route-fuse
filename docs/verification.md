@@ -39,7 +39,7 @@ The opt-in harness `tests/live_persistent_cc_probe.py` additionally completed on
 
 A separate real Plan-to-API continuation canary returned the upstream error `Quota exceeded` on the API route. That result is recorded as an API quota condition and is not counted as a Router protocol failure. API fallback remains unaccepted until an authorized API organization with available quota completes the same continuation case.
 
-The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The beta3 source test gate has 34 passing Router unit tests and 117 audited source files. The local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, cross-CLI normalization, in-memory cross-CLI failover, and package scan all passed in the final batch.
+The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The beta3 source test gate has 34 passing Router unit tests and 118 audited source files. The local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, cross-CLI normalization, in-memory cross-CLI failover, and package scan all passed in the final batch.
 
 ## Cross-CLI adapter acceptance — 2026-12-30
 
@@ -50,7 +50,7 @@ The cross-CLI adapter currently accepts discovery, stream observation and one-sh
 ## Current beta3 full-chain acceptance — 2026-12-30
 
 The repository acceptance runner passed 22 suites at `2026-12-30T05:43:52Z`.
-It includes 34 Router tests, 117 source files audited, real Codex and
+It includes 34 Router tests, 118 source files audited, real Codex and
 Antigravity `agy 1.6.6` requests, Gemini authentication-boundary probing,
 persistent Plan verification, cross-CLI automatic failover, physical
 ScreenCaptureKit, a real local HTTPS Skydive bridge contract, an HTTPS

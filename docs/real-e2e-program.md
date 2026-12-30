@@ -15,7 +15,7 @@
 - CC Switch 仍然拥有账号、刷新凭据和 Codex 原生配置写入。路由插件只取得短时投影。
 - Codex 适配器写 Codex `config.toml`。Antigravity 和 Gemini 已有 discovery 与 stream observation adapter，原生 CLI 配置写入和恢复仍关闭。
 - 维护仓库的 bundled catalog 当前没有把任何模型的 `supported_reasoning_levels` 声明为 `persistent`。本机最新刷新目录已经为 `gpt-6.3-astra` 声明了该模式，并带有 `persistent_instructions`。此前没有把客户端模式投影到引擎校验边界的兼容层。
-- 当前 beta3 Router 单元测试有 34 项通过，source audit 已覆盖 117 个源文件，历史记录有 Plan 到 Plan、Plan 到 API、Antigravity stream-json 和 Gemini CLI 协议探针。
+- 当前 beta3 Router 单元测试有 34 项通过，source audit 已覆盖 118 个源文件，历史记录有 Plan 到 Plan、Plan 到 API、Antigravity stream-json 和 Gemini CLI 协议探针。
 - 历史验收没有覆盖自然耗尽、真实恢复回切、流中断安全重放、跨 CLI、多模态和工具协议。
 - GitHub 仓库公开，产品品牌为 Plan Relay，仓库入口继续使用 `codex-plan-router`。Pages 已配置为 GitHub Actions，Google Search Console 当前已确认根 URL 收录。
 
