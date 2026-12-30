@@ -13,11 +13,11 @@
 - `codex-plan-router` 是 macOS Apple Silicon 的 Codex 路由插件。
 - 当前路由核心依赖 CLIProxyAPI 8.0.76，采用 `fill-first`，没有请求级重试和跨凭据重试。
 - CC Switch 仍然拥有账号、刷新凭据和 Codex 原生配置写入。路由插件只取得短时投影。
-- Codex 适配器只写 Codex `config.toml`。当前没有 Antigravity、Gemini 或通用 CLI 写入器。
+- Codex 适配器写 Codex `config.toml`。Antigravity 和 Gemini 已有 discovery 与 stream observation adapter，原生 CLI 配置写入和恢复仍关闭。
 - 维护仓库的 bundled catalog 当前没有把任何模型的 `supported_reasoning_levels` 声明为 `persistent`。本机最新刷新目录已经为 `gpt-6.3-astra` 声明了该模式，并带有 `persistent_instructions`。此前没有把客户端模式投影到引擎校验边界的兼容层。
-- 已有 18 个单元测试通过，历史记录有 Plan 到 Plan 和 Plan 到 API 的真实请求级验证。
+- 当前 Router 单元测试有 30 项通过，历史记录有 Plan 到 Plan、Plan 到 API、Antigravity stream-json 和 Gemini CLI 协议探针。
 - 历史验收没有覆盖自然耗尽、真实恢复回切、流中断安全重放、跨 CLI、多模态和工具协议。
-- GitHub 仓库公开，当前快照为 4 stars、0 forks、没有 Pages。Google 对精确短语 `"codex-plan-router"` 没有返回该仓库。
+- GitHub 仓库公开，产品品牌为 Plan Relay，仓库入口继续使用 `codex-plan-router`。Pages 已配置为 GitHub Actions，Google 精确短语索引仍需后续重新抓取确认。
 
 ## 架构目标
 
@@ -64,7 +64,7 @@ Codex 的真实请求会把 `persistent` 表达为 `reasoning.effort="disabled"`
 ### R0 观测与协议
 
 - 固定 normalized request、capability matrix 和事件 schema。
-- Codex 与 Antigravity 先实现只读发现和健康状态。
+- Codex、Antigravity 和 Gemini 先实现发现、协议能力和事件流观察。
 - 记录进程、版本、传输方式、登录状态、额度错误和模型列表。
 - 修复测试夹具的过期路径问题，让干净 checkout 可以明确启动或给出依赖缺失原因。
 
@@ -72,8 +72,8 @@ Codex 的真实请求会把 `persistent` 表达为 `reasoning.effort="disabled"`
 
 - Router Core 统一 admission、优先级、冷却、回切和收据。
 - Codex adapter 使用现有配置所有权和 writer lease。
-- Antigravity adapter 只在确认官方配置和 CLI 协议后实现写入与恢复。
-- Gemini adapter 先支持 OpenAI 兼容端点或官方 CLI 的明确协议，协议不同则走独立 protocol adapter。
+- Antigravity adapter 先完成 stream-json 收据，只有确认原生配置和恢复协议后才实现写入。
+- Gemini adapter 使用官方 CLI 的 `stream-json` 协议，认证和项目配置仍由 Gemini CLI 拥有。OpenAI 兼容端点不能替代 Gemini 原生协议。
 
 ### R2 真实 failover
 

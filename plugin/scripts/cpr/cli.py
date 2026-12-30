@@ -17,7 +17,7 @@ import time
 import urllib.request
 import webbrowser
 
-from . import VERSION, cc_switch, codex, engine
+from . import VERSION, catalog, cc_switch, codex, cross_cli, engine
 from .controller import Controller
 from .history import History
 from .host import native_cli
@@ -84,7 +84,22 @@ def install_service(store):
         raise RuntimeError("无法注册本机后台服务，请从已登录的 macOS 桌面会话运行设置。")
 
 
-def setup(store, codex_home=None, no_service=False, no_browser=False, source=None, cc_switch_home=None):
+def auto_activate(store):
+    """Activate only the current verified Codex model."""
+    status = Controller(store).status()
+    if not status["running"] or not (status["accounts"] or status["api_keys"]):
+        return {"auto": "pending_credentials", "activated": False}
+    model = str(status.get("model") or "").strip()
+    if not model or model not in catalog.model_ids(store):
+        return {"auto": "model_selection_required", "activated": False,
+                "current_model": model or None}
+    result = Controller(store).dispatch("activate", {"model": model})
+    result["auto"] = "activated"
+    return result
+
+
+def setup(store, codex_home=None, no_service=False, no_browser=False, source=None,
+          cc_switch_home=None, auto=False):
     if platform.system() != "Darwin" or sys.version_info < (3, 9):
         raise RuntimeError("此版本需要 macOS 和 Python 3.9 或更新版本。")
     native_cli()
@@ -174,6 +189,8 @@ def main():
     setup_parser.add_argument("--no-browser", action="store_true")
     setup_parser.add_argument("--source", choices=("cc-switch", "local"), help="由 CC Switch 联动版管理账号，或独立授权")
     setup_parser.add_argument("--cc-switch-home", help="自定义 CC Switch 数据目录")
+    setup_parser.add_argument("--auto", action="store_true",
+                              help="使用当前已验证 Codex 模型自动激活，不猜测模型")
     settings_parser = sub.add_parser("settings", help="打开凭据不会进入对话的本机设置页")
     settings_parser.add_argument("--no-browser", action="store_true")
     sub.add_parser("status", help="输出不含密钥的运行状态")
@@ -183,19 +200,45 @@ def main():
     restore_parser.add_argument("--history", action="store_true", help="同时按备份账本还原原官方分组")
     sub.add_parser("stop", help="停止路由；先恢复配置，避免留下无效请求地址")
     sub.add_parser("uninstall", help="恢复配置并停止服务；保留凭据和恢复点")
+    sub.add_parser("clients", help="发现已安装的 Codex、Gemini CLI 和 Antigravity CLI")
+    sub.add_parser("cross-status", help="发现 Gemini/Antigravity CLI 并输出路由投影状态")
+    cross_activate = sub.add_parser("cross-activate", help="为发现的 CLI 创建进程级路由投影")
+    cross_activate.add_argument("client", choices=("gemini-cli", "antigravity-cli"))
+    cross_activate.add_argument("--gateway-url")
+    cross_restore = sub.add_parser("cross-restore", help="删除跨 CLI 路由投影")
+    cross_restore.add_argument("client", choices=("gemini-cli", "antigravity-cli"))
+    cross_run = sub.add_parser("cross-run", help="在单个子进程中使用跨 CLI 路由投影")
+    cross_run.add_argument("client", choices=("gemini-cli", "antigravity-cli"))
+    cross_run.add_argument("arguments", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     store = Store(args.root)
     if args.command == "setup":
-        result = setup(store, args.codex_home, args.no_service, args.no_browser, args.source, args.cc_switch_home)
+        result = setup(store, args.codex_home, args.no_service, args.no_browser, args.source,
+                       args.cc_switch_home, False)
+        if args.auto:
+            result.update(auto_activate(store))
     elif args.command == "serve":
         serve(store)
         return
+    elif args.command == "clients":
+        result = cross_cli.status(store)
     elif not store.settings():
         result = {"installed": False}
     elif args.command == "settings":
         result = open_settings(store, not args.no_browser)
     elif args.command == "status":
         result = Controller(store).status()
+    elif args.command == "cross-status":
+        result = cross_cli.status(store)
+    elif args.command == "cross-activate":
+        result = cross_cli.activate(store, args.client, gateway_url=args.gateway_url)
+    elif args.command == "cross-restore":
+        result = cross_cli.restore(store, args.client)
+    elif args.command == "cross-run":
+        # A child CLI gets the projection only in its own environment.  The
+        # router process never exports API credentials to its parent shell.
+        return_code = cross_cli.run(store, args.client, args.arguments)
+        sys.exit(return_code)
     elif args.command == "history":
         result = Controller(store).dispatch("history", {})
     elif args.command == "restore":

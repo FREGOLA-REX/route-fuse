@@ -1,0 +1,49 @@
+# AI 操作说明
+
+这份说明给本机 Agent、Codex、Gemini CLI 和 Antigravity CLI 使用。目标是让 Agent 通过一个明确的控制面完成发现、安装、配置、验证和恢复，不让不同客户端各自修改同一份状态。
+
+## 唯一入口
+
+在源码目录使用：
+
+```sh
+python3 plugin/scripts/router.py clients
+python3 plugin/scripts/router.py setup --source cc-switch --auto
+python3 plugin/scripts/router.py status
+```
+
+已安装版本把 `plugin/scripts/router.py` 换成安装目录中的 `scripts/router.py`。`clients` 只输出版本、可用能力和验证状态，不输出令牌、请求体或账号内容。
+
+## Agent 的执行顺序
+
+1. 先运行 `clients`，读取每个客户端的 `canDiscover`、`canReadState`、`canWriteRoute`、`canRestore` 和 `canStream`。
+2. 只对 `canWriteRoute=true` 且 `verification.status=accepted` 的客户端执行自动配置。
+3. 对 `canWriteRoute=false` 的客户端只报告发现结果和缺失的验收项，不猜测私有配置文件，也不写入未确认的路径。
+4. 运行 `setup --auto`。它复用本机已经授权的 CC Switch 账号，准备本地引擎和服务。它不会复制 Codex、CC Switch、Gemini 或 Antigravity 的刷新令牌。
+5. 自动激活只使用当前 Codex 模型。当前模型不在已验证目录时，停止并要求用户在本机设置页选择模型，不得静默替换模型。
+6. 激活后运行 `status`，再用真实 CLI 发出短请求。测试必须保存命令、版本、返回码、事件摘要和截图或等价的界面证据。
+7. 停止或卸载前先运行 `restore --history`。恢复失败时保留现有配置并报告冲突，不覆盖其他工具刚写入的内容。
+
+## Gemini CLI 和 Antigravity CLI
+
+这两个 CLI 保留自己的登录状态和原生配置。Router 的适配器只通过 CLI 的公开非交互协议执行请求和归一化事件。Gemini CLI 使用 `--output-format stream-json`，Antigravity CLI 使用 `--input-format stream-json --output-format stream-json`。会话 ID、模型、工具事件和错误都带上原客户端标识后进入统一收据。
+
+个人账号、企业账号、API Key 和项目权限由各 CLI 自己管理。遇到认证错误时，Agent 应引导用户在对应 CLI 的登录流程中完成授权，不能把凭据粘贴到对话、配置提交或日志中。
+
+## `persistent` 语义
+
+Codex 的客户端字段在 Router 边界映射为引擎接受的 `reasoning.effort="disabled"`，同时原样保留 persistent 的开发者指令。这个映射只属于 Codex 协议兼容层。Gemini CLI 和 Antigravity CLI 没有经过同样语义验收前，Agent 不得把它们的字段静默改成 Codex 的值。
+
+## 失败处理
+
+- 发现失败时保留原配置并记录版本与返回码。
+- 首个输出前失败，可以由 Router 按候选收据重试。
+- 已经输出、执行工具或产生外部副作用后断流，不自动重放。先显示恢复状态，再由用户决定继续。
+- API 配额、登录失效、客户端未激活和协议不兼容是不同状态，必须从 `status` 和真实收据分别判断。
+
+## 禁止事项
+
+- 不读取或打印 `oauth_creds.json`、`access.json`、原生配置中的令牌、请求体和上游响应头。
+- 不把模拟配额错误描述为真实配额耗尽。
+- 不为了通过测试而跳过客户端的原生授权和安全确认。
+- 不绕过 GitHub 保护、签名校验、恢复冲突或用户的明确权限边界。

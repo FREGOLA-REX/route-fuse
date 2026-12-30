@@ -4,7 +4,7 @@
 
 仓库已经 public。2026-12-30 的 Ego Lite 外部审计显示，Google 精确搜索 `"codex-plan-router"` 仍没有结果，远端 `main` 可见历史落后于当前本地 checkout，Pages workflow 和 sitemap 更新尚未发布。更名不能保证索引，还会破坏已有链接，所以继续保留 `codex-plan-router` slug。
 
-产品名继续保留 Codex Plan Router，首屏定位使用 `Codex Plan failover`、`CC Switch subscription routing` 和 `local Codex recovery`。这些词补充产品名的独特语义，同时避免声明尚未实测的 Antigravity 或 Gemini 支持。当前本地 SEO contract tests 已覆盖 title、canonical、JSON-LD、sitemap 和 robots。
+对外品牌采用 **Plan Relay**，仓库名继续保留 `codex-plan-router` 以保持现有链接和搜索信号。首屏同时使用 `Codex Plan failover`、`CC Switch subscription routing`、`Gemini CLI`、`Antigravity CLI` 和 `local AI CLI routing`。README、GitHub description、topics、canonical、JSON-LD、sitemap 和 robots 已统一到这个入口。客户端能力按真实适配器收据分层描述，不把发现或协议检查写成完整的写入与恢复支持。
 
 ## 三十天行动
 

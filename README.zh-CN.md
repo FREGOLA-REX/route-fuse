@@ -1,18 +1,24 @@
-<p align="center"><img src="docs/hero.svg" alt="Codex Plan Router — 模型由你选，账号留本机，会话保持连续" width="860"></p>
+<p align="center"><img src="docs/hero.svg" alt="Plan Relay — Codex Plan Router 本机 AI CLI 路由" width="860"></p>
 
-<p align="center"><a href="README.md">English</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases">下载安装</a> · <a href="docs/architecture.md">架构设计</a> · <a href="docs/roadmap.md">路线图</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases">下载安装</a> · <a href="docs/ai-setup.md">AI 操作说明</a> · <a href="docs/architecture.md">架构设计</a> · <a href="docs/roadmap.md">路线图</a></p>
 
-# Codex Plan Router — macOS Codex Plan 接续路由
+# Plan Relay — Codex Plan Router 与 AI CLI 接续路由
 
-**为 Codex 提供 CC Switch 订阅优先路由、Plan 接续、API 备用通道和连续的会话体验。**
+**为 Codex、Gemini CLI 和 Antigravity CLI 提供本机路由、Codex Plan 接续、API 备用通道和连续的会话体验。**
 
-Codex Plan Router 通过 macOS 本机配套应用和 Codex 插件，将 CC Switch 管理的账号接入 Codex。它自动选择可用凭据，保留你选择的模型，让订阅和 API 通道之间的切换保持同一个连接与会话分组。
+Plan Relay 是 Codex Plan Router 的产品名。它通过一个 macOS 本机控制面接入多个 AI CLI。Codex 使用 CC Switch 配套应用和订阅优先路由，Gemini CLI 与 Antigravity CLI 使用各自的非交互流式协议，并继续由各自客户端管理登录和配置。每个适配器都通过统一本机接口报告版本、会话、模型、工具事件和恢复收据。
 
 > **公开测试版 · macOS · Apple Silicon**
 
 ## 当前支持范围
 
-当前正式支持 macOS Apple Silicon 上的 Codex 集成。仓库同时记录了 Antigravity CLI 和 Gemini CLI 的统一控制面设计，只有完成真实配置、协议和端到端验收后才会列为已支持适配器。
+| 客户端 | 已验证链路 | 配置所有者 |
+| --- | --- | --- |
+| Codex | 订阅优先路由、API 备用、persistent 兼容、历史恢复和真实 Plan canary | CC Switch 与 Plan Relay |
+| Antigravity CLI | 版本发现和真实 `stream-json` 执行适配器 | Antigravity CLI |
+| Gemini CLI | 版本发现和原生 `stream-json` 执行适配器 | Gemini CLI |
+
+跨 CLI 适配器通过客户端公开的 headless 协议执行请求。原生登录、项目权限、模型可用性和工具授权仍由各 CLI 管理。只有写入和恢复收据通过 [验证说明](docs/verification.md) 后，客户端才会进入自动路由写入范围。
 
 ## 核心功能
 
@@ -22,8 +28,10 @@ Codex Plan Router 通过 macOS 本机配套应用和 Codex 插件，将 CC Switc
 | 订阅优先路由 | 优先使用可用 Plan；当前账号不可用时尝试其他 Plan，再使用 API 备用通道。 |
 | 自由选择模型 | 默认沿用当前模型，并向 Codex 提供支持的模型列表。切换凭据时保留请求中的模型。 |
 | 连续的会话体验 | 保持稳定的连接配置，将已有对话统一到本机会话分组，迁移前自动备份。 |
+| 跨 CLI 执行 | 发现 Codex、Antigravity CLI 和 Gemini CLI，并归一化 headless 流事件，不复制凭据。 |
 | 本机凭据管理 | CC Switch 负责登录与刷新凭据；经过认证的本机桥接向路由提供短期访问凭据。 |
 | 配置恢复 | 恢复原连接和历史分组，同时保留新消息与其他设置。 |
+| AI 操作说明 | 用一套发现、配置、验证和恢复步骤指导 Agent，见 [docs/ai-setup.md](docs/ai-setup.md)。 |
 
 ## 适用场景
 
@@ -42,6 +50,8 @@ Codex Plan Router 通过 macOS 本机配套应用和 Codex 插件，将 CC Switc
 | Mac | Apple Silicon，macOS 12 或更新版本 |
 | Python | 3.9 或更新版本 |
 | Codex | 客户端包含 Codex CLI 0.167 或更新版本 |
+| Gemini CLI | 可选，需要支持 `--output-format stream-json` 的版本 |
+| Antigravity CLI | 可选，需要支持 `stream-json` 的 `agy` 1.6.5 或更新版本 |
 | 网络 | 能够访问路由引擎及模型目录下载源 |
 
 当前设置页使用中文。配套应用采用 ad-hoc 签名，尚未完成 Apple 公证；首次运行可能需要在 macOS **隐私与安全性**中手动允许。
@@ -51,8 +61,9 @@ Codex Plan Router 通过 macOS 本机配套应用和 Codex 插件，将 CC Switc
 1. 在 [Releases](https://github.com/yyfmi-dot/codex-plan-router/releases) 下载 macOS **share.zip 完整安装包**。
 2. 保存编辑，并退出正在运行的 CC Switch 一次。
 3. 解压后打开 **安装.command** 或 **Install.command**。
-4. 在本机设置页检查已发现的账号，沿用当前模型或选择默认模型，然后启用路由。
-5. 完全退出并重新打开 Codex，载入模型目录；使用 IDE 扩展时，重启编辑器窗口。
+4. 运行 `python3 plugin/scripts/router.py clients` 查看可用 CLI 适配器。
+5. 运行 `python3 plugin/scripts/router.py setup --source cc-switch --auto` 准备服务，并用当前已验证的 Codex 模型自动激活。如果当前模型不在已验证目录中，命令会在改路由前停止并打开设置页，等待明确选择。
+6. 完全退出并重新打开 Codex，载入模型目录；使用 IDE 扩展时，重启编辑器窗口。
 
 安装器将配套应用放入 `~/Applications`，注册 Codex 插件并打开本机设置页。原版 CC Switch 应用和已有账号库会保留。CC Switch 的 Codex 连接模式保持 **Direct / 直连**。
 
@@ -70,6 +81,8 @@ API 备用通道由 OpenAI 按用量计费，同一组织的多把 Key 可能共
 
 ```sh
 python3 plugin/scripts/router.py status
+python3 plugin/scripts/router.py clients
+python3 plugin/scripts/router.py setup --source cc-switch --auto
 python3 plugin/scripts/router.py settings
 python3 plugin/scripts/router.py restore --history
 python3 plugin/scripts/router.py stop
@@ -83,6 +96,7 @@ python3 plugin/scripts/router.py stop
 
 - [架构设计](docs/architecture.md)：组件职责与本机联动原理
 - [跨 CLI 架构](docs/cross-cli-architecture.md)：适配器边界与 persistent 字段兼容层
+- [AI 操作说明](docs/ai-setup.md)：Agent 发现、配置、验证和恢复客户端的统一步骤
 - [真实 E2E 计划](docs/real-e2e-program.md)：模型、CLI、手机和恢复验收
 - [搜索与发现](docs/search-discovery.md)：可测量的公开发布方案
 - [产品页面](site/index.html)：用于第一方托管的静态 SEO 页面

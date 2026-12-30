@@ -1,18 +1,24 @@
-<p align="center"><img src="docs/hero.svg" alt="Codex Plan Router — Your models. Your accounts. One local workflow." width="860"></p>
+<p align="center"><img src="docs/hero.svg" alt="Plan Relay — Codex Plan Router for local AI CLI routing" width="860"></p>
 
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases">Download</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/codex-plan-router/releases">Download</a> · <a href="docs/ai-setup.md">AI setup guide</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
 
-# Codex Plan Router — Codex Plan failover for macOS
+# Plan Relay — Codex Plan Router and AI CLI failover for macOS
 
-**CC Switch subscription-first routing, Codex Plan failover, API standby, and conversation continuity.**
+**Local routing for Codex, Gemini CLI and Antigravity CLI with Codex Plan failover, API standby and conversation continuity.**
 
-Codex Plan Router connects Codex to the accounts you manage in CC Switch through a local macOS companion and Codex plugin. It automatically selects eligible credentials, preserves your chosen model, and keeps conversations under one connection as you move between subscription and API access.
+Plan Relay is the product name for Codex Plan Router. It connects local AI CLIs through one macOS control plane. Codex uses the CC Switch companion and the subscription-first router. Gemini CLI and Antigravity CLI use their native non-interactive stream protocols and keep their own authentication and client configuration. Every adapter reports version, session, model, tool events and recovery receipts through the same local interface.
 
 > **Public beta · macOS · Apple Silicon**
 
 ## Current support
 
-The supported integration is Codex on macOS Apple Silicon. The repository also documents a single-control-plane design for Antigravity CLI and Gemini CLI. Those adapters are design work until their real configuration, protocol, and end-to-end acceptance gates pass.
+| Client | Verified path | Configuration owner |
+| --- | --- | --- |
+| Codex | Subscription-first routing, API standby, persistent compatibility, history recovery and real Plan canary | CC Switch and Plan Relay |
+| Antigravity CLI | Version discovery and real `stream-json` execution adapter | Antigravity CLI |
+| Gemini CLI | Version discovery and native `stream-json` execution adapter | Gemini CLI |
+
+The cross-CLI adapters execute through the clients' public headless protocols. Native login, project access, model availability and tool permission prompts remain owned by each CLI. A client is eligible for automatic route writes only after its write and restore receipts pass the acceptance gates in [verification](docs/verification.md).
 
 ## Features
 
@@ -22,8 +28,10 @@ The supported integration is Codex on macOS Apple Silicon. The repository also d
 | Subscription-first routing | Prefers eligible Plan credentials, tries another available Plan when needed, and uses an API key as standby. |
 | Your choice of model | Inherits your current default and makes supported models available in Codex. Credential switching preserves the requested model. |
 | Conversation continuity | Keeps a stable connection provider and brings existing conversations into one local history group, with backups before migration. |
+| Cross-CLI execution | Discovers Codex, Antigravity CLI and Gemini CLI and normalizes their headless stream events without copying credentials. |
 | Local credential management | CC Switch manages sign-ins and refresh credentials. The authenticated local bridge provides short-lived access leases to the router. |
 | Restore and recovery | Restores the previous connection and original history grouping while preserving new messages and unrelated settings. |
+| AI operator guide | Gives an Agent a single discovery, setup, verification and restore sequence through [docs/ai-setup.md](docs/ai-setup.md). |
 
 ## Built for
 
@@ -42,6 +50,8 @@ See [use cases](docs/use-cases.md) for deployment boundaries and supported workf
 | Mac | Apple Silicon, macOS 12 or later |
 | Python | 3.9 or later |
 | Codex | A client with Codex CLI 0.167 or later |
+| Gemini CLI | Optional, a version with `--output-format stream-json` |
+| Antigravity CLI | Optional, `agy` 1.6.5 or later with `stream-json` support |
 | Network | Access to the engine and model-catalog download sources |
 
 The settings page currently uses Chinese. The companion is ad-hoc signed and is not Apple-notarized; first launch may require manual approval in macOS **Privacy & Security**.
@@ -51,8 +61,9 @@ The settings page currently uses Chinese. The companion is ad-hoc signed and is 
 1. Download the **macOS share ZIP** from [Releases](https://github.com/yyfmi-dot/codex-plan-router/releases).
 2. Save your edits and quit the running CC Switch once.
 3. Extract the archive and open **Install.command** or **安装.command**.
-4. In local settings, review the discovered accounts, keep your current model or choose a default, and enable routing.
-5. Fully quit and reopen Codex to load the model catalog. For an IDE extension, restart the editor window.
+4. Run `python3 plugin/scripts/router.py clients` to inspect available CLI adapters.
+5. Run `python3 plugin/scripts/router.py setup --source cc-switch --auto` to prepare the service and activate the current eligible Codex model. If the current model is not in the verified catalog, the command stops before changing the route and opens the local settings page for an explicit choice.
+6. Fully quit and reopen Codex to load the model catalog. For an IDE extension, restart the editor window.
 
 The installer places the companion in `~/Applications`, registers the Codex plugin, and opens local settings. It retains the original CC Switch application and existing account store. Keep CC Switch's Codex connection mode on **Direct**.
 
@@ -70,6 +81,8 @@ From this source checkout, run:
 
 ```sh
 python3 plugin/scripts/router.py status
+python3 plugin/scripts/router.py clients
+python3 plugin/scripts/router.py setup --source cc-switch --auto
 python3 plugin/scripts/router.py settings
 python3 plugin/scripts/router.py restore --history
 python3 plugin/scripts/router.py stop
@@ -83,6 +96,7 @@ Standalone credential management is available through `setup --source local`. Se
 
 - [Architecture](docs/architecture.md) — component responsibilities and local integration
 - [Cross-CLI architecture](docs/cross-cli-architecture.md) — adapter boundaries and persistent-field compatibility
+- [AI setup guide](docs/ai-setup.md) — one command sequence for an Agent to discover, configure, verify and restore clients
 - [Real E2E program](docs/real-e2e-program.md) — staged model, CLI, mobile, and recovery acceptance
 - [Search and discovery](docs/search-discovery.md) — measured public-release visibility plan
 - [Product site](site/index.html) — static SEO landing page for first-party hosting

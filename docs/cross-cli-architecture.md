@@ -33,7 +33,7 @@ ProtocolAdapter
 
 `ClientAdapter` 不决定路由。`RouterCore` 不写客户端私有配置。`ProtocolAdapter` 不拥有凭据。每个动作都带 adapter version、client version、protocol version 和 evidence id。
 
-当前代码中的 `cpr.cross_cli.ReadOnlyCliAdapter` 只允许版本发现并明确拒绝写入。它把非 Codex 客户端接入到同一 discovery owner，同时阻止在真实配置、恢复和权限验收前误开路由写入。Antigravity 和 Gemini 仍然没有被标记为正式支持适配器。
+当前代码中的 `cpr.cross_cli` 由 discovery owner 发现 `agy` 和 `gemini`，并将它们的公开 headless JSONL 事件归一化为 `router.cli.event.v1`。适配器明确拒绝原生路由写入和恢复，阻止在真实配置、恢复和权限验收前误开路由写入。Antigravity 和 Gemini 的发现与流观察已经接入，原生路由切换仍需独立的写入和恢复收据。
 
 ## 归一化请求
 
@@ -83,5 +83,5 @@ completed               → receipt persisted
 2. 记录自然耗尽和恢复前后的 provider receipts。
 3. 注入首 token 前 429、首 token 后断流、工具调用中断和图像请求。
 4. 验证同一 thread 的用户上下文可到达备用 provider，但不声称内部加密推理状态可迁移。
-5. 只读发现 Antigravity 和 Gemini 的版本、登录、模型列表和事件流。
-6. 通过真实 CLI 会话确认 adapter 写入、恢复和事件顺序后，再开启路由写入。
+5. 发现 Antigravity 和 Gemini 的版本与事件流。登录状态仍由原生 CLI 持有，Router 不复制认证文件。
+6. 通过真实 CLI 会话确认写入、恢复、工具调用和失败恢复事件后，再开启路由写入。

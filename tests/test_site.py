@@ -13,13 +13,13 @@ class ProductSiteTests(unittest.TestCase):
         self.robots = (ROOT / "site/robots.txt").read_text()
 
     def test_product_page_has_distinct_failover_positioning(self):
-        self.assertIn("<title>Codex Plan Failover | CC Switch Subscription Routing for macOS</title>", self.page)
+        self.assertIn("<title>Plan Relay | Codex Plan Failover for Codex, Gemini CLI and Antigravity</title>", self.page)
         self.assertIn("Codex Plan failover", self.page)
         self.assertIn("CC Switch subscription-first routing", self.page)
 
     def test_canonical_and_structured_data_point_to_first_party_origin(self):
         self.assertIn('rel="canonical" href="https://yyfmi-dot.github.io/codex-plan-router/"', self.page)
-        self.assertIn('"alternateName":"Codex Plan Failover"', self.page)
+        self.assertIn('"alternateName":["Codex Plan Router","Codex Plan Failover"]', self.page)
         self.assertIn('"codeRepository":"https://github.com/yyfmi-dot/codex-plan-router"', self.page)
 
     def test_sitemap_and_robots_are_consistent(self):

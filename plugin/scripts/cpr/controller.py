@@ -4,7 +4,7 @@ import json
 import secrets
 import urllib.parse
 
-from . import catalog, cc_switch, codex, engine
+from . import catalog, cc_switch, codex, cross_cli, engine
 from .history import History
 from .storage import lock, read
 
@@ -35,6 +35,7 @@ class Controller:
             "model": codex.current_model(self.store),
             "catalog": read(self.store.data / "catalog-status.json", {}),
             "history": read(self.store.data / "history-status.json", {}),
+            "cross_cli": cross_cli.status(self.store),
         }
 
     def dispatch(self, action, value):
@@ -82,6 +83,13 @@ class Controller:
             if action == "mode":
                 engine.set_mode(self.store, value.get("mode"))
                 return {"saved": True}
+            if action == "cross-cli-activate":
+                return cross_cli.activate(self.store, str(value.get("client", "")),
+                                         gateway_url=value.get("gateway_url"),
+                                         api_key=value.get("api_key"),
+                                         headers=value.get("headers"))
+            if action == "cross-cli-restore":
+                return cross_cli.restore(self.store, str(value.get("client", "")))
             if action == "activate":
                 status = self.status()
                 if not status["running"] or not (status["accounts"] or status["api_keys"]):

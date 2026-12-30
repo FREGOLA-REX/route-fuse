@@ -3,7 +3,8 @@ from tempfile import TemporaryDirectory
 import stat
 import unittest
 
-from cpr.cross_cli import AdapterRegistry, ReadOnlyCliAdapter
+from cpr.cross_cli import (AdapterRegistry, ReadOnlyCliAdapter, discover_installed,
+                           normalize_event, normalize_stream)
 
 
 class CrossCliTests(unittest.TestCase):
@@ -33,6 +34,31 @@ class CrossCliTests(unittest.TestCase):
     def test_failed_discovery_is_explicit(self):
         with self.assertRaisesRegex(RuntimeError, "gemini_discovery_failed"):
             ReadOnlyCliAdapter("gemini", "/definitely/missing/gemini").discover()
+
+    def test_gemini_stream_events_keep_client_and_tool_fields(self):
+        event = normalize_event("gemini-cli", {
+            "type": "tool_use", "tool_name": "read_file", "tool_id": "t1",
+            "parameters": {"path": "README.md"},
+        })
+        self.assertEqual(event["schema"], "router.cli.event.v1")
+        self.assertEqual(event["type"], "tool_call")
+        self.assertEqual(event["toolName"], "read_file")
+        self.assertEqual(event["arguments"]["path"], "README.md")
+
+    def test_malformed_stream_line_is_a_diagnostic_event(self):
+        events = list(normalize_stream("gemini-cli", ["{bad-json\n", '{"type":"result"}\n']))
+        self.assertEqual(events[0]["type"], "malformed_event")
+        self.assertEqual(events[1]["type"], "completed")
+
+    def test_real_antigravity_discovery_has_stream_only_write_boundary(self):
+        clients = {item.client_id: item for item in discover_installed()}
+        if "antigravity-cli" not in clients:
+            self.skipTest("agy is not installed on this machine")
+        item = clients["antigravity-cli"]
+        self.assertEqual(item.version, "1.6.5")
+        self.assertTrue(item.capabilities.can_stream)
+        self.assertFalse(item.capabilities.can_write_route)
+        self.assertFalse(item.capabilities.can_restore)
 
 
 if __name__ == "__main__":
