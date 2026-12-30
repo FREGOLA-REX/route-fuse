@@ -1,0 +1,24 @@
+{
+  "submittedAt": "2026-12-30T13:50:05Z",
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "host": "yyfmi-dot.github.io",
+  "key": "7cbc89240f1137a906c35cc949128d78",
+  "keyLocation": "https://yyfmi-dot.github.io/route-fuse/7cbc89240f1137a906c35cc949128d78.txt",
+  "urls": [
+    "https://yyfmi-dot.github.io/route-fuse/",
+    "https://yyfmi-dot.github.io/route-fuse/why-route-fuse.html"
+  ],
+  "response": {
+    "status": 202,
+    "meaning": "accepted for processing",
+    "body": ""
+  },
+  "verification": {
+    "keyUrl": {"status": 200, "bytes": 33},
+    "sitemapUrl": {"status": 200, "bytes": 315},
+    "robotsUrl": {"status": 200, "bytes": 83},
+    "pagesRoot": {"status": 200, "bytes": 5235},
+    "architecturePage": {"status": 200}
+  },
+  "note": "IndexNow acceptance is not proof of search-engine indexing. Search visibility must be checked separately."
+}

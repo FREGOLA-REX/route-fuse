@@ -46,3 +46,7 @@
 ## 衡量方式
 
 每周记录 Search Console 查询词和点击、GitHub clone 与 release 下载、安装成功率、issue 的有效复现率、文档到安装的转化和贡献者反馈。搜索引擎索引没有固定时限，三十天数据不足时不急于更名。
+
+## 2026-12-30 IndexNow receipt
+
+The deployed key URL returned HTTP 200. A JSON batch containing the Pages root and architecture page was submitted to `https://api.indexnow.org/indexnow` and returned HTTP 202 on 2026-12-30T13:50:05Z. The complete request and response evidence is stored in `output/indexnow-submission-20261230.json`. HTTP 202 means the request was accepted for processing, not that a page has already been indexed.
