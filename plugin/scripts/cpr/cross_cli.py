@@ -168,7 +168,9 @@ def _descriptor(client_id: str) -> CliDescriptor:
 
 def normalize_event(client_id: str, event: Mapping[str, Any]) -> dict[str, Any]:
     """Map native JSONL events into a small, loss-aware router event schema."""
-    raw_type = str(event.get("type", "unknown"))
+    # Gemini uses `type`, while Antigravity stream-json uses `event`.
+    # Resolve both at the boundary so downstream routing sees one lifecycle.
+    raw_type = str(event.get("type") or event.get("event") or "unknown")
     if client_id == "gemini-cli":
         mapping = {"init": "session_started", "message": "text_delta",
                    "tool_use": "tool_call", "tool_result": "tool_result",

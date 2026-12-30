@@ -220,25 +220,27 @@ def main():
     elif args.command == "serve":
         serve(store)
         return
-    elif args.command == "clients":
+    elif args.command in ("clients", "cross-status"):
+        # Discovery is read-only and must work before router setup. This lets
+        # an installer or AI setup guide inspect available CLIs first.
         result = cross_cli.status(store)
+    elif args.command == "cross-run":
+        # A child CLI gets the projection only in its own environment. The
+        # router process never exports API credentials to its parent shell.
+        return_code = cross_cli.run(store, args.client, args.arguments)
+        sys.exit(return_code)
+    elif args.command in ("cross-activate", "cross-restore") and not store.settings():
+        result = {"installed": False}
     elif not store.settings():
         result = {"installed": False}
     elif args.command == "settings":
         result = open_settings(store, not args.no_browser)
     elif args.command == "status":
         result = Controller(store).status()
-    elif args.command == "cross-status":
-        result = cross_cli.status(store)
     elif args.command == "cross-activate":
         result = cross_cli.activate(store, args.client, gateway_url=args.gateway_url)
     elif args.command == "cross-restore":
         result = cross_cli.restore(store, args.client)
-    elif args.command == "cross-run":
-        # A child CLI gets the projection only in its own environment.  The
-        # router process never exports API credentials to its parent shell.
-        return_code = cross_cli.run(store, args.client, args.arguments)
-        sys.exit(return_code)
     elif args.command == "history":
         result = Controller(store).dispatch("history", {})
     elif args.command == "restore":

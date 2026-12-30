@@ -1,7 +1,11 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import stat
+import sys
 import unittest
+
+BASE = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
 
 from cpr.cross_cli import (AdapterRegistry, ReadOnlyCliAdapter, discover_installed,
                            normalize_event, normalize_stream)
@@ -49,6 +53,16 @@ class CrossCliTests(unittest.TestCase):
         events = list(normalize_stream("gemini-cli", ["{bad-json\n", '{"type":"result"}\n']))
         self.assertEqual(events[0]["type"], "malformed_event")
         self.assertEqual(events[1]["type"], "completed")
+
+    def test_antigravity_event_field_maps_to_common_lifecycle(self):
+        events = list(normalize_stream("antigravity-cli", [
+            '{"event":"init","conversation_id":"c1"}\n',
+            '{"event":"step_update","step_update":{"state":"DONE"}}\n',
+            '{"event":"result","result":{"status":"SUCCESS"}}\n',
+        ]))
+        self.assertEqual([event["type"] for event in events],
+                         ["session_started", "progress", "completed"])
+        self.assertEqual(events[-1]["rawType"], "result")
 
     def test_real_antigravity_discovery_has_stream_only_write_boundary(self):
         clients = {item.client_id: item for item in discover_installed()}
