@@ -13,10 +13,10 @@ import time
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor"), str(BASE / "tests")]
-from cpr import catalog, cc_switch, engine
-from cpr.cli import setup, stop
-from cpr.host import native_cli
-from cpr.storage import Store, save, read
+from routefuse import catalog, cc_switch, engine
+from routefuse.cli import setup, stop
+from routefuse.host import native_cli
+from routefuse.storage import Store, save, read
 from smoke_support import router_binary
 
 if os.environ.get("CODEX_ROUTER_LIVE_PROBE") != "1":

@@ -1,6 +1,6 @@
-# Plan Relay · local AI CLI routing beta4
+# RouteFuse · local AI CLI routing beta5
 
-Save edits and quit CC Switch once, then open **Install.command**. The installer UI currently uses Chinese. See the English [project README](https://github.com/yyfmi-dot/plan-relay#install) for the complete walkthrough, requirements, recovery steps, and limitations. 中文说明见同目录「给同事的说明.md」。
+Save edits and quit CC Switch once, then open **Install.command**. The installer UI currently uses Chinese. See the English [project README](https://github.com/yyfmi-dot/route-fuse#install) for the complete walkthrough, requirements, recovery steps, and limitations. 中文说明见同目录「给同事的说明.md」。
 
 Each person uses their own authorized credentials. This archive contains no accounts, keys, or conversation history. API standby can incur charges. The App is ad-hoc signed, without Apple notarization. Use macOS's standard approval UI; do not disable Gatekeeper.
 

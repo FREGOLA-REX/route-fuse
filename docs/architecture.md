@@ -27,7 +27,7 @@ CC Switch is the account/refresh and native configuration owner. The existing en
 
 ## 本机协议
 
-发现文件 ~/.cc-switch/plan-relay-bridge/connection.json 为 0600，父目录 0700；每次 App 启动随机端口与认证串轮换。仅监听 127.0.0.1，固定 Host，拒绝任何 Origin，无 CORS，16 KiB 请求体上限。插件不经过环境 HTTP 代理。
+发现文件 ~/.cc-switch/route-fuse-bridge/connection.json 为 0600，父目录 0700；每次 App 启动随机端口与认证串轮换。仅监听 127.0.0.1，固定 Host，拒绝任何 Origin，无 CORS，16 KiB 请求体上限。插件不经过环境 HTTP 代理。
 
 GET /v1/catalog 返回账号和 Key 的非秘密元数据及 Codex 目录。
 POST /v1/lease/plan 通过 CC 原管理器得到同代 Token Bundle，仅枚举 Access Token、ID Token、workspace、到期时间和刷新时间返回。
@@ -38,9 +38,9 @@ CC Switch 账号删除、重认证、Key 更换会撤销或替换对应投影。
 
 ## 配套 App
 
-上游为 CC Switch 4.0.34，MIT，原作者 Jason Young。Cargo feature plan-relay-bridge 启用桥接；原版单实例机制按相同 bundle ID 互斥。保留原 App 和原账号库。联动版禁用普通版 updater，既有启动偏好为真时把已有登录项指回配套 App，不擅自开启该偏好。插件 LaunchAgent 在启动时尝试打开已安装的配套 App。
+上游为 CC Switch 4.0.34，MIT，原作者 Jason Young。Cargo feature route-fuse-bridge 启用桥接；原版单实例机制按相同 bundle ID 互斥。保留原 App 和原账号库。联动版禁用普通版 updater，既有启动偏好为真时把已有登录项指回配套 App，不擅自开启该偏好。插件 LaunchAgent 在启动时尝试打开已安装的配套 App。
 
-构建命令见 build_companion.py 及 src-tauri/tauri.plan-relay.conf.json。当前发布 Apple Silicon App，只有 ad-hoc 签名，无 Developer ID/公证。引擎固定为 CLIProxyAPI 8.0.76，模型目录由 catalog.py 持久化上游已发布目录，配置引擎现有 models.catalog/codex-catalog 文件源；每 3 小时检查更新，失败保留上一代。内置基线与更新来源见 plugin/scripts/catalog/ORIGIN.json；首次启动立即尝试更新。CC Switch 写入指向完整模型列表的 model_catalog_json，用户可在 Codex 自选模型，默认沿用当前模型。
+构建命令见 build_companion.py 及 src-tauri/tauri.route-fuse.conf.json。当前发布 Apple Silicon App，只有 ad-hoc 签名，无 Developer ID/公证。引擎固定为 CLIProxyAPI 8.0.76，模型目录由 catalog.py 持久化上游已发布目录，配置引擎现有 models.catalog/codex-catalog 文件源；每 3 小时检查更新，失败保留上一代。内置基线与更新来源见 plugin/scripts/catalog/ORIGIN.json；首次启动立即尝试更新。CC Switch 写入指向完整模型列表的 model_catalog_json，用户可在 Codex 自选模型，默认沿用当前模型。
 
 ## 验收边界
 

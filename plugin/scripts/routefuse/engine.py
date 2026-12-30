@@ -38,7 +38,7 @@ def download(store):
         if hashlib.sha256(target.read_bytes()).hexdigest() == digest_file.read_text().strip():
             return target
         raise RuntimeError("已安装的路由程序校验失败；请重新运行设置。")
-    request = urllib.request.Request(item["url"], headers={"User-Agent": "plan-relay/0.1"})
+    request = urllib.request.Request(item["url"], headers={"User-Agent": "route-fuse/0.1"})
     with urllib.request.urlopen(request, timeout=90) as response:
         data = response.read(100 * 1024 * 1024 + 1)
     if len(data) > 100 * 1024 * 1024 or hashlib.sha256(data).hexdigest() != item["sha256"]:

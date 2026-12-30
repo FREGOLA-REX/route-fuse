@@ -12,8 +12,8 @@ import urllib.request
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
 import tomlkit
-from cpr.cli import ready, setup, stop, plist
-from cpr.storage import Store
+from routefuse.cli import ready, setup, stop, plist
+from routefuse.storage import Store
 from smoke_support import smoke_work
 
 work = smoke_work()
@@ -51,7 +51,7 @@ try:
     checks["cross_origin_rejected"] = call("/api/status", origin_header="https://example.com")[0] == 403
     checks["dns_rebinding_host_rejected"] = call("/api/status", host="attacker.example")[0] == 403
     page = call("/", auth=False)
-    checks["settings_page_served"] = page[0] == 200 and b"Plan Relay" in page[1]
+    checks["settings_page_served"] = page[0] == 200 and b"RouteFuse" in page[1]
     login_code, login_body = call("/api/login", {})
     login = json.loads(login_body)
     checks["independent_oauth_flow_starts"] = login_code == 200 and login.get("url", "").startswith("https://auth.openai.com/") and bool(login.get("state"))

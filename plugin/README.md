@@ -1,10 +1,10 @@
-# Plan Relay
+# RouteFuse
 
 **Subscription-first routing, API standby, and conversation continuity for Codex.**
 
 A macOS companion and Codex plugin that connects accounts managed by CC Switch to a local routing engine. Choose your model in Codex, manage sign-ins in CC Switch, and keep conversations under one stable connection as eligible credentials change.
 
-[English documentation](https://github.com/yyfmi-dot/plan-relay) · [中文文档](https://github.com/yyfmi-dot/plan-relay/blob/main/README.zh-CN.md) · [Downloads](https://github.com/yyfmi-dot/plan-relay/releases)
+[English documentation](https://github.com/yyfmi-dot/route-fuse) · [中文文档](https://github.com/yyfmi-dot/route-fuse/blob/main/README.zh-CN.md) · [Downloads](https://github.com/yyfmi-dot/route-fuse/releases)
 
 ## Features
 
@@ -28,6 +28,6 @@ Use the setup and management skills provided by this plugin, or run `scripts/rou
 
 Run `scripts/router.py restore --history` before stopping or uninstalling the background service. Original settings, conversation metadata, and recovery points are handled through the documented restore workflow. Disabling the plugin alone leaves the separate LaunchAgent running.
 
-Each developer installs their own copy and uses authorized credentials within an approved data-policy boundary. API standby is billed by OpenAI. See the [full documentation](https://github.com/yyfmi-dot/plan-relay) for architecture, usage boundaries, and recovery details.
+Each developer installs their own copy and uses authorized credentials within an approved data-policy boundary. API standby is billed by OpenAI. See the [full documentation](https://github.com/yyfmi-dot/route-fuse) for architecture, usage boundaries, and recovery details.
 
 MIT project code. CC Switch, CLIProxyAPI, and TOMLKit retain their respective licenses. Independent community project, unaffiliated with OpenAI or the upstream maintainers.

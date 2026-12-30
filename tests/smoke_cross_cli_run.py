@@ -21,7 +21,7 @@ def main() -> None:
     if not Path(executable).is_file():
         raise SystemExit("agy is not installed")
     prompt = "Reply exactly ROUTER_CROSS_RUN_OK. Do not use tools."
-    with tempfile.TemporaryDirectory(prefix="cpr-cross-run-") as root:
+    with tempfile.TemporaryDirectory(prefix="routefuse-cross-run-") as root:
         process = subprocess.run(
             [sys.executable, str(BASE / "plugin/scripts/router.py"), "--root", root,
              "cross-run", "antigravity-cli", "--print", prompt,

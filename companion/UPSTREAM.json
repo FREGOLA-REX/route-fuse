@@ -4,7 +4,7 @@
   "version": "4.0.34",
   "source": "https://github.com/farion1231/cc-switch/tree/v4.0.34",
   "license": "MIT",
-  "companionFeature": "plan-relay-bridge",
+  "companionFeature": "route-fuse-bridge",
   "changes": [
     "Authenticated loopback account catalog and access-only leases",
     "Delegate router activation and restore to the existing ProviderService writer",

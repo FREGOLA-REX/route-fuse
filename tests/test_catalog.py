@@ -9,9 +9,9 @@ import unittest
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
-from cpr import catalog, codex, engine
-from cpr.controller import Controller
-from cpr.storage import Store, save, read
+from routefuse import catalog, codex, engine
+from routefuse.controller import Controller
+from routefuse.storage import Store, save, read
 from catalog_fixture import seed
 
 
@@ -42,9 +42,9 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(read(self.store.config_path)["models"], catalog.sources(self.store))
 
     def test_activation_inherits_current_model_and_writes_multiple_client_choices(self):
-        with mock.patch("cpr.engine.models", return_value=["gpt-6.2-sol", "gpt-6.1-sol"]), \
+        with mock.patch("routefuse.engine.models", return_value=["gpt-6.2-sol", "gpt-6.1-sol"]), \
              mock.patch.object(Controller, "status", return_value={"running": True, "accounts": ["fixture"]}), \
-             mock.patch("cpr.codex.check_competing_writer"):
+             mock.patch("routefuse.codex.check_competing_writer"):
             Controller(self.store).dispatch("activate", {})
         import tomlkit
         config = tomlkit.parse((self.home / "config.toml").read_text())
@@ -57,7 +57,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_unknown_models_are_rejected_without_changing_user_choice(self):
         original = (self.home / "config.toml").read_bytes()
-        with mock.patch("cpr.engine.models", return_value=["gpt-6.1-sol"]), \
+        with mock.patch("routefuse.engine.models", return_value=["gpt-6.1-sol"]), \
              mock.patch.object(Controller, "status", return_value={"running": True, "accounts": ["fixture"]}):
             with self.assertRaises(ValueError):
                 Controller(self.store).dispatch("activate", {"model": "gpt-6.2-sol"})
@@ -65,7 +65,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_failed_directory_download_keeps_last_valid_generation(self):
         before = catalog.prepare(self.store)
-        with mock.patch("cpr.catalog.urllib.request.urlopen", side_effect=OSError):
+        with mock.patch("routefuse.catalog.urllib.request.urlopen", side_effect=OSError):
             result = catalog.refresh(self.store)
         self.assertFalse(result["ok"])
         self.assertEqual(catalog.prepare(self.store)["generation"], before["generation"])
@@ -86,8 +86,8 @@ class CatalogTests(unittest.TestCase):
         def response(request, **_):
             value = native if request.full_url.endswith("codex_client_models.json") else routing
             return io.BytesIO(json.dumps(value).encode())
-        with mock.patch("cpr.catalog.urllib.request.urlopen", side_effect=response), \
-             mock.patch("cpr.engine.management", side_effect=RuntimeError("fixture rejection")):
+        with mock.patch("routefuse.catalog.urllib.request.urlopen", side_effect=response), \
+             mock.patch("routefuse.engine.management", side_effect=RuntimeError("fixture rejection")):
             result = catalog.refresh(self.store)
         self.assertFalse(result["ok"])
         self.assertEqual(catalog.prepare(self.store)["generation"], previous["generation"])

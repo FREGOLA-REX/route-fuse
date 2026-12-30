@@ -11,7 +11,7 @@ The first release is a public beta for local, individual macOS workflows.
 - [x] Real already-exhausted Plan to Plan/API failover with authorized credentials
 - [ ] Natural quota depletion and reset recovery observation
 - [x] Published installer on a fresh Apple Silicon macOS 15.8.2 hosted VM (18 checks)
-- [x] Plan Relay beta4 release with current cross-CLI compatibility and verified download assets
+- [x] RouteFuse beta5 release with current cross-CLI compatibility and verified download assets
 - [ ] Browser quarantine approval and interactive first login on a physical Mac
 - [ ] Developer ID signing and Apple notarization
 - [ ] English settings UI and localized diagnostics

@@ -26,16 +26,16 @@ def checked(path):
     return data
 
 
-plugin_zip = dist / ("plan-relay-macos-" + version + ".zip")
+plugin_zip = dist / ("route-fuse-macos-" + version + ".zip")
 with zipfile.ZipFile(plugin_zip, "w", zipfile.ZIP_DEFLATED) as archive:
     for path in files(PLUGIN):
-        archive.writestr("plan-relay/" + str(path.relative_to(PLUGIN)), checked(path))
+        archive.writestr("route-fuse/" + str(path.relative_to(PLUGIN)), checked(path))
 
-bundle = dist / ("Plan-Relay-macOS-" + version)
+bundle = dist / ("RouteFuse-macOS-" + version)
 if bundle.exists():
     shutil.rmtree(bundle)
 bundle.mkdir()
-target = bundle / "plugins/plan-relay"
+target = bundle / "plugins/route-fuse"
 shutil.copytree(PLUGIN, target, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"))
 for path in (BASE / "share").iterdir():
     if path.is_file() and path.name != ".DS_Store":
@@ -48,7 +48,7 @@ shutil.copy2(companion_archive, bundle / companion_archive.name)
 shutil.copy2(dist / "companion.json", bundle / "companion.json")
 for name in ("安装.command", "Install.command"):
     (bundle / name).chmod(0o755)
-share_zip = dist / ("Plan-Relay-macOS-" + version + "-share.zip")
+share_zip = dist / ("RouteFuse-macOS-" + version + "-share.zip")
 with zipfile.ZipFile(share_zip, "w", zipfile.ZIP_DEFLATED) as archive:
     for path in files(bundle):
         checked(path)

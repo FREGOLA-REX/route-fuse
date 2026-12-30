@@ -30,6 +30,6 @@
   "gatekeeper_status": "assessments enabled",
   "gatekeeper_assessment_accepted": false,
   "passed": true,
-  "github_run": "https://github.com/yyfmi-dot/plan-relay/actions/runs/44253380230",
+  "github_run": "https://github.com/yyfmi-dot/route-fuse/actions/runs/44253380230",
   "artifact_sha256": "38a07b54b66272db98c2c88f158694c3d35344c64884dd36dab2757ab02cebd2"
 }

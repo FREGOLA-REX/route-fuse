@@ -1,20 +1,20 @@
-<p align="center"><img src="docs/hero.svg" alt="Plan Relay — 本机 AI CLI 路由" width="860"></p>
+<p align="center"><img src="docs/hero.svg" alt="RouteFuse — 本机 AI CLI 路由" width="860"></p>
 
-<p align="center"><a href="README.md">English</a> · <a href="https://github.com/yyfmi-dot/plan-relay/releases/latest">下载安装 beta4</a> · <a href="docs/ai-setup.md">AI 操作说明</a> · <a href="docs/architecture.md">架构设计</a> · <a href="docs/roadmap.md">路线图</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="https://github.com/yyfmi-dot/route-fuse/releases/latest">下载安装 beta5</a> · <a href="docs/ai-setup.md">AI 操作说明</a> · <a href="docs/architecture.md">架构设计</a> · <a href="docs/roadmap.md">路线图</a></p>
 
-# Plan Relay — AI CLI 接续路由
+# RouteFuse — macOS 本地 AI CLI 路由与自动切换
 
 **为 Codex、Gemini CLI 和 Antigravity CLI 提供本机路由、Codex Plan 接续、API 备用通道和连续的会话体验。**
 
-Plan Relay 是面向 macOS 的本地 AI CLI 控制面。它通过一个 macOS 本机控制面接入多个 AI CLI。Codex 使用 CC Switch 配套应用和订阅优先路由，Gemini CLI 与 Antigravity CLI 使用各自的非交互流式协议，并继续由各自客户端管理登录和配置。每个适配器都通过统一本机接口报告版本、会话、模型、工具事件和恢复收据。
+RouteFuse 是面向 macOS 的本地 AI CLI 控制面。它通过一个 macOS 本机控制面接入多个 AI CLI。Codex 使用 CC Switch 配套应用和订阅优先路由，Gemini CLI 与 Antigravity CLI 使用各自的非交互流式协议，并继续由各自客户端管理登录和配置。每个适配器都通过统一本机接口报告版本、会话、模型、工具事件和恢复收据。
 
-> **公开 beta4 · macOS · Apple Silicon**
+> **公开 beta5 · macOS · Apple Silicon**
 
 ## 当前支持范围
 
 | 客户端 | 已验证链路 | 配置所有者 |
 | --- | --- | --- |
-| Codex | 订阅优先路由、API 备用、persistent 兼容、历史恢复和真实 Plan canary | CC Switch 与 Plan Relay |
+| Codex | 订阅优先路由、API 备用、persistent 兼容、历史恢复和真实 Plan canary | CC Switch 与 RouteFuse |
 | Antigravity CLI | 版本发现和真实 `stream-json` 执行适配器 | Antigravity CLI |
 | Gemini CLI | 版本发现和原生 `stream-json` 执行适配器 | Gemini CLI |
 
@@ -58,7 +58,7 @@ Plan Relay 是面向 macOS 的本地 AI CLI 控制面。它通过一个 macOS �
 
 ### 安装步骤
 
-1. 在[最新 beta4 Release](https://github.com/yyfmi-dot/plan-relay/releases/latest)下载 macOS **share.zip 完整安装包**。
+1. 在[最新 beta5 Release](https://github.com/yyfmi-dot/route-fuse/releases/latest)下载 macOS **share.zip 完整安装包**。
 2. 保存编辑，并退出正在运行的 CC Switch 一次。
 3. 解压后打开 **安装.command** 或 **Install.command**。
 4. 运行 `python3 plugin/scripts/router.py clients` 查看可用 CLI 适配器。输出包含不含密钥的原生认证就绪提示。`credential_present_unverified` 和 `native_state_present_unverified` 仍必须通过一次真实短请求验证，才能把该 CLI 视为可用。
@@ -102,7 +102,7 @@ python3 plugin/scripts/router.py stop
 - [真实 E2E 计划](docs/real-e2e-program.md)：模型、CLI、手机和恢复验收
 - [搜索与发现](docs/search-discovery.md)：可测量的公开发布方案
 - [产品页面](site/index.html)：用于第一方托管的静态 SEO 页面
-- [架构故事](site/why-plan-relay.html)：解释 persistent 兼容边界、接续收据和能力边界
+- [架构故事](site/why-route-fuse.html)：解释 persistent 兼容边界、接续收据和能力边界
 - [使用场景](docs/use-cases.md)：工作流程、账号边界与计费
 - [兼容性与验证说明](docs/verification.md)：版本支持与发布范围
 - [路线图](docs/roadmap.md)：后续产品计划
@@ -113,4 +113,4 @@ python3 plugin/scripts/router.py stop
 
 本项目代码采用 [MIT 许可证](LICENSE)，基于 [CC Switch](https://github.com/farion1231/cc-switch)、[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) 和 TOMLKit 构建。许可证及来源见 [第三方声明](THIRD_PARTY_NOTICES.md)。
 
-Plan Relay 由社区独立维护，与 OpenAI 及上游维护者不存在隶属或官方背书关系。
+RouteFuse 由社区独立维护，与 OpenAI 及上游维护者不存在隶属或官方背书关系。

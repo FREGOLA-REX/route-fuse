@@ -1,8 +1,8 @@
 """Synthetic catalog data for deterministic tests, never an inference claim."""
 import json
 import copy
-from cpr import catalog
-from cpr.storage import save
+from routefuse import catalog
+from routefuse.storage import save
 
 
 def seed(store):

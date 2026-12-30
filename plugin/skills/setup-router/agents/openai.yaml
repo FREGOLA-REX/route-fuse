@@ -1,4 +1,4 @@
 interface:
   display_name: "设置订阅优先路由"
   short_description: "联动 CC Switch 账号，准备后台路由并统一 Codex 对话历史"
-  default_prompt: "使用 $setup-router 发现本机 CLI，自动初始化可验证的 Plan Relay，并在需要用户选择模型或登录时打开本机设置页面。"
+  default_prompt: "使用 $setup-router 发现本机 CLI，自动初始化可验证的 RouteFuse，并在需要用户选择模型或登录时打开本机设置页面。"

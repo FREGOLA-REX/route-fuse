@@ -8,7 +8,7 @@ Python 3.9+ requires no pip install for unit tests; TOMLKit is vendored with its
 
 ```sh
 python3 -m unittest discover -s tests -p 'test_*.py' -v
-python3 -m compileall -q plugin/scripts/cpr
+python3 -m compileall -q plugin/scripts/routefuse
 node --check plugin/scripts/ui/app.js
 git add <intended-source-files>
 python3 scripts/audit_source.py

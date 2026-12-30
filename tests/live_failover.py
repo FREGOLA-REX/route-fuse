@@ -22,9 +22,9 @@ import urllib.request
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / 'plugin/scripts'), str(BASE / 'plugin/scripts/vendor')]
-from cpr import catalog, cc_switch, engine
-from cpr.host import native_cli
-from cpr.storage import Store, read, save
+from routefuse import catalog, cc_switch, engine
+from routefuse.host import native_cli
+from routefuse.storage import Store, read, save
 
 
 def run():
@@ -62,12 +62,12 @@ def run():
               'quota_transition_observed': False, 'scope': 'pre-exhausted accounts; natural reset recovery not observed'}
     cli_path = str(cli)
     report['codex_cli'] = subprocess.check_output([cli_path, '--version'], text=True).strip()
-    with tempfile.TemporaryDirectory(prefix='cpr-real-exhaustion-') as temporary:
+    with tempfile.TemporaryDirectory(prefix='routefuse-real-exhaustion-') as temporary:
         root = Path(temporary)
         client_home = root / 'client'
         client_home.mkdir()
         key = secrets.token_urlsafe(40)
-        marker = 'CPR_ACCEPT_' + secrets.token_hex(8)
+        marker = 'ROUTEFUSE_ACCEPT_' + secrets.token_hex(8)
         native_catalog = catalog.prepare(native)
         def prepare(name, plans, with_api):
             store = Store(root / name)
@@ -97,7 +97,7 @@ def run():
                 config = read(target_store.config_path)
                 config['observability']['usage']['usage-statistics-enabled'] = True
                 save(target_store.config_path, config)
-            with mock.patch('cpr.engine.render', side_effect=render_with_test_telemetry):
+            with mock.patch('routefuse.engine.render', side_effect=render_with_test_telemetry):
                 process = engine.start(store)
             for _ in range(100):
                 if model in catalog.model_ids(store):

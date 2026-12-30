@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://yyfmi-dot.github.io/plan-relay/sitemap.xml
+Sitemap: https://yyfmi-dot.github.io/route-fuse/sitemap.xml

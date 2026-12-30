@@ -10,8 +10,8 @@ import unittest
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
-from cpr import cc_switch, codex, engine
-from cpr.storage import Store, save, read
+from routefuse import cc_switch, codex, engine
+from routefuse.storage import Store, save, read
 
 
 class ImmediatePool:
@@ -54,7 +54,7 @@ class SourceTests(unittest.TestCase):
         self.sync = cc_switch.Sync(self.store)
         self.sync.pool.shutdown()
         self.sync.pool = ImmediatePool(self.request)
-        self.patch = mock.patch("cpr.cc_switch.request", side_effect=self.request)
+        self.patch = mock.patch("routefuse.cc_switch.request", side_effect=self.request)
         self.patch.start()
 
     def tearDown(self):
@@ -79,7 +79,7 @@ class SourceTests(unittest.TestCase):
         return {"activated": True, "restored": True}
 
     def tick(self, now):
-        with mock.patch("cpr.cc_switch.time.time", return_value=now):
+        with mock.patch("routefuse.cc_switch.time.time", return_value=now):
             self.sync.tick(now)
 
     def start(self):

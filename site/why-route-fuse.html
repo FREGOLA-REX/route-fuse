@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why RouteFuse exists | Local AI CLI routing and automatic failover</title>
+  <meta name="description" content="The architecture and measured boundaries behind RouteFuse, a local macOS control plane for Codex, Gemini CLI and Antigravity.">
+  <link rel="canonical" href="https://yyfmi-dot.github.io/route-fuse/why-route-fuse.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Why RouteFuse exists">
+  <meta property="og:description" content="How RouteFuse preserves native CLI ownership while adding local routing and measured cross-CLI failover.">
+  <meta property="og:url" content="https://yyfmi-dot.github.io/route-fuse/why-route-fuse.html">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Why RouteFuse exists","description":"The architecture and measured boundaries behind RouteFuse.","author":{"@type":"Person","name":"yyfmi-dot"},"publisher":{"@type":"Organization","name":"yyfmi-dot"},"mainEntityOfPage":"https://yyfmi-dot.github.io/route-fuse/why-route-fuse.html","isPartOf":{"@type":"SoftwareApplication","name":"RouteFuse"}}
+  </script>
+  <style>
+    :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0d1117;color:#f0f6fc}
+    body{margin:0;background:radial-gradient(circle at 20% 0,#203552 0,#0d1117 45%);line-height:1.7}
+    main{max-width:820px;margin:auto;padding:64px 24px 90px}a{color:#79c0ff}h1{font-size:clamp(36px,6vw,64px);line-height:1.08}h2{margin-top:42px;color:#9ecbff}.eyebrow{color:#7ee787;text-transform:uppercase;letter-spacing:.12em;font-weight:700}.lead{font-size:21px;color:#b7c5d6}.card{background:#161b22;border:1px solid #30363d;border-radius:15px;padding:20px;margin:22px 0}.small{color:#9da7b3;font-size:14px}
+  </style>
+</head>
+<body><main>
+  <p class="eyebrow">RouteFuse · measured architecture</p>
+  <h1>Why RouteFuse exists</h1>
+  <p class="lead">AI CLI work is productive until a selected subscription, model or client session reaches a boundary. RouteFuse adds a local control plane around that moment while leaving login, project access and tool permissions with the client that owns them.</p>
+  <h2>One control plane, native ownership</h2>
+  <p>Codex is the complete routing path. The router prefers eligible Plan credentials, keeps the requested model, and can use a configured API standby route. Gemini CLI and Antigravity CLI are public headless adapters. They report normalized lifecycle events and can participate in one-shot in-memory failover. Their native authentication and configuration remain untouched.</p>
+  <h2>The persistent boundary</h2>
+  <p>A client may expose a developer-facing <code>persistent</code> mode while its upstream request schema accepts a different value. RouteFuse keeps the developer instruction and sends the accepted wire value at the request boundary. For the current Codex path, <code>persistent</code> is represented as <code>reasoning.effort=disabled</code> and the persistent instruction is retained. This is a compatibility boundary, not a claim that every upstream implements persistent semantics natively.</p>
+  <h2>Failover with receipts</h2>
+  <p>Each attempted adapter emits a versioned <code>router.cli.event.v1</code> lifecycle. A failed attempt is retained as a redacted receipt, and the next adapter is tried only within the request's in-memory policy. Native route writes and restore stay disabled for clients without client-specific write and restore evidence.</p>
+  <div class="card"><strong>What beta5 actually proves</strong><ul><li>Real Codex Plan requests and persistent compatibility checks</li><li>Real Antigravity CLI 1.6.6 stream execution</li><li>Gemini CLI discovery and authentication-boundary handling</li><li>Cross-CLI automatic failover with redacted failure receipts</li><li>Local macOS acceptance evidence and reproducible release assets</li></ul></div>
+  <h2>What remains open</h2>
+  <p>Natural quota exhaustion and recovery need a usable external account combination. Gemini personal authentication remains owned by Gemini CLI. Native route writes, notarized distribution and search ranking require their own external evidence. We publish those boundaries so a release can be evaluated from receipts instead of marketing claims.</p>
+  <p><a href="index.html">Back to the product page</a> · <a href="https://github.com/yyfmi-dot/route-fuse">Source and verification</a></p>
+  <p class="small">RouteFuse is an independent community project and is not affiliated with OpenAI, Google or CC Switch maintainers.</p>
+</main></body>
+</html>

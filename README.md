@@ -1,20 +1,20 @@
-<p align="center"><img src="docs/hero.svg" alt="Plan Relay — local AI CLI routing" width="860"></p>
+<p align="center"><img src="docs/hero.svg" alt="RouteFuse — local AI CLI routing" width="860"></p>
 
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/plan-relay/releases/latest">Download beta4</a> · <a href="docs/ai-setup.md">AI setup guide</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="https://github.com/yyfmi-dot/route-fuse/releases/latest">Download beta5</a> · <a href="docs/ai-setup.md">AI setup guide</a> · <a href="docs/architecture.md">Architecture</a> · <a href="docs/roadmap.md">Roadmap</a></p>
 
-# Plan Relay — AI CLI failover for macOS
+# RouteFuse — Local AI CLI router and automatic failover for macOS
 
-**Local routing for Codex, Gemini CLI and Antigravity CLI with Codex Plan failover, API standby and conversation continuity.**
+**Local AI CLI routing and automatic failover for Codex, Gemini CLI and Antigravity CLI on macOS.**
 
-Plan Relay is a local macOS control plane for AI CLI routing. It connects local AI CLIs through one macOS control plane. Codex uses the CC Switch companion and the subscription-first router. Gemini CLI and Antigravity CLI use their native non-interactive stream protocols and keep their own authentication and client configuration. Every adapter reports version, session, model, tool events and recovery receipts through the same local interface.
+RouteFuse is a local macOS control plane for AI CLI routing. It connects local AI CLIs through one macOS control plane. Codex uses the CC Switch companion and the subscription-first router. Gemini CLI and Antigravity CLI use their native non-interactive stream protocols and keep their own authentication and client configuration. Every adapter reports version, session, model, tool events and recovery receipts through the same local interface.
 
-> **Public beta4 · macOS · Apple Silicon**
+> **Public beta5 · macOS · Apple Silicon**
 
 ## Current support
 
 | Client | Verified path | Configuration owner |
 | --- | --- | --- |
-| Codex | Subscription-first routing, API standby, persistent compatibility, history recovery and real Plan canary | CC Switch and Plan Relay |
+| Codex | Subscription-first routing, API standby, persistent compatibility, history recovery and real Plan canary | CC Switch and RouteFuse |
 | Antigravity CLI | Version discovery and real `stream-json` execution adapter | Antigravity CLI |
 | Gemini CLI | Version discovery and native `stream-json` execution adapter | Gemini CLI |
 
@@ -58,7 +58,7 @@ The settings page currently uses Chinese. The companion is ad-hoc signed and is 
 
 ### Install
 
-1. Download the **macOS share ZIP** from the [latest beta4 Release](https://github.com/yyfmi-dot/plan-relay/releases/latest).
+1. Download the **macOS share ZIP** from the [latest beta5 Release](https://github.com/yyfmi-dot/route-fuse/releases/latest).
 2. Save your edits and quit the running CC Switch once.
 3. Extract the archive and open **Install.command** or **安装.command**.
 4. Run `python3 plugin/scripts/router.py clients` to inspect available CLI adapters. The output includes a non-secret native-auth readiness hint. `credential_present_unverified` and `native_state_present_unverified` still require a real short request before the CLI is considered usable.
@@ -102,7 +102,7 @@ Standalone credential management is available through `setup --source local`. Se
 - [Real E2E program](docs/real-e2e-program.md) — staged model, CLI, mobile, and recovery acceptance
 - [Search and discovery](docs/search-discovery.md) — measured public-release visibility plan
 - [Product site](site/index.html) — static SEO landing page for first-party hosting
-- [Why Plan Relay exists](site/why-plan-relay.html) — architecture story and measured capability boundaries
+- [Why RouteFuse exists](site/why-route-fuse.html) — architecture story and measured capability boundaries
 - [Use cases](docs/use-cases.md) — workflows, account boundaries, and billing
 - [Compatibility and verification](docs/verification.md) — supported evidence and release scope
 - [Roadmap](docs/roadmap.md) — upcoming product work
@@ -113,4 +113,4 @@ Standalone credential management is available through `setup --source local`. Se
 
 This project's code is released under the [MIT License](LICENSE). It builds on [CC Switch](https://github.com/farion1231/cc-switch), [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI), and TOMLKit; see [third-party notices](THIRD_PARTY_NOTICES.md) for licenses and provenance.
 
-Plan Relay is an independent community project, unaffiliated with OpenAI or the upstream maintainers.
+RouteFuse is an independent community project, unaffiliated with OpenAI or the upstream maintainers.

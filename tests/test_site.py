@@ -13,18 +13,18 @@ class ProductSiteTests(unittest.TestCase):
         self.robots = (ROOT / "site/robots.txt").read_text()
 
     def test_product_page_has_distinct_failover_positioning(self):
-        self.assertIn("<title>Plan Relay | Codex Plan Failover for Codex, Gemini CLI and Antigravity</title>", self.page)
-        self.assertIn("Codex Plan failover", self.page)
+        self.assertIn("<title>RouteFuse | Local AI CLI router and automatic failover for macOS</title>", self.page)
+        self.assertIn("automatic provider failover", self.page)
         self.assertIn("CC Switch subscription-first routing", self.page)
 
     def test_canonical_and_structured_data_point_to_first_party_origin(self):
-        self.assertIn('rel="canonical" href="https://yyfmi-dot.github.io/plan-relay/"', self.page)
-        self.assertIn('"alternateName":["Plan Relay","Codex Plan Failover"]', self.page)
-        self.assertIn('"codeRepository":"https://github.com/yyfmi-dot/plan-relay"', self.page)
+        self.assertIn('rel="canonical" href="https://yyfmi-dot.github.io/route-fuse/"', self.page)
+        self.assertIn('"alternateName":["RouteFuse","Local AI CLI router and automatic failover"]', self.page)
+        self.assertIn('"codeRepository":"https://github.com/yyfmi-dot/route-fuse"', self.page)
 
     def test_sitemap_and_robots_are_consistent(self):
-        self.assertIn("https://yyfmi-dot.github.io/plan-relay/sitemap.xml", self.robots)
-        self.assertRegex(self.sitemap, r"<loc>https://yyfmi-dot\.github\.io/plan-relay/</loc>")
+        self.assertIn("https://yyfmi-dot.github.io/route-fuse/sitemap.xml", self.robots)
+        self.assertRegex(self.sitemap, r"<loc>https://yyfmi-dot\.github\.io/route-fuse/</loc>")
         self.assertIn("<lastmod>", self.sitemap)
 
 

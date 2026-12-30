@@ -10,14 +10,14 @@ import time
 
 BASE = Path(__file__).resolve().parents[1]
 VERSION = json.loads((BASE / "plugin/plugin.json").read_text())["version"]
-BUNDLE = BASE / ("dist/Plan-Relay-macOS-" + VERSION)
+BUNDLE = BASE / ("dist/RouteFuse-macOS-" + VERSION)
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
-from cpr.history import History
-from cpr.storage import Store
-from cpr.storage import lock
+from routefuse.history import History
+from routefuse.storage import Store
+from routefuse.storage import lock
 
 cli = Path(os.environ["CODEX_ROUTER_TEST_CLI"]) if os.environ.get("CODEX_ROUTER_TEST_CLI") else sorted((Path.home() / ".vscode/extensions").glob("openai.chatgpt-*/bin/macos-aarch64/codex"))[-1]
-with tempfile.TemporaryDirectory(prefix="plan-relay-installer-") as folder:
+with tempfile.TemporaryDirectory(prefix="route-fuse-installer-") as folder:
     work = Path(folder)
     home = work / "codex"
     home.mkdir()
@@ -61,7 +61,7 @@ with tempfile.TemporaryDirectory(prefix="plan-relay-installer-") as folder:
         process.stdin.write(b'{"method":"initialized","params":{}}\n')
         process.stdin.flush()
         listing = rpc(1, "plugin/list", {"cwds": [str(work)]})
-        details = rpc(4, "plugin/read", {"marketplacePath":str(work / "marketplace/.agents/plugins/marketplace.json"), "pluginName":"plan-relay"})
+        details = rpc(4, "plugin/read", {"marketplacePath":str(work / "marketplace/.agents/plugins/marketplace.json"), "pluginName":"route-fuse"})
         (BASE / "dist/native-plugin-read-debug.json").write_text(json.dumps(details,indent=2))
         skills = rpc(2, "skills/list", {"cwds": [str(work)], "forceReload": True})
         def objects(value):
@@ -73,10 +73,10 @@ with tempfile.TemporaryDirectory(prefix="plan-relay-installer-") as folder:
         (BASE / "dist/native-plugin-list-debug.json").write_text(json.dumps(listing,indent=2))
         (BASE / "dist/native-skills-list-debug.json").write_text(json.dumps(skills,indent=2))
         names = {d.get("name") for d in objects(skills)}
-        report["native_host_discovered_setup_skill"] = "plan-relay:setup-router" in names
-        report["native_host_discovered_manage_skill"] = "plan-relay:manage-router" in names
+        report["native_host_discovered_setup_skill"] = "route-fuse:setup-router" in names
+        report["native_host_discovered_manage_skill"] = "route-fuse:manage-router" in names
         report["native_host_discovered_plugin"] = any(
-            d.get("name") == "plan-relay" for d in objects(listing))
+            d.get("name") == "route-fuse" for d in objects(listing))
         # Verify the migration's lease protocol against an actual native owner.
         started = rpc(3, "thread/start", {"modelProvider": "openai", "model": "gpt-6.1-sol",
                                          "cwd": str(work), "historyMode": "legacy"})

@@ -14,10 +14,10 @@ import time
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
-from cpr import engine
-from cpr.cli import setup, stop, ready
-from cpr.codex import activate, restore
-from cpr.storage import Store, save
+from routefuse import engine
+from routefuse.cli import setup, stop, ready
+from routefuse.codex import activate, restore
+from routefuse.storage import Store, save
 from smoke_support import router_binary
 
 if os.environ.get("CODEX_ROUTER_LIVE_PROBE") != "1":
@@ -28,7 +28,7 @@ claims = json.loads(base64.urlsafe_b64decode(native["access_token"].split(".")[1
 smoke = router_binary()
 cli = Path(os.environ["CODEX_ROUTER_TEST_CLI"]) if os.environ.get("CODEX_ROUTER_TEST_CLI") else sorted((home / ".vscode/extensions").glob("openai.chatgpt-*/bin/macos-aarch64/codex"))[-1]
 report = {}
-with tempfile.TemporaryDirectory(prefix="plan-relay-live-") as temp:
+with tempfile.TemporaryDirectory(prefix="route-fuse-live-") as temp:
     root = Path(temp)
     ch = root / "codex"
     ch.mkdir()

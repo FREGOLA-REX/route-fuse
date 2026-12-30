@@ -10,7 +10,7 @@ import sys
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
-from cpr.cross_cli import discover_installed, normalize_stream  # noqa: E402
+from routefuse.cross_cli import discover_installed, normalize_stream  # noqa: E402
 
 
 def main() -> None:
@@ -21,7 +21,7 @@ def main() -> None:
                                  text=True, timeout=20, check=False)
     version_text = (version.stdout or version.stderr).strip().splitlines()[0]
     help_text = help_result.stdout + help_result.stderr
-    with tempfile.TemporaryDirectory(prefix="cpr-gemini-probe-") as cwd:
+    with tempfile.TemporaryDirectory(prefix="routefuse-gemini-probe-") as cwd:
         try:
             live = subprocess.run(
                 (executable, "--prompt", "Reply exactly OK. Do not use tools.",

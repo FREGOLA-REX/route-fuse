@@ -12,11 +12,11 @@ import urllib.request
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
-from cpr import catalog, codex, engine
+from routefuse import catalog, codex, engine
 from catalog_fixture import seed
-from cpr.cli import setup, stop, ready
-from cpr.controller import Controller
-from cpr.storage import Store, read, save
+from routefuse.cli import setup, stop, ready
+from routefuse.controller import Controller
+from routefuse.storage import Store, read, save
 from smoke_support import router_binary
 
 with tempfile.TemporaryDirectory(prefix="catalog-reload-fixture-") as temporary:

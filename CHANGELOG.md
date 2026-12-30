@@ -7,17 +7,17 @@
 - Accept Antigravity CLI 1.6.5 and newer patch versions during discovery and real stream execution.
 - Keep the cross-CLI acceptance suite resilient to client patch updates while preserving the minimum supported version boundary.
 
-## 0.3.0-beta.2 — Plan Relay cross-CLI beta
+## 0.3.0-beta.2 — RouteFuse cross-CLI beta
 
-- Plan Relay product name and public product site updates.
+- RouteFuse product name and public product site updates.
 - Codex, Antigravity CLI and Gemini CLI discovery with normalized headless events.
 - In-memory `cross-auto-run` failover with attempt receipts and no native config writes.
 - Persistent Plan compatibility boundary and real cross-CLI E2E evidence.
 - Updated bilingual AI setup instructions and release verification records.
 
-## 0.3.0-beta.4 — Plan Relay unified product release
+## 0.3.0-beta.5 — RouteFuse unified product release
 
-- Unified product-facing name as Plan Relay across plugin UI, installer, README, Pages and release assets.
+- Unified product-facing name as RouteFuse across plugin UI, installer, README, Pages and release assets.
 - Added cross-CLI authentication readiness hints and hardened Gemini timeout failover handling.
 - Added 25-suite acceptance evidence, including 54 Agent Habitat tests and 12/12 corner-case E2E.
 

@@ -6,7 +6,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "plugin/scripts"), str(ROOT / "plugin/scripts/vendor")]
 
-from cpr import cli
+from routefuse import cli
 
 
 class AutoSetupTests(unittest.TestCase):

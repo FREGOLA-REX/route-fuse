@@ -10,9 +10,9 @@ import time
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
-from cpr.host import native_cli
-from cpr.storage import Store, save
-from cpr import catalog
+from routefuse.host import native_cli
+from routefuse.storage import Store, save
+from routefuse import catalog
 from catalog_fixture import seed
 
 cli = native_cli(os.environ.get("CODEX_ROUTER_TEST_CLI"))

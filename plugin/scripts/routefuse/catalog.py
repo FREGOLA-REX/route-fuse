@@ -117,7 +117,7 @@ def model_ids(store):
 
 
 def client_path(store):
-    return store.codex_home() / "plan-relay-models.json"
+    return store.codex_home() / "route-fuse-models.json"
 
 
 def install_client(store):
@@ -133,7 +133,7 @@ def refresh(store):
     origin = read(BUNDLED / "ORIGIN.json")
     urls = {x["name"]: x["url"] for x in origin["files"]}
     def fetch(name):
-        request = urllib.request.Request(urls[name], headers={"User-Agent": "plan-relay"})
+        request = urllib.request.Request(urls[name], headers={"User-Agent": "route-fuse"})
         with urllib.request.urlopen(request, timeout=15) as response:
             data = response.read(MAX_BYTES + 1)
         if len(data) > MAX_BYTES:

@@ -12,8 +12,8 @@ from unittest import mock
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
 
-from cpr import cross_cli
-from cpr.cross_cli import (AdapterRegistry, ReadOnlyCliAdapter, discover_installed,
+from routefuse import cross_cli
+from routefuse.cross_cli import (AdapterRegistry, ReadOnlyCliAdapter, discover_installed,
                            normalize_event, normalize_stream, version_at_least,
                            _native_auth_snapshot)
 
@@ -108,8 +108,8 @@ class CrossCliTests(unittest.TestCase):
         agy_success = subprocess.CompletedProcess([], 0,
             '{"event":"init"}\n{"event":"result","result":{"status":"SUCCESS","response":"OK"}}\n', '')
         output = io.StringIO()
-        with mock.patch("cpr.cross_cli._auto_candidates", return_value=fake_candidates), \
-             mock.patch("cpr.cross_cli.subprocess.run", side_effect=[codex_failure, agy_success]), \
+        with mock.patch("routefuse.cross_cli._auto_candidates", return_value=fake_candidates), \
+             mock.patch("routefuse.cross_cli.subprocess.run", side_effect=[codex_failure, agy_success]), \
              redirect_stdout(output):
             code = cross_cli.auto_run(None, "Reply OK", ["codex", "antigravity-cli"], timeout=5)
         lines = [json.loads(line) for line in output.getvalue().splitlines()]
@@ -125,8 +125,8 @@ class CrossCliTests(unittest.TestCase):
         output = io.StringIO()
         timeout = subprocess.TimeoutExpired(["gemini"], 1, output=b"not-json\n",
                                              stderr=b"login required")
-        with mock.patch("cpr.cross_cli._auto_candidates", return_value=fake_candidates), \
-             mock.patch("cpr.cross_cli.subprocess.run", side_effect=timeout), \
+        with mock.patch("routefuse.cross_cli._auto_candidates", return_value=fake_candidates), \
+             mock.patch("routefuse.cross_cli.subprocess.run", side_effect=timeout), \
              redirect_stdout(output):
             code = cross_cli.auto_run(None, "Reply OK", ["gemini-cli"], timeout=1)
         lines = [json.loads(line) for line in output.getvalue().splitlines()]

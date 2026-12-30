@@ -18,7 +18,7 @@ def prepare(destination):
     if destination.exists():
         raise RuntimeError("Destination exists; use a new --destination to preserve local edits.")
     destination.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="cpr-upstream-", dir=destination.parent) as temporary:
+    with tempfile.TemporaryDirectory(prefix="routefuse-upstream-", dir=destination.parent) as temporary:
         stage = Path(temporary)
         archive = stage / "upstream.tar.gz"
         with urllib.request.urlopen(metadata["archive_url"], timeout=90) as response, archive.open("wb") as stream:
@@ -32,7 +32,7 @@ def prepare(destination):
                     raise RuntimeError("Unsafe upstream archive entry.")
             source.extractall(stage)
         tree = next(p for p in stage.iterdir() if p.is_dir())
-        patch = ROOT / "companion/patches/plan-relay-bridge.patch"
+        patch = ROOT / "companion/patches/route-fuse-bridge.patch"
         subprocess.run(["git", "apply", "--check", str(patch)], cwd=tree, check=True)
         subprocess.run(["git", "apply", str(patch)], cwd=tree, check=True)
         tree.rename(destination)

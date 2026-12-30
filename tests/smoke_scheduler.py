@@ -114,7 +114,7 @@ with tempfile.TemporaryDirectory(prefix='codex-plan-scheduler-') as temp:
             (client_home / 'config.toml').write_text(
                 'model="gpt-6.1-sol"\nmodel_provider="custom"\nmodel_reasoning_effort="low"\n'
                 '[features]\nmemories=false\n'
-                '[model_providers.custom]\nname="Plan Relay"\n'
+                '[model_providers.custom]\nname="RouteFuse"\n'
                 + 'base_url="' + base + '"\nwire_api="responses"\n'
                 + 'requires_openai_auth=false\nexperimental_bearer_token="local-scheduler-test"\n'
                 + 'supports_websockets=false\n')

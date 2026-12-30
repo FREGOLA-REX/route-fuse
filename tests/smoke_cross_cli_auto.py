@@ -17,7 +17,7 @@ BASE = Path(__file__).resolve().parents[1]
 
 
 def run_case(prompt: str, clients: str, timeout: int) -> tuple[int, list[dict[str, object]], str]:
-    with tempfile.TemporaryDirectory(prefix="cpr-cross-auto-") as root:
+    with tempfile.TemporaryDirectory(prefix="routefuse-cross-auto-") as root:
         process = subprocess.run(
             [sys.executable, str(BASE / "plugin/scripts/router.py"), "--root", root,
              "cross-auto-run", prompt, "--clients", clients, "--timeout", str(timeout)],

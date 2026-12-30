@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plan Relay | Codex Plan Failover for Codex, Gemini CLI and Antigravity</title>
-  <meta name="description" content="Plan Relay, provides local AI CLI routing, CC Switch subscription-first routing, Codex Plan failover, API standby and recovery on Apple Silicon macOS.">
-  <link rel="canonical" href="https://yyfmi-dot.github.io/plan-relay/">
+  <title>RouteFuse | Local AI CLI router and automatic failover for macOS</title>
+  <meta name="description" content="RouteFuse is a local AI CLI router with automatic provider failover for Codex, Gemini CLI and Antigravity CLI on Apple Silicon macOS.">
+  <link rel="canonical" href="https://yyfmi-dot.github.io/route-fuse/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Plan Relay · Codex Plan Failover">
-  <meta property="og:description" content="Local routing for Codex, Gemini CLI and Antigravity with CC Switch subscription-first routing, API standby and recovery.">
-  <meta property="og:url" content="https://yyfmi-dot.github.io/plan-relay/">
-  <meta property="og:image" content="https://yyfmi-dot.github.io/plan-relay/hero.svg">
+  <meta property="og:title" content="RouteFuse · Local AI CLI router">
+  <meta property="og:description" content="Local AI CLI routing and automatic provider failover for Codex, Gemini CLI and Antigravity on macOS.">
+  <meta property="og:url" content="https://yyfmi-dot.github.io/route-fuse/">
+  <meta property="og:image" content="https://yyfmi-dot.github.io/route-fuse/hero.svg">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
     "@type":"SoftwareApplication",
-    "name":"Plan Relay",
-    "alternateName":["Plan Relay","Codex Plan Failover"],
+    "name":"RouteFuse",
+    "alternateName":["RouteFuse","Local AI CLI router and automatic failover"],
     "applicationCategory":"DeveloperApplication",
     "operatingSystem":"macOS",
-    "description":"Local AI CLI routing for Codex, Gemini CLI and Antigravity with CC Switch subscription-first routing, Codex Plan failover, API standby and recovery on Apple Silicon macOS.",
+    "description":"Local AI CLI routing for Codex, Gemini CLI and Antigravity with CC Switch subscription-first routing, automatic provider failover, API standby and recovery on Apple Silicon macOS.",
     "license":"https://opensource.org/licenses/MIT",
-    "codeRepository":"https://github.com/yyfmi-dot/plan-relay"
+    "codeRepository":"https://github.com/yyfmi-dot/route-fuse"
   }
   </script>
   <style>
@@ -35,10 +35,10 @@
 </head>
 <body>
 <main>
-  <div class="eyebrow">Open source · beta4 · macOS · Apple Silicon</div>
-  <h1>Plan Relay for uninterrupted AI CLI work.</h1>
-  <p class="lead">Plan Relay connects Codex, Gemini CLI and Antigravity through one local control plane. Plan Relay keeps CC Switch managed accounts and official OpenAI API standby in one recovery-aware path while every CLI keeps its native authentication.</p>
-  <div class="actions"><a class="button" href="https://github.com/yyfmi-dot/plan-relay">View source</a><a class="button alt" href="https://github.com/yyfmi-dot/plan-relay/releases/latest">Download releases</a><a class="button alt" href="why-plan-relay.html">Read the architecture story</a></div>
+  <div class="eyebrow">Open source · beta5 · macOS · Apple Silicon</div>
+  <h1>RouteFuse for uninterrupted AI CLI work.</h1>
+  <p class="lead">RouteFuse connects Codex, Gemini CLI and Antigravity through one local control plane. RouteFuse keeps CC Switch managed accounts and official OpenAI API standby in one recovery-aware path while every CLI keeps its native authentication.</p>
+  <div class="actions"><a class="button" href="https://github.com/yyfmi-dot/route-fuse">View source</a><a class="button alt" href="https://github.com/yyfmi-dot/route-fuse/releases/latest">Download releases</a><a class="button alt" href="why-route-fuse.html">Read the architecture story</a></div>
   <section class="grid">
     <article class="card"><h2>Codex Plan failover</h2><p>Eligible Plan credentials are preferred before the configured API standby route.</p></article>
     <article class="card"><h2>Model stays yours</h2><p>The router keeps the requested Codex model and preserves the local model catalog.</p></article>
@@ -48,8 +48,8 @@
     <article class="card"><h2>Recovery built in</h2><p>Restore the original connection and history grouping while preserving later settings and messages.</p></article>
   </section>
   <section class="card" style="margin-top:16px"><h2>Current support</h2><p>Codex has the complete routing, persistence and recovery path. Antigravity CLI and Gemini CLI have native discovery, stream execution and one-shot in-memory failover adapters. Native login, project access and tool permissions remain owned by each CLI, and persistent native route writes require their own write and restore receipts.</p></section>
-  <section class="card" style="margin-top:16px"><h2>Measured architecture</h2><p>Read <a href="why-plan-relay.html">Why Plan Relay exists</a> for the persistent compatibility boundary, receipt-based failover, and the capabilities that remain intentionally open.</p></section>
-  <p class="small">Plan Relay is the product name, an independent community project. It is not affiliated with OpenAI, Google or CC Switch maintainers.</p>
+  <section class="card" style="margin-top:16px"><h2>Measured architecture</h2><p>Read <a href="why-route-fuse.html">Why RouteFuse exists</a> for the persistent compatibility boundary, receipt-based failover, and the capabilities that remain intentionally open.</p></section>
+  <p class="small">RouteFuse is the product name, an independent community project. It is not affiliated with OpenAI, Google or CC Switch maintainers.</p>
 </main>
 </body>
 </html>

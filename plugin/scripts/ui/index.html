@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Plan Relay</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<title>RouteFuse</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
 <body><main>
-<header><span class="badge">本机运行 · macOS</span><h1>Plan Relay</h1><p>订阅优先，API 备用。切换账号，保留同一组对话。</p></header>
+<header><span class="badge">本机运行 · macOS</span><h1>RouteFuse</h1><p>订阅优先，API 备用。切换账号，保留同一组对话。</p></header>
 <div id="notice" role="status" aria-live="polite"></div>
 <section class="summary"><strong id="connection">正在连接…</strong><span id="current"></span><button id="refresh">刷新</button></section>
 <section><h2>1　账号来源</h2><div id="cc-source" hidden><strong id="cc-connection"></strong><p>在 CC Switch 联动版新增、删除账号或更换官方 API Key 后，这里约 5 秒自动同步。登录与刷新由 CC Switch 管理，无需在这里重新登录。</p></div>
@@ -19,5 +19,5 @@
 <button id="activate" class="primary">启用路由并统一历史</button><p id="history"></p></section>
 <section><h2>3　恢复与停用</h2><p>恢复接管前的连接配置和原官方会话分组。对话正文和启用后新增的消息保留；本路由期间新建的会话仍留在 custom 分组。</p>
 <button id="restore">恢复原配置</button><p>跨账号或跨 API 的加密推理上下文可能不兼容，统一历史不代表所有旧任务都能无损切换。已输出内容后，本路由不会从另一账号重放同一请求。</p></section>
-<footer>0.3.0-beta.4 · Plan Relay · 凭据和历史留在本机，模型请求发往你授权的服务。</footer>
+<footer>0.3.0-beta.5 · RouteFuse · 凭据和历史留在本机，模型请求发往你授权的服务。</footer>
 </main></body></html>

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "plan-relay",
-  "version": "0.3.0-beta.4",
-  "description": "Local AI CLI routing for Codex with CC Switch integration, model choice, API failover, and conversation continuity.",
+  "name": "route-fuse",
+  "version": "0.3.0-beta.5",
+  "description": "Local AI CLI router and automatic failover for Codex, Gemini CLI and Antigravity CLI on macOS.",
   "author": {
     "name": "Rex",
     "url": "https://github.com/yyfmi-dot"
@@ -12,7 +12,7 @@
     "com.openai": {
       "onboardingSkill": "./skills/setup-router/SKILL.md",
       "interface": {
-        "displayName": "Plan Relay",
+        "displayName": "RouteFuse",
         "shortDescription": "订阅优先、API备用、统一会话历史",
         "longDescription": "本地 Codex 路由，联动 CC Switch 账号和官方 API Key，订阅优先并保持会话连续。跨 CLI 适配器设计覆盖 Antigravity CLI 和 Gemini CLI，完成真实验收后逐个启用。",
         "developerName": "Rex",
@@ -25,7 +25,7 @@
         "logo": "./assets/icon.svg",
         "composerIcon": "./assets/icon.svg",
         "defaultPrompt": [
-          "帮我初始化 Plan Relay，打开本机账号设置。",
+          "帮我初始化 RouteFuse，打开本机账号设置。",
           "检查自动切换和历史迁移状态。",
           "恢复接管前的 Codex 配置。"
         ]

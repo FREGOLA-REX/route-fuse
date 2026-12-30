@@ -14,10 +14,10 @@ import urllib.request
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
-from cpr import cc_switch, engine
-from cpr.cli import setup, stop, ready
-from cpr.controller import Controller
-from cpr.storage import Store, save, read
+from routefuse import cc_switch, engine
+from routefuse.cli import setup, stop, ready
+from routefuse.controller import Controller
+from routefuse.storage import Store, save, read
 from smoke_support import router_binary
 
 fixture = {"generation": 1, "removed": False, "key": "sk-test-" + "a" * 60, "plan_calls": 0}
@@ -64,7 +64,7 @@ with tempfile.TemporaryDirectory(prefix="cc-linked-router-") as temporary:
 
     server = ThreadingHTTPServer(("127.0.0.1", 0), Bridge)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    save(cc_home / "plan-relay-bridge/connection.json", {"schema": 1, "host": "127.0.0.1",
+    save(cc_home / "route-fuse-bridge/connection.json", {"schema": 1, "host": "127.0.0.1",
          "port": server.server_port, "token": bridge_token})
     old = router_binary()
     target = engine.binary(store)

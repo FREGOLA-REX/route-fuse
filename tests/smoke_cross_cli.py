@@ -9,7 +9,7 @@ import os
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
-from cpr.cross_cli import ReadOnlyCliAdapter, discover_installed, version_at_least
+from routefuse.cross_cli import ReadOnlyCliAdapter, discover_installed, version_at_least
 
 
 def main() -> None:

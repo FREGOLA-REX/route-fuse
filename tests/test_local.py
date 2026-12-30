@@ -13,9 +13,9 @@ import uuid
 BASE = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
 import tomlkit
-from cpr import codex
-from cpr.history import History
-from cpr.storage import Store, save
+from routefuse import codex
+from routefuse.history import History
+from routefuse.storage import Store, save
 
 
 @contextmanager
@@ -50,7 +50,7 @@ class LocalTests(unittest.TestCase):
         self.temp.cleanup()
 
     def activate(self):
-        with mock.patch("cpr.codex.check_competing_writer"):
+        with mock.patch("routefuse.codex.check_competing_writer"):
             codex.activate(self.store, "gpt-6.1-sol")
 
     def test_config_restore_preserves_later_unrelated_edits_and_native_auth(self):

@@ -41,7 +41,7 @@ def activate(store, model):
         atomic(backup, original)
     providers = doc.setdefault("model_providers", {})
     providers["custom"] = {
-        "name": "Plan Relay", "base_url": endpoint(store), "wire_api": "responses",
+        "name": "RouteFuse", "base_url": endpoint(store), "wire_api": "responses",
         "requires_openai_auth": False, "experimental_bearer_token": store.access()["client"],
         "supports_websockets": False,
     }

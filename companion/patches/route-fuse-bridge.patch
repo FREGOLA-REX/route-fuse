@@ -4,7 +4,7 @@
  [features]
  default = []
  test-hooks = []
-+plan-relay-bridge = []
++route-fuse-bridge = []
  
  [build-dependencies]
  tauri-build = { version = "2.4.0", features = [] }
@@ -14,7 +14,7 @@
  mod openclaw_config;
  mod opencode_config;
  mod panic_hook;
-+mod plan_router_bridge;
++mod route_fuse_bridge;
  mod pi_config;
  mod prompt;
  mod prompt_files;
@@ -22,7 +22,7 @@
              }
  
              // 自动更新：开关打开时后台定时检查并下载新版本（装不装由用户确认）
-+            #[cfg(not(feature = "plan-relay-bridge"))]
++            #[cfg(not(feature = "route-fuse-bridge"))]
              crate::app_update::spawn_background_loop(app.handle().clone());
  
              // 异常退出恢复 + 代理状态自动恢复
@@ -30,12 +30,12 @@
                  // 定下各应用的直连 / 代理模式（处理旧版遗留的接管状态），再把代理模式的
                  // 应用接上。要排在通用配置片段的自动提取之后：它读的是直连的 live。
                  crate::mode::controller::startup(&state).await;
-+                #[cfg(feature = "plan-relay-bridge")]
++                #[cfg(feature = "route-fuse-bridge")]
 +                {
 +                    let bridge_state = (*state).clone();
 +                    tauri::async_runtime::spawn(async move {
-+                        if let Err(code) = crate::plan_router_bridge::start(bridge_state).await {
-+                            log::error!("[PlanRouterBridge] {code}");
++                        if let Err(code) = crate::route_fuse_bridge::start(bridge_state).await {
++                            log::error!("[RouteFuseBridge] {code}");
 +                        }
 +                    });
 +                }
@@ -49,12 +49,12 @@
  
  pub fn auto_install_supported() -> bool {
 -    !is_portable() && platform_supports_self_install()
-+    !cfg!(feature = "plan-relay-bridge") && !is_portable() && platform_supports_self_install()
++    !cfg!(feature = "route-fuse-bridge") && !is_portable() && platform_supports_self_install()
  }
  
  fn enabled() -> bool {
 -    crate::settings::get_settings().auto_update_enabled
-+    !cfg!(feature = "plan-relay-bridge") && crate::settings::get_settings().auto_update_enabled
++    !cfg!(feature = "route-fuse-bridge") && crate::settings::get_settings().auto_update_enabled
  }
  
  fn pending_guard() -> std::sync::MutexGuard<'static, Option<PendingUpdate>> {
@@ -62,8 +62,8 @@
  }
  
  pub fn build_updater(app: &AppHandle) -> Result<Updater, String> {
-+    if cfg!(feature = "plan-relay-bridge") {
-+        return Err("Plan Relay Companion 联动版通过配套安装包更新，请勿覆盖为普通版本。".into());
++    if cfg!(feature = "route-fuse-bridge") {
++        return Err("RouteFuse Companion 联动版通过配套安装包更新，请勿覆盖为普通版本。".into());
 +    }
      let builder = app.updater_builder();
      // Windows 上 updater 以 `msiexec /passive /promptrestart` 安装 MSI。passive 没有模态框、
@@ -74,7 +74,7 @@
  /// 目标供应商对 `auth.json` 的要求。
  #[derive(Debug, Clone, Copy)]
  pub(crate) enum AuthTarget<'a> {
-+    /// The authenticated loopback Plan Relay keeps the current native login.
++    /// The authenticated loopback RouteFuse keeps the current native login.
 +    PreserveCurrent,
      /// 直连的第三方：保留登录开关关闭时删掉 `auth.json`。
      ThirdParty { preserve: bool },
@@ -137,7 +137,7 @@
              let auth = match &managed_login {
                  Some(login) => AuthGoal::Managed(login.clone()),
                  None if official => AuthGoal::Official(row_auth(provider)),
-+                None if crate::plan_router_bridge::owns_provider(provider) => AuthGoal::PreserveCurrent,
++                None if crate::route_fuse_bridge::owns_provider(provider) => AuthGoal::PreserveCurrent,
                  None => AuthGoal::ThirdParty,
              };
              match &projection.route {
@@ -149,22 +149,22 @@
  impl ProviderService {
 +    /// One owner transaction for the companion's route. Uses the same settled
 +    /// switch lock and Codex writer as UI card switches; no second file writer.
-+    pub(crate) fn activate_plan_router(state: &AppState, mut provider: Provider, backup: &std::path::Path) -> Result<(), AppError> {
++    pub(crate) fn activate_route_fuse(state: &AppState, mut provider: Provider, backup: &std::path::Path) -> Result<(), AppError> {
 +        let _guard = crate::mode::controller::lock_settled_blocking(state, &AppType::Codex)?;
 +        if crate::mode::current::is_proxy(&AppType::Codex) {
 +            return Err(AppError::Message("cc_direct_mode_required".into()));
 +        }
-+        if !crate::plan_router_bridge::owns_provider(&provider) {
-+            return Err(AppError::Message("invalid_plan_router_card".into()));
++        if !crate::route_fuse_bridge::owns_provider(&provider) {
++            return Err(AppError::Message("invalid_route_fuse_card".into()));
 +        }
 +        // Taking over the same model changes its route, not the user's tuning.
 +        // Reuse the Codex writer's canonical model fields, never credentials.
 +        let mut row: toml::Value = provider.settings_config["config"].as_str().unwrap_or("")
-+            .parse().map_err(|_| AppError::Message("invalid_plan_router_card".into()))?;
++            .parse().map_err(|_| AppError::Message("invalid_route_fuse_card".into()))?;
 +        let live: toml::Value = crate::codex_config::read_codex_config_text()?
 +            .parse().map_err(|_| AppError::Message("invalid_live_codex_config".into()))?;
 +        if live.get("model") == row.get("model") {
-+            let target = row.as_table_mut().ok_or_else(|| AppError::Message("invalid_plan_router_card".into()))?;
++            let target = row.as_table_mut().ok_or_else(|| AppError::Message("invalid_route_fuse_card".into()))?;
 +            for key in crate::live::project::codex::ROW_TOP_FIELDS.iter()
 +                .chain(crate::live::floor::CODEX_EXCLUSIVE_TOP.iter()).filter(|key| **key != "model") {
 +                if let Some(value) = live.get(*key) {
@@ -178,13 +178,13 @@
 +                    for key in &path[..path.len() - 1] {
 +                        cursor = cursor.entry((*key).to_string())
 +                            .or_insert_with(|| toml::Value::Table(Default::default()))
-+                            .as_table_mut().ok_or_else(|| AppError::Message("invalid_plan_router_card".into()))?;
++                            .as_table_mut().ok_or_else(|| AppError::Message("invalid_route_fuse_card".into()))?;
 +                    }
 +                    cursor.insert(path[path.len() - 1].to_string(), value.clone());
 +                }
 +            }
 +            provider.settings_config["config"] = Value::String(toml::to_string(&row)
-+                .map_err(|_| AppError::Message("invalid_plan_router_card".into()))?);
++                .map_err(|_| AppError::Message("invalid_route_fuse_card".into()))?);
 +        }
 +        let current = crate::mode::controller::direct_provider_id(state, &AppType::Codex)?;
 +        if current.as_deref() != Some(provider.id.as_str()) {
@@ -198,7 +198,7 @@
 +        Ok(())
 +    }
 +
-+    pub(crate) fn restore_plan_router(state: &AppState, owned_id: &str, previous: &str) -> Result<(), AppError> {
++    pub(crate) fn restore_route_fuse(state: &AppState, owned_id: &str, previous: &str) -> Result<(), AppError> {
 +        let _guard = crate::mode::controller::lock_settled_blocking(state, &AppType::Codex)?;
 +        if crate::mode::current::is_proxy(&AppType::Codex)
 +            || crate::mode::controller::direct_provider_id(state, &AppType::Codex)?.as_deref() != Some(owned_id) {
@@ -216,12 +216,12 @@
          // 保留登录关闭时切到第三方要删掉 auth.json。删不掉（只读目录、被占用）不让切换
          // 失败：配置和指针都已提交，但要让用户看到官方登录还在盘上。
          if !codex_direct::is_official(provider)
-+            && !crate::plan_router_bridge::owns_provider(provider)
++            && !crate::route_fuse_bridge::owns_provider(provider)
              && !crate::settings::preserve_codex_official_auth_on_switch()
              && crate::codex_config::get_codex_auth_path().exists()
          {
 --- /dev/null
-+++ b/src-tauri/src/plan_router_bridge.rs
++++ b/src-tauri/src/route_fuse_bridge.rs
 @@ -0,0 +1,323 @@
 +//! Local companion contract. CC Switch owns credentials and native configuration;
 +//! the router receives access-only leases and never a refresh token.
@@ -242,7 +242,7 @@
 +use tokio::sync::Mutex;
 +use crate::{AppState, AppType, Provider, ProviderService};
 +
-+const PROVIDER_ID: &str = "plan-relay-linked";
++const PROVIDER_ID: &str = "route-fuse-linked";
 +const SCHEMA: u32 = 1;
 +
 +#[derive(Clone)]
@@ -261,7 +261,7 @@
 +    failure(StatusCode::CONFLICT, "cc_operation_failed")
 +}
 +fn directory() -> PathBuf {
-+    crate::config::get_app_config_dir().join("plan-relay-bridge")
++    crate::config::get_app_config_dir().join("route-fuse-bridge")
 +}
 +
 +fn valid_endpoint(value: &str) -> bool {
@@ -280,7 +280,7 @@
 +/// Only our explicit loopback card preserves the managed native login. Ordinary
 +/// third-party cards retain upstream CC Switch's existing login policy.
 +pub(crate) fn owns_provider(provider: &Provider) -> bool {
-+    if !cfg!(feature = "plan-relay-bridge") || provider.id != PROVIDER_ID {
++    if !cfg!(feature = "route-fuse-bridge") || provider.id != PROVIDER_ID {
 +        return false;
 +    }
 +    let config = provider.settings_config.get("config").and_then(Value::as_str).unwrap_or("");
@@ -381,7 +381,7 @@
 +            serde_json::to_string(&input.model).unwrap());
 +        // The router owns this derived native catalog, CC Switch owns the config
 +        // pointer. Keep all user-selectable models, rather than a single card model.
-+        let catalog_path = crate::codex_config::get_codex_config_dir().join("plan-relay-models.json");
++        let catalog_path = crate::codex_config::get_codex_config_dir().join("route-fuse-models.json");
 +        if catalog_path.is_file() {
 +            let bytes = std::fs::read(&catalog_path).map_err(internal)?;
 +            if bytes.len() > 8 * 1024 * 1024 {
@@ -393,11 +393,11 @@
 +            }
 +            config.push_str(&format!("model_catalog_json = {}\n", serde_json::to_string(&catalog_path).unwrap()));
 +        }
-+        config.push_str(&format!("[model_providers.custom]\nname = \"Plan Relay\"\nbase_url = {}\nwire_api = \"responses\"\nexperimental_bearer_token = {}\nsupports_websockets = false\n",
++        config.push_str(&format!("[model_providers.custom]\nname = \"RouteFuse\"\nbase_url = {}\nwire_api = \"responses\"\nexperimental_bearer_token = {}\nsupports_websockets = false\n",
 +            serde_json::to_string(&input.base_url).unwrap(), serde_json::to_string(&input.bearer).unwrap()));
-+        let provider = Provider::with_id(PROVIDER_ID.into(), "Plan Relay · CC 联动".into(),
++        let provider = Provider::with_id(PROVIDER_ID.into(), "RouteFuse · CC 联动".into(),
 +            json!({"config": config, "auth": {}}), None);
-+        ProviderService::activate_plan_router(&state.app, provider, &directory().join("route-before.json"))
++        ProviderService::activate_route_fuse(&state.app, provider, &directory().join("route-before.json"))
 +            .map_err(route_failure)?;
 +        Ok(Json(json!({"activated": true, "restart_required": true})))
 +    }).await.map_err(internal)?
@@ -409,7 +409,7 @@
 +        let backup: Value = crate::config::read_json_file(&directory().join("route-before.json")).map_err(internal)?;
 +        let id = backup["provider_id"].as_str().filter(|id| *id != PROVIDER_ID)
 +            .ok_or_else(|| failure(StatusCode::CONFLICT, "previous_provider_missing"))?;
-+        ProviderService::restore_plan_router(&state.app, PROVIDER_ID, id).map_err(route_failure)?;
++        ProviderService::restore_route_fuse(&state.app, PROVIDER_ID, id).map_err(route_failure)?;
 +        Ok(Json(json!({"restored": true})))
 +    }).await.map_err(internal)?
 +}
@@ -517,7 +517,7 @@
 +        let native = json!({"auth_mode":"chatgpt", "tokens":{"access_token": "native-access", "refresh_token":"native-refresh", "id_token":id_token, "account_id":"plan-fixture"}});
 +        crate::config::write_json_file_private(&crate::codex_config::get_codex_auth_path(), &native).unwrap();
 +        let native_bytes = std::fs::read(crate::codex_config::get_codex_auth_path()).unwrap();
-+        let catalog_path = crate::codex_config::get_codex_config_dir().join("plan-relay-models.json");
++        let catalog_path = crate::codex_config::get_codex_config_dir().join("route-fuse-models.json");
 +        let catalog_models = crate::codex_config::load_codex_bundled_models().unwrap();
 +        assert!(catalog_models.len() > 1);
 +        crate::config::write_json_file_private(&catalog_path, &json!({"models": catalog_models})).unwrap();
@@ -529,7 +529,7 @@
 +        let config = std::fs::read_to_string(crate::codex_config::get_codex_config_path()).unwrap();
 +        assert!(config.contains("127.0.0.1:45678/v1"));
 +        assert!(config.contains("model_provider = \"custom\""));
-+        assert!(config.contains("plan-relay-models.json"));
++        assert!(config.contains("route-fuse-models.json"));
 +        let live: toml::Value = config.parse().unwrap();
 +        assert_eq!(live["model_reasoning_effort"].as_str(), Some("xhigh"));
 +        let catalog: Value = crate::config::read_json_file(&catalog_path).unwrap();
@@ -547,10 +547,10 @@
 +    }
 +}
 --- /dev/null
-+++ b/src-tauri/tauri.plan-relay.conf.json
++++ b/src-tauri/tauri.route-fuse.conf.json
 @@ -0,0 +1,5 @@
 +{
-+  "productName": "Plan Relay Companion",
++  "productName": "RouteFuse Companion",
 +  "bundle": {"targets": ["app"], "createUpdaterArtifacts": false},
 +  "plugins": {"updater": {"endpoints": []}}
 +}

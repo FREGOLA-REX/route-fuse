@@ -30,7 +30,7 @@ def router_binary() -> Path:
             candidates.append(Path(pointer.read_text().strip()) / "router/bin/8.0.76/cli-proxy-api")
         except OSError:
             pass
-    candidates.append(Path.home() / ".local/share/plan-relay/bin/8.0.76/cli-proxy-api")
+    candidates.append(Path.home() / ".local/share/route-fuse/bin/8.0.76/cli-proxy-api")
     for candidate in candidates:
         if _valid_binary(candidate):
             return candidate
@@ -57,7 +57,7 @@ def smoke_work() -> Path:
                 return work
         except OSError:
             pass
-    work = Path(tempfile.mkdtemp(prefix="plan-relay-smoke-"))
+    work = Path(tempfile.mkdtemp(prefix="route-fuse-smoke-"))
     _temporary_work.append(work)
     source = router_binary()
     target = work / "router/bin/8.0.76/cli-proxy-api"

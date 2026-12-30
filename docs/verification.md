@@ -23,7 +23,7 @@ Both requests and successful upstream responses retained `gpt-6.2-sol`. The user
 
 ## Clean macOS installation acceptance — 2026-11-18
 
-[GitHub run](https://github.com/yyfmi-dot/plan-relay/actions/runs/44253380230) · [redacted report](acceptance/clean-macos-2026-11-18.json) · harness: `tests/clean_macos_install.py`.
+[GitHub run](https://github.com/yyfmi-dot/route-fuse/actions/runs/44253380230) · [redacted report](acceptance/clean-macos-2026-11-18.json) · harness: `tests/clean_macos_install.py`.
 
 All **18 checks passed** on a new GitHub-hosted Apple Silicon VM running **macOS 15.8.2**, with **official Codex CLI 0.169.0**. The test used the real VM user's home, first asserted no existing CC Switch/router/native authentication/configuration, then downloaded the published `0.3.0-beta.1` share ZIP and verified its SHA-256. No developer checkout, existing engine binary, user login, or credential fixture was used as the installed payload.
 
@@ -39,25 +39,17 @@ The opt-in harness `tests/live_persistent_cc_probe.py` additionally completed on
 
 A separate real Plan-to-API continuation canary returned the upstream error `Quota exceeded` on the API route. That result is recorded as an API quota condition and is not counted as a Router protocol failure. API fallback remains unaccepted until an authorized API organization with available quota completes the same continuation case.
 
-The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The beta4 source test gate has 37 passing Router unit tests and 119 audited source files. The local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, cross-CLI normalization, in-memory cross-CLI failover, and package scan all passed in the final batch.
+The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The beta5 source test gate has 37 passing Router unit tests and 120 audited source files. The local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, cross-CLI normalization, in-memory cross-CLI failover, and package scan all passed in the final batch.
 
 ## Cross-CLI adapter acceptance — 2026-12-30
 
-The Router discovers installed `agy` and `gemini` executables and normalizes their public headless JSONL events into `router.cli.event.v1`. A real Antigravity 1.6.5 or newer stream-json request and a real Gemini CLI 0.74.1 version/help probe passed. The Gemini headless invocation reached the native CLI and stopped at its current account-authentication boundary. No client configuration or credential file was copied.
+The Router discovers installed `agy` and `gemini` executables and normalizes their public headless JSONL events into `router.cli.event.v1`. A real Antigravity 1.6.6 stream-json request returned `OK`. Gemini CLI 0.74.1 discovery and the correct `--prompt ... --output-format stream-json` invocation reached the native CLI, which returned its current personal-account authentication boundary. A deliberate `cross-auto-run` with Gemini first and Antigravity second recorded the Gemini `auth` failure and then completed successfully on Antigravity. No client configuration or credential file was copied.
 
 The cross-CLI adapter currently accepts discovery, stream observation and one-shot in-memory failover. Native route writes and restore stay refused until each client has a real write receipt, restore receipt, tool-call receipt and failure/recovery receipt. This is a capability boundary rather than a simulated support claim.
 
-## Current beta4 full-chain acceptance — 2026-12-30
+## Current beta5 full-chain acceptance — 2026-12-30
 
-The repository acceptance runner passed 22 suites at `2026-12-30T05:43:52Z`.
-It includes 34 Router tests, 118 source files audited, real Codex and
-Antigravity `agy 1.6.6` requests, Gemini authentication-boundary probing,
-persistent Plan verification, cross-CLI automatic failover, physical
-ScreenCaptureKit, a real local HTTPS Skydive bridge contract, an HTTPS
-read-only control surface, official `@modelcontextprotocol/server-filesystem`
-execution, 49 Agent Habitat tests and 34 Interview Coach tests. Evidence hashes
-and screenshots are listed in
-the workspace evidence manifest `acceptance-evidence-manifest-20261230.json`.
+The current rename batch passes 37 Router unit tests, a 120-file source audit, a native plugin installer smoke test, a real Codex `cross-auto-run` request, a real Antigravity CLI `cross-run` request, and a real Gemini-to-Antigravity automatic failover request. The Gemini attempt reached the native CLI and returned its current personal-account authentication error. The failover receipt preserved that `auth` failure and selected Antigravity, which returned `OK`. The RouteFuse beta5 package scan, companion build, ad-hoc signature verification, and package SHA-256 manifest also passed.
 
 ## What remains unverified
 

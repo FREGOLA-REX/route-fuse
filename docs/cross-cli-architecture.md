@@ -1,4 +1,4 @@
-# Plan Relay 跨 CLI 架构
+# RouteFuse 跨 CLI 架构
 
 ## 现状
 
@@ -33,7 +33,7 @@ ProtocolAdapter
 
 `ClientAdapter` 不决定路由。`RouterCore` 不写客户端私有配置。`ProtocolAdapter` 不拥有凭据。每个动作都带 adapter version、client version、protocol version 和 evidence id。
 
-当前代码中的 `cpr.cross_cli` 由 discovery owner 发现 `agy` 和 `gemini`，并将它们的公开 headless JSONL 事件归一化为 `router.cli.event.v1`。适配器明确拒绝原生路由写入和恢复，阻止在真实配置、恢复和权限验收前误开路由写入。Antigravity 和 Gemini 的发现与流观察已经接入，原生路由切换仍需独立的写入和恢复收据。
+当前代码中的 `routefuse.cross_cli` 由 discovery owner 发现 `agy` 和 `gemini`，并将它们的公开 headless JSONL 事件归一化为 `router.cli.event.v1`。适配器明确拒绝原生路由写入和恢复，阻止在真实配置、恢复和权限验收前误开路由写入。Antigravity 和 Gemini 的发现与流观察已经接入，原生路由切换仍需独立的写入和恢复收据。
 
 `cross-auto-run` 复用这个唯一 owner 做单次内存级跨 CLI 尝试。它默认按 Codex、Antigravity CLI、Gemini CLI 顺序执行，失败时输出带客户端和失败原因的 `attempt_failed` 收据，成功时输出 `auto_completed` 并停止。它不持久化候选状态，不写入客户端私有配置，不复制凭据。Codex 自动尝试使用 `codex exec --json` 的只读沙箱，Gemini 和 Antigravity 继续由各自原生 CLI 管理登录和权限。
 
