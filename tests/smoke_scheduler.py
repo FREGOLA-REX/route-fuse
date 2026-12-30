@@ -145,7 +145,9 @@ with tempfile.TemporaryDirectory(prefix='codex-plan-scheduler-') as temp:
             checks['real_codex_client_resumes_same_thread_after_simulated_failover'] = True
             checks['prior_user_context_reaches_fallback'] = True
             checks['test_upstream'] = 'local simulated quota responses; not real quota exhaustion'
-            (ROOT / 'scheduler-verification.json').write_text(json.dumps(checks, indent=2) + '\n')
+            evidence_dir = ROOT.parent / 'output'
+            evidence_dir.mkdir(exist_ok=True)
+            (evidence_dir / 'scheduler-verification.json').write_text(json.dumps(checks, indent=2) + '\n')
             print(json.dumps(checks))
         finally:
             proc.terminate()

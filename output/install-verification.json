@@ -1,0 +1,8 @@
+{
+  "colleague_installer_registered": true,
+  "native_host_discovered_setup_skill": true,
+  "native_host_discovered_manage_skill": true,
+  "native_host_discovered_plugin": true,
+  "actual_native_writer_lease_is_respected": true,
+  "closed_native_thread_releases_lease": true
+}

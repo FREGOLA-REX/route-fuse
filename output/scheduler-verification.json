@@ -1,0 +1,19 @@
+{
+  "plan_preferred_over_api": [
+    "plan-a"
+  ],
+  "next_plan_before_api": [
+    "plan-a",
+    "plan-b"
+  ],
+  "api_only_after_plans_exhausted": [
+    "plan-b",
+    "api"
+  ],
+  "recovered_plan_replaces_api": [
+    "plan-a"
+  ],
+  "real_codex_client_resumes_same_thread_after_simulated_failover": true,
+  "prior_user_context_reaches_fallback": true,
+  "test_upstream": "local simulated quota responses; not real quota exhaustion"
+}

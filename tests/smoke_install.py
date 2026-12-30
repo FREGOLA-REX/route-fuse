@@ -11,6 +11,11 @@ import time
 BASE = Path(__file__).resolve().parents[1]
 VERSION = json.loads((BASE / "plugin/plugin.json").read_text())["version"]
 BUNDLE = BASE / ("dist/RouteFuse-macOS-" + VERSION)
+if not BUNDLE.is_dir():
+    raise SystemExit(
+        "release_bundle_missing: run python3 build_companion.py and "
+        "python3 build.py before smoke_install.py"
+    )
 sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor")]
 from routefuse.history import History
 from routefuse.storage import Store

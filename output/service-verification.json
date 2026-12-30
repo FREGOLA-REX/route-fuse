@@ -1,0 +1,21 @@
+{
+  "unauthenticated_status_rejected": true,
+  "cross_origin_rejected": true,
+  "dns_rebinding_host_rejected": true,
+  "settings_page_served": true,
+  "independent_oauth_flow_starts": true,
+  "key_saved_privately": true,
+  "engine_config_live_reload": true,
+  "status_redacts_credentials": true,
+  "unsupported_model_not_silently_replaced": true,
+  "activate_isolated_codex": true,
+  "custom_provider_selected": true,
+  "native_auth_file_untouched": true,
+  "restore_keeps_later_settings": true,
+  "restore_idempotent": true,
+  "supervisor_stops_child": true,
+  "launch_agent_installed_and_ready": true,
+  "launch_agent_recovers_engine_crash": true,
+  "setup_is_idempotent": true,
+  "launch_agent_stopped": true
+}

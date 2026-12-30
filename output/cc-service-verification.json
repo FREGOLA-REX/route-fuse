@@ -1,0 +1,12 @@
+{
+  "cc_account_discovered_by_real_engine": true,
+  "cc_api_key_live_reloaded": true,
+  "access_lease_renews_without_refresh_secret": true,
+  "projected_file_excludes_refresh_token": true,
+  "no_keys_in_status": true,
+  "linked_mode_rejects_second_credential_writer": true,
+  "mode_disables_linked_plan": true,
+  "mode_reenables_linked_plan": true,
+  "cc_deletion_removes_engine_plan_and_api": true,
+  "native_codex_config_untouched_until_activation": true
+}

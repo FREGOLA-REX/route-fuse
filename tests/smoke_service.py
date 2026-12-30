@@ -108,7 +108,9 @@ try:
     if plist(store).exists():
         plist(store).unlink()
     assert all(checks.values()), checks
-    (BASE / "dist/service-verification.json").write_text(json.dumps(checks, indent=2) + "\n")
+    evidence_dir = BASE / "output"
+    evidence_dir.mkdir(exist_ok=True)
+    (evidence_dir / "service-verification.json").write_text(json.dumps(checks, indent=2) + "\n")
     print(json.dumps(checks))
 finally:
     stop(store)

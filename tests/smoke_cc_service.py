@@ -111,7 +111,9 @@ with tempfile.TemporaryDirectory(prefix="cc-linked-router-") as temporary:
         checks["cc_deletion_removes_engine_plan_and_api"] = wait(lambda: not Controller(store).status()["accounts"] and not Controller(store).status()["api_keys"])
         checks["native_codex_config_untouched_until_activation"] = not (codex_home / "config.toml").exists()
         assert all(checks.values()), checks
-        (BASE / "dist/cc-service-verification.json").write_text(json.dumps(checks, indent=2) + "\n")
+        evidence_dir = BASE / "output"
+        evidence_dir.mkdir(exist_ok=True)
+        (evidence_dir / "cc-service-verification.json").write_text(json.dumps(checks, indent=2) + "\n")
         print(json.dumps(checks))
     finally:
         stop(store)
