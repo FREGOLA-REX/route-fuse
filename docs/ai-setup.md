@@ -29,13 +29,15 @@ python3 plugin/scripts/router.py cross-auto-run "Reply exactly OK. Do not use to
 
 ## Agent 的执行顺序
 
-1. 先运行 `clients`，读取每个客户端的 `canDiscover`、`canReadState`、`canWriteRoute`、`canRestore` 和 `canStream`。
+1. 先运行 `clients`，读取每个客户端的 `canDiscover`、`canReadState`、`canWriteRoute`、`canRestore`、`canStream` 和 `auth.status`。`auth.status` 只表示本机原生凭据文件或客户端状态是否存在，`credential_present_unverified` 与 `native_state_present_unverified` 都必须再经过一次真实短请求验证，不能当作登录成功。
 2. 只对 `canWriteRoute=true` 且 `verification.status=accepted` 的客户端执行自动配置。
 3. 对 `canWriteRoute=false` 的客户端只报告发现结果和缺失的验收项，不猜测私有配置文件，也不写入未确认的路径。
 4. 运行 `setup --auto`。它复用本机已经授权的 CC Switch 账号，准备本地引擎和服务。它不会复制 Codex、CC Switch、Gemini 或 Antigravity 的刷新令牌。
 5. 自动激活只使用当前 Codex 模型。当前模型不在已验证目录时，停止并要求用户在本机设置页选择模型，不得静默替换模型。
 6. 激活后运行 `status`，再用真实 CLI 发出短请求。测试必须保存命令、版本、返回码、事件摘要和截图或等价的界面证据。
 7. 停止或卸载前先运行 `restore --history`。恢复失败时保留现有配置并报告冲突，不覆盖其他工具刚写入的内容。
+
+`clients` 已经是跨 CLI 的自动配置前置检查。它不会读取 OAuth token、API key 或系统钥匙串，也不会替用户完成 Google 登录。对于 `auth.status=native_login_required`，Agent 应调用对应客户端的原生登录流程并等待用户在客户端界面完成授权。授权完成后重新运行 `clients`，再用 `cross-auto-run` 做真实短请求验证。这样首次配置只需要用户完成一次原生授权，版本发现、能力判断、请求编排和验证收据都由 Router 自动完成。
 
 ## Gemini CLI 和 Antigravity CLI
 

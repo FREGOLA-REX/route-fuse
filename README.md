@@ -61,7 +61,7 @@ The settings page currently uses Chinese. The companion is ad-hoc signed and is 
 1. Download the **macOS share ZIP** from the [latest beta3 Release](https://github.com/yyfmi-dot/codex-plan-router/releases/latest).
 2. Save your edits and quit the running CC Switch once.
 3. Extract the archive and open **Install.command** or **安装.command**.
-4. Run `python3 plugin/scripts/router.py clients` to inspect available CLI adapters.
+4. Run `python3 plugin/scripts/router.py clients` to inspect available CLI adapters. The output includes a non-secret native-auth readiness hint. `credential_present_unverified` and `native_state_present_unverified` still require a real short request before the CLI is considered usable.
    To run a verified headless request through an installed adapter, use `python3 plugin/scripts/router.py cross-run antigravity-cli --print "Reply exactly OK" --output-format stream-json`.
    To try Codex, Antigravity CLI and Gemini CLI in one in-memory failover request, use `python3 plugin/scripts/router.py cross-auto-run "Reply exactly OK"`. This command never edits native CLI configuration or copies credentials.
 5. Run `python3 plugin/scripts/router.py setup --source cc-switch --auto` to prepare the service and activate the current eligible Codex model. If the current model is not in the verified catalog, the command stops before changing the route and opens the local settings page for an explicit choice.

@@ -1,5 +1,7 @@
 # Changelog
 
+- Add non-secret native-auth readiness hints to `clients` discovery for Gemini CLI and Antigravity CLI. Hints remain explicitly unverified until a real short request succeeds, and the Gemini auth-boundary probe now records browser-login waits without claiming a model response.
+
 ## 0.3.0-beta.3 — compatibility maintenance release
 
 - Accept Antigravity CLI 1.6.5 and newer patch versions during discovery and real stream execution.

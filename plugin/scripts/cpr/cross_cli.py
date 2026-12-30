@@ -8,7 +8,7 @@ until client-specific write and restore receipts are accepted.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Protocol
 import hashlib
@@ -105,12 +105,14 @@ class CliDescriptor:
     capabilities: ClientCapabilities
     auth_owner: str
     config_dir: str | None
+    auth: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {"client": self.client_id, "executable": self.executable,
                 "version": self.version, "protocol": self.protocol,
                 "capabilities": self.capabilities.to_dict(),
-                "authOwner": self.auth_owner, "configDir": self.config_dir}
+                "authOwner": self.auth_owner, "configDir": self.config_dir,
+                "auth": dict(self.auth)}
 
 
 def _candidate_paths(name: str) -> list[Path]:
@@ -134,6 +136,39 @@ def _probe(executable: Path) -> str:
     if result.returncode or not output:
         raise RuntimeError("cli_discovery_failed")
     return output.splitlines()[0][:160]
+
+
+def _native_auth_snapshot(client_id: str, config_dir: Path | None = None,
+                          home: Path | None = None) -> dict[str, Any]:
+    """Return a non-secret native-auth readiness hint.
+
+    The router must not read OAuth tokens, API keys, keychain values, or native
+    request state.  File existence can still make the setup handoff useful to
+    an Agent, while the ``unverified`` suffix makes clear that only a live CLI
+    request can prove that the credential is usable.
+    """
+    base = (home or Path.home())
+    root = config_dir or (base / ".gemini")
+    if client_id == "gemini-cli":
+        account_file = root / "google_accounts.json"
+        credential_file = root / "oauth_creds.json"
+        if account_file.is_file() and credential_file.is_file():
+            return {"status": "credential_present_unverified", "owner": "Gemini CLI",
+                    "next": "run a short native stream-json request"}
+        return {"status": "native_login_required", "owner": "Gemini CLI",
+                "next": "run gemini interactively and complete native login"}
+    if client_id == "antigravity-cli":
+        # Antigravity keeps credentials in the OS keychain.  The on-disk
+        # directory is only a hint that the client has been initialized and is
+        # deliberately not treated as proof of a valid login.
+        state_dir = root / "antigravity-cli"
+        if state_dir.is_dir():
+            return {"status": "native_state_present_unverified", "owner": "Antigravity CLI",
+                    "next": "run a short native stream-json request"}
+        return {"status": "native_login_required", "owner": "Antigravity CLI",
+                "next": "run agy interactively and complete native login"}
+    return {"status": "unknown", "owner": client_id,
+            "next": "use the client's native login flow"}
 
 
 def version_at_least(value: str, minimum: tuple[int, int, int]) -> bool:
@@ -164,7 +199,8 @@ def discover_installed() -> list[CliDescriptor]:
                 client_id=client_id, executable=str(executable), version=version,
                 protocol=protocol,
                 capabilities=ClientCapabilities(True, False, False, False, True),
-                auth_owner=owner, config_dir=str(config_dir)))
+                auth_owner=owner, config_dir=str(config_dir),
+                auth=_native_auth_snapshot(client_id, config_dir)))
             break
     return descriptors
 
@@ -334,6 +370,15 @@ def _failure_reason(client_id: str, events: list[dict[str, Any]], returncode: in
     return "process_exit"
 
 
+def _text_output(value: str | bytes | None) -> str:
+    """Normalize subprocess output, including TimeoutExpired's byte fields."""
+    if value is None:
+        return ""
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    return str(value)
+
+
 def auto_run(store, prompt: str, clients: Iterable[str] | None = None,
              timeout: int = 90) -> int:
     """Run one prompt across native CLIs in memory, preserving attempt receipts.
@@ -355,10 +400,12 @@ def auto_run(store, prompt: str, clients: Iterable[str] | None = None,
         try:
             process = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True,
                                      text=True, timeout=timeout + 15, check=False)
-            stdout, stderr, returncode = process.stdout, process.stderr, process.returncode
+            stdout = _text_output(process.stdout)
+            stderr = _text_output(process.stderr)
+            returncode = process.returncode
         except subprocess.TimeoutExpired as error:
-            stdout = error.stdout or ""
-            stderr = error.stderr or ""
+            stdout = _text_output(error.stdout)
+            stderr = _text_output(error.stderr)
             returncode = 124
         events = list(normalize_stream(client_id, stdout.splitlines()))
         for event in events:

@@ -14,7 +14,8 @@ sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor"
 
 from cpr import cross_cli
 from cpr.cross_cli import (AdapterRegistry, ReadOnlyCliAdapter, discover_installed,
-                           normalize_event, normalize_stream, version_at_least)
+                           normalize_event, normalize_stream, version_at_least,
+                           _native_auth_snapshot)
 
 
 class CrossCliTests(unittest.TestCase):
@@ -75,6 +76,22 @@ class CrossCliTests(unittest.TestCase):
         self.assertTrue(version_at_least("agy 1.6.6", (1, 6, 5)))
         self.assertFalse(version_at_least("agy 1.6.4", (1, 6, 5)))
 
+    def test_auth_snapshot_reports_presence_without_reading_credentials(self):
+        with TemporaryDirectory() as temp:
+            home = Path(temp)
+            gemini = home / ".gemini"
+            gemini.mkdir()
+            (gemini / "google_accounts.json").write_text('{"active":"redacted@example.test"}')
+            (gemini / "oauth_creds.json").write_text('{"access_token":"must-not-be-read"}')
+            result = _native_auth_snapshot("gemini-cli", gemini, home)
+            self.assertEqual(result["status"], "credential_present_unverified")
+            self.assertNotIn("access_token", repr(result))
+
+    def test_auth_snapshot_requires_native_login_when_state_is_missing(self):
+        with TemporaryDirectory() as temp:
+            result = _native_auth_snapshot("antigravity-cli", Path(temp) / ".gemini", Path(temp))
+            self.assertEqual(result["status"], "native_login_required")
+
     def test_codex_events_map_to_common_lifecycle(self):
         events = list(normalize_stream("codex", [
             '{"type":"thread.started","thread_id":"t1"}\n',
@@ -102,6 +119,21 @@ class CrossCliTests(unittest.TestCase):
         self.assertEqual(failed["payload"]["reason"], "quota")
         self.assertEqual(completed["payload"]["selectedClient"], "antigravity-cli")
         self.assertEqual([item["status"] for item in completed["payload"]["attempts"]], ["failed", "success"])
+
+    def test_auto_run_timeout_with_byte_output_keeps_failover_receipt_serializable(self):
+        fake_candidates = [("gemini-cli", Path("/fake/gemini"))]
+        output = io.StringIO()
+        timeout = subprocess.TimeoutExpired(["gemini"], 1, output=b"not-json\n",
+                                             stderr=b"login required")
+        with mock.patch("cpr.cross_cli._auto_candidates", return_value=fake_candidates), \
+             mock.patch("cpr.cross_cli.subprocess.run", side_effect=timeout), \
+             redirect_stdout(output):
+            code = cross_cli.auto_run(None, "Reply OK", ["gemini-cli"], timeout=1)
+        lines = [json.loads(line) for line in output.getvalue().splitlines()]
+        self.assertEqual(code, 1)
+        failed = next(item for item in lines if item["type"] == "attempt_failed")
+        self.assertEqual(failed["payload"]["returnCode"], 124)
+        self.assertEqual(failed["payload"]["reason"], "auth")
 
     def test_real_antigravity_discovery_has_stream_only_write_boundary(self):
         clients = {item.client_id: item for item in discover_installed()}
