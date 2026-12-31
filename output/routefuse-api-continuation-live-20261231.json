@@ -27,5 +27,10 @@
   "method": "CC Switch bridge leases; Plan-only first request; explicit API-only same-thread continuation; not real quota exhaustion",
   "case_id": "RF-B4-API-CONTINUATION-20261231",
   "evidence_level": "R3",
-  "receipt_scope": "redacted; no credentials, raw prompts, headers or account identifiers"
+  "receipt_scope": "redacted; no credentials, raw prompts, headers or account identifiers",
+  "retry_config": {
+    "request_retry": 1,
+    "max_retry_credentials": 8
+  },
+  "api_sources_observed": "current available API sources returned quota failures"
 }

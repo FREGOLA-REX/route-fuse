@@ -3,191 +3,7 @@
     {
       "iteration": 1,
       "returncode": 0,
-      "durationSeconds": 19.913,
-      "receipt": {
-        "codex": {
-          "checks": {
-            "process_success": true,
-            "selected_codex": true,
-            "codex_events_normalized": true
-          },
-          "eventTypes": [
-            "session_started",
-            "warning",
-            "warning",
-            "warning",
-            "warning",
-            "progress",
-            "text_delta",
-            "completed",
-            "auto_completed"
-          ],
-          "attempts": [
-            {
-              "client": "codex",
-              "attempt": 1,
-              "returnCode": 0,
-              "eventTypes": [
-                "session_started",
-                "warning",
-                "warning",
-                "warning",
-                "warning",
-                "progress",
-                "text_delta",
-                "completed"
-              ],
-              "stdoutBytes": 1587,
-              "stderrSha256": "676753783cd408f7633c837e282d2ca6db847c9c1abe11f177bf3faf8c37ab9a",
-              "status": "success",
-              "executableName": "codex"
-            }
-          ]
-        },
-        "fallback": {
-          "checks": {
-            "process_success": true,
-            "gemini_attempt_recorded": true,
-            "selected_antigravity": true,
-            "antigravity_completed": true
-          },
-          "eventTypes": [
-            "attempt_failed",
-            "session_started",
-            "progress",
-            "progress",
-            "progress",
-            "completed",
-            "auto_completed"
-          ],
-          "attempts": [
-            {
-              "client": "gemini-cli",
-              "attempt": 1,
-              "returnCode": 1,
-              "eventTypes": [],
-              "stdoutBytes": 0,
-              "stderrSha256": "b5237acb9da4bb0186930731c4d822ec41bf698318500126f6c30d94234e10ec",
-              "status": "failed",
-              "reason": "auth",
-              "executableName": "gemini"
-            },
-            {
-              "client": "antigravity-cli",
-              "attempt": 2,
-              "returnCode": 0,
-              "eventTypes": [
-                "session_started",
-                "progress",
-                "progress",
-                "progress",
-                "completed"
-              ],
-              "stdoutBytes": 2272,
-              "status": "success",
-              "executableName": "agy"
-            }
-          ]
-        },
-        "stderrObserved": false
-      }
-    },
-    {
-      "iteration": 2,
-      "returncode": 0,
-      "durationSeconds": 19.114,
-      "receipt": {
-        "codex": {
-          "checks": {
-            "process_success": true,
-            "selected_codex": true,
-            "codex_events_normalized": true
-          },
-          "eventTypes": [
-            "session_started",
-            "warning",
-            "warning",
-            "warning",
-            "warning",
-            "progress",
-            "text_delta",
-            "completed",
-            "auto_completed"
-          ],
-          "attempts": [
-            {
-              "client": "codex",
-              "attempt": 1,
-              "returnCode": 0,
-              "eventTypes": [
-                "session_started",
-                "warning",
-                "warning",
-                "warning",
-                "warning",
-                "progress",
-                "text_delta",
-                "completed"
-              ],
-              "stdoutBytes": 1587,
-              "stderrSha256": "3d6a627f6b44a9475149f00770eb9578c17d0f83076442619f84b1b752f4eedc",
-              "status": "success",
-              "executableName": "codex"
-            }
-          ]
-        },
-        "fallback": {
-          "checks": {
-            "process_success": true,
-            "gemini_attempt_recorded": true,
-            "selected_antigravity": true,
-            "antigravity_completed": true
-          },
-          "eventTypes": [
-            "attempt_failed",
-            "session_started",
-            "progress",
-            "progress",
-            "progress",
-            "completed",
-            "auto_completed"
-          ],
-          "attempts": [
-            {
-              "client": "gemini-cli",
-              "attempt": 1,
-              "returnCode": 1,
-              "eventTypes": [],
-              "stdoutBytes": 0,
-              "stderrSha256": "b5237acb9da4bb0186930731c4d822ec41bf698318500126f6c30d94234e10ec",
-              "status": "failed",
-              "reason": "auth",
-              "executableName": "gemini"
-            },
-            {
-              "client": "antigravity-cli",
-              "attempt": 2,
-              "returnCode": 0,
-              "eventTypes": [
-                "session_started",
-                "progress",
-                "progress",
-                "progress",
-                "completed"
-              ],
-              "stdoutBytes": 2262,
-              "status": "success",
-              "executableName": "agy"
-            }
-          ]
-        },
-        "stderrObserved": false
-      }
-    },
-    {
-      "iteration": 3,
-      "returncode": 0,
-      "durationSeconds": 20.245,
+      "durationSeconds": 18.436,
       "receipt": {
         "codex": {
           "checks": {
@@ -222,7 +38,7 @@
                 "completed"
               ],
               "stdoutBytes": 1584,
-              "stderrSha256": "d03bb66520af5abe77ce13051d73237dbf7e369666a18bcaf001ffc3ee259bae",
+              "stderrSha256": "0888bac28ac3c3ed73cdd01056fa104ae6385f783d72839c239440aeb8c052ec",
               "status": "success",
               "executableName": "codex"
             }
@@ -268,6 +84,190 @@
                 "completed"
               ],
               "stdoutBytes": 2262,
+              "status": "success",
+              "executableName": "agy"
+            }
+          ]
+        },
+        "stderrObserved": false
+      }
+    },
+    {
+      "iteration": 2,
+      "returncode": 0,
+      "durationSeconds": 18.019,
+      "receipt": {
+        "codex": {
+          "checks": {
+            "process_success": true,
+            "selected_codex": true,
+            "codex_events_normalized": true
+          },
+          "eventTypes": [
+            "session_started",
+            "warning",
+            "warning",
+            "warning",
+            "warning",
+            "progress",
+            "text_delta",
+            "completed",
+            "auto_completed"
+          ],
+          "attempts": [
+            {
+              "client": "codex",
+              "attempt": 1,
+              "returnCode": 0,
+              "eventTypes": [
+                "session_started",
+                "warning",
+                "warning",
+                "warning",
+                "warning",
+                "progress",
+                "text_delta",
+                "completed"
+              ],
+              "stdoutBytes": 1588,
+              "stderrSha256": "bb48c22093ffecf3a8c2afdbfc111009b1877c37f47a16764604280d461ebb29",
+              "status": "success",
+              "executableName": "codex"
+            }
+          ]
+        },
+        "fallback": {
+          "checks": {
+            "process_success": true,
+            "gemini_attempt_recorded": true,
+            "selected_antigravity": true,
+            "antigravity_completed": true
+          },
+          "eventTypes": [
+            "attempt_failed",
+            "session_started",
+            "progress",
+            "progress",
+            "progress",
+            "completed",
+            "auto_completed"
+          ],
+          "attempts": [
+            {
+              "client": "gemini-cli",
+              "attempt": 1,
+              "returnCode": 1,
+              "eventTypes": [],
+              "stdoutBytes": 0,
+              "stderrSha256": "b5237acb9da4bb0186930731c4d822ec41bf698318500126f6c30d94234e10ec",
+              "status": "failed",
+              "reason": "auth",
+              "executableName": "gemini"
+            },
+            {
+              "client": "antigravity-cli",
+              "attempt": 2,
+              "returnCode": 0,
+              "eventTypes": [
+                "session_started",
+                "progress",
+                "progress",
+                "progress",
+                "completed"
+              ],
+              "stdoutBytes": 2261,
+              "status": "success",
+              "executableName": "agy"
+            }
+          ]
+        },
+        "stderrObserved": false
+      }
+    },
+    {
+      "iteration": 3,
+      "returncode": 0,
+      "durationSeconds": 19.118,
+      "receipt": {
+        "codex": {
+          "checks": {
+            "process_success": true,
+            "selected_codex": true,
+            "codex_events_normalized": true
+          },
+          "eventTypes": [
+            "session_started",
+            "warning",
+            "warning",
+            "warning",
+            "warning",
+            "progress",
+            "text_delta",
+            "completed",
+            "auto_completed"
+          ],
+          "attempts": [
+            {
+              "client": "codex",
+              "attempt": 1,
+              "returnCode": 0,
+              "eventTypes": [
+                "session_started",
+                "warning",
+                "warning",
+                "warning",
+                "warning",
+                "progress",
+                "text_delta",
+                "completed"
+              ],
+              "stdoutBytes": 1584,
+              "stderrSha256": "a5b9a09adf04639b62552ac5b57bda470e2f172d7d0e95590af04e059c58c9fd",
+              "status": "success",
+              "executableName": "codex"
+            }
+          ]
+        },
+        "fallback": {
+          "checks": {
+            "process_success": true,
+            "gemini_attempt_recorded": true,
+            "selected_antigravity": true,
+            "antigravity_completed": true
+          },
+          "eventTypes": [
+            "attempt_failed",
+            "session_started",
+            "progress",
+            "progress",
+            "progress",
+            "completed",
+            "auto_completed"
+          ],
+          "attempts": [
+            {
+              "client": "gemini-cli",
+              "attempt": 1,
+              "returnCode": 1,
+              "eventTypes": [],
+              "stdoutBytes": 0,
+              "stderrSha256": "687f1099a7413f1f9c0411c2703e0d7459cb88d824b206f7b17542f8ffba2aea",
+              "status": "failed",
+              "reason": "quota",
+              "executableName": "gemini"
+            },
+            {
+              "client": "antigravity-cli",
+              "attempt": 2,
+              "returnCode": 0,
+              "eventTypes": [
+                "session_started",
+                "progress",
+                "progress",
+                "progress",
+                "completed"
+              ],
+              "stdoutBytes": 2261,
               "status": "success",
               "executableName": "agy"
             }

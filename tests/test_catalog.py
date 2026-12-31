@@ -40,6 +40,9 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(Path(state["catalog"]).stat().st_mode & 0o777, 0o600)
         engine.render(self.store)
         self.assertEqual(read(self.store.config_path)["models"], catalog.sources(self.store))
+        retry = read(self.store.config_path)["routing"]["retry"]
+        self.assertEqual(retry["request-retry"], 1)
+        self.assertEqual(retry["max-retry-credentials"], 8)
 
     def test_activation_inherits_current_model_and_writes_multiple_client_choices(self):
         with mock.patch("routefuse.engine.models", return_value=["gpt-6.2-sol", "gpt-6.1-sol"]), \

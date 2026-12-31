@@ -1,0 +1,15 @@
+{
+  "case_id": "RF-CLI-003-GEMINI-AUTH-20261231",
+  "evidence_level": "R2",
+  "cli": "Gemini CLI 0.74.1",
+  "native_request_reached_cli": true,
+  "model_request_completed": false,
+  "boundary": "personal Gemini Code Assist client is no longer supported",
+  "native_message": "This client is no longer supported for Gemini Code Assist for individuals",
+  "cloud_or_enterprise_hint": "CLI requires GOOGLE_CLOUD_PROJECT or GOOGLE_CLOUD_PROJECT_ID for Google Cloud or Enterprise authentication",
+  "cloud_project_present": false,
+  "gcloud_available": false,
+  "routefuse_change_made": false,
+  "credentials_modified": false,
+  "receipt_scope": "no tokens, account identifiers or raw credential files"
+}

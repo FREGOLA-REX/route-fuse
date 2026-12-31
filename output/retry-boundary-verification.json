@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "preOutputQuota": {
+    "partial": false,
+    "calls": [
+      "first",
+      "second"
+    ],
+    "status": "ok",
+    "outputHasRetryMarker": true,
+    "outputHasPartialMarker": false,
+    "outputHasStreamError": false
+  },
+  "partialOutputDisconnect": {
+    "partial": true,
+    "calls": [
+      "first"
+    ],
+    "status": "ok",
+    "outputHasRetryMarker": false,
+    "outputHasPartialMarker": true,
+    "outputHasStreamError": true
+  },
+  "checks": {
+    "pre_output_rotates_once": true,
+    "partial_output_does_not_replay": true
+  },
+  "receiptScope": "local upstream fixture, no credentials, prompts or private paths"
+}

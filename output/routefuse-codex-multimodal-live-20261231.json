@@ -1,0 +1,22 @@
+{
+  "case_id": "RF-CODEX-MULTIMODAL-20261231",
+  "evidence_level": "R3",
+  "real_provider": true,
+  "model": "gpt-6.3-astra",
+  "process_success": true,
+  "turn_completed": true,
+  "marker_observed": true,
+  "quadrant_terms_observed": true,
+  "response_sha256": "86de99ed62e62b31378c9602b98bb358ec54dff696e7d19e733c68980e2cc81c",
+  "response_length": 192,
+  "event_types": [
+    "thread.started",
+    "turn.started",
+    "item.completed",
+    "turn.completed"
+  ],
+  "stderr_bytes": 510,
+  "error_tags": [],
+  "native_config_untouched": true,
+  "receipt_scope": "checks, hash and event summary only; no image, raw prompt, response or credential"
+}

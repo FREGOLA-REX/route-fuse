@@ -16,7 +16,7 @@
     },
     "source_audit": {
       "passed": true,
-      "indexedFiles": 133
+      "indexedFiles": 132
     },
     "codex_real_cross_auto": {
       "passed": true,
@@ -82,6 +82,25 @@
       "passed": true,
       "cases": 2,
       "receipt": "output/routefuse-antigravity-quality-live-20261231.json"
+    },
+    "retry_boundary": {
+      "passed": true,
+      "receipt": "output/retry-boundary-verification.json",
+      "preOutputRotate": true,
+      "partialOutputNoReplay": true
+    },
+    "codex_multimodal": {
+      "passed": true,
+      "receipt": "output/routefuse-codex-multimodal-live-20261231.json",
+      "model": "gpt-6.3-astra"
+    },
+    "gemini_auth_boundary": {
+      "passed": true,
+      "receipt": "output/routefuse-gemini-auth-boundary-20261231.json"
+    },
+    "cross_cli_write_boundary": {
+      "passed": true,
+      "receipt": "output/routefuse-cross-cli-write-boundary-20261231.json"
     }
   },
   "openFindings": [

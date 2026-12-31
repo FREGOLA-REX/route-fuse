@@ -8,7 +8,7 @@
 ## Passed
 
 - Unit suite `41/41`
-- Source audit `133` indexed files with no credential or private-path matches
+- Source audit `132` indexed files with no credential or private-path matches
 - Real Codex `cross-auto-run` completed with `ROUTEFUSE_REAL_E2E_OK`
 - Codex warning items normalized as `warning`, while request failure remains `error`; machine-specific payload paths are redacted at the adapter boundary
 - Real Antigravity `stream-json` request completed

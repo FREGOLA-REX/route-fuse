@@ -72,7 +72,11 @@ def render(store):
         "oauth": {"auth-dir": str(store.auths), "auth-auto-refresh-workers": 2},
         "routing": {
             "strategy": "fill-first", "session-affinity": False,
-            "retry": {"request-retry": 0, "max-retry-credentials": 0, "max-retry-interval": 0},
+            # Retry only before the upstream has emitted a response event. The
+            # engine owns this boundary and stops replay after streamed output.
+            # A bounded credential budget lets an initial 401/429 move to the
+            # next eligible Plan/API source without replaying partial output.
+            "retry": {"request-retry": 1, "max-retry-credentials": 8, "max-retry-interval": 0},
             "cooldown": {"disable-cooling": False, "save-cooldown-status": True},
         },
         "requests": {"streaming": {"bootstrap-retries": 9}},

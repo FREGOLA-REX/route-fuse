@@ -81,7 +81,7 @@ with tempfile.TemporaryDirectory(prefix="persistent-router-probe-") as temporary
               "management": {"secret-key": "fixture-management", "disable-control-panel": True},
               "oauth": {"auth-dir": str(auths)},
               "routing": {"strategy": "fill-first", "session-affinity": False,
-                           "retry": {"request-retry": 0, "max-retry-credentials": 0, "max-retry-interval": 0}},
+                           "retry": {"request-retry": 1, "max-retry-credentials": 8, "max-retry-interval": 0}},
               "api-keys": {"codex": [{"name": "fixture", "priority": 100,
                                        "base-url": f"http://127.0.0.1:{upstream.server_port}/v1",
                                        "keys": [{"api-key": "fixture", "websockets": False, "disable-codex-cloaking": True}],

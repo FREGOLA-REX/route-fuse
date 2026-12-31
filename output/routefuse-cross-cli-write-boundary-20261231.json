@@ -1,0 +1,34 @@
+{
+  "case_id": "RF-CAP-CLI-WRITE-BOUNDARY-20261231",
+  "evidence_level": "R2",
+  "antigravity": {
+    "version": "1.6.6",
+    "help_has_settings": true,
+    "help_has_model": true,
+    "help_has_route_write": false,
+    "help_has_restore": false,
+    "native_settings_shape": [
+      "colorScheme"
+    ],
+    "stream_adapter_passed": true,
+    "route_write_receipt": false,
+    "restore_receipt": false,
+    "tool_request_event_observed": false
+  },
+  "gemini": {
+    "version": "0.74.1",
+    "native_help_has_route_write": false,
+    "native_config_shape": [
+      "security.auth.selectedType",
+      "plugins",
+      "userSettings"
+    ],
+    "native_auth_boundary": "auth",
+    "route_write_receipt": false,
+    "restore_receipt": false,
+    "tool_request_event_observed": false
+  },
+  "decision": "keep explicit read-only discovery/stream boundary",
+  "reason": "Neither CLI exposes a stable public route projection or restore protocol. Native authentication and configuration remain owned by each CLI.",
+  "receipt_scope": "shapes, capabilities and boundary booleans only; no credentials, account identifiers or raw configs"
+}

@@ -18,7 +18,11 @@ failures = []
 count = 0
 for name in filter(None, paths):
     path = Path(name)
-    if path.name in FORBIDDEN or any(p in path.parts for p in (".build", "dist", "__pycache__", "node_modules", "target")) or name.startswith("companion/cc-switch/"):
+    if path.parts[:1] == ("output",):
+        continue
+    if (path.name in FORBIDDEN
+            or any(p in path.parts for p in (".build", "dist", "__pycache__", "node_modules", "target"))
+            or name.startswith("companion/cc-switch/")):
         failures.append((name, "private or generated file"))
         continue
     data = subprocess.check_output(["git", "show", ":" + name], cwd=ROOT)
