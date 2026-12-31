@@ -7,10 +7,10 @@ asset record is in `routefuse-beta6-publication-20261230.md`.
 
 ## Release
 
-- Repository: https://github.com/yyfmi-dot/route-fuse
+- Repository: https://github.com/FREGOLA-REX/route-fuse
 - Release: `v0.3.0-beta.6`
-- Pages: https://yyfmi-dot.github.io/route-fuse/
-- Architecture page: https://yyfmi-dot.github.io/route-fuse/why-route-fuse.html
+- Pages: https://fregola-rex.github.io/route-fuse/
+- Architecture page: https://fregola-rex.github.io/route-fuse/why-route-fuse.html
 - Search Console property ownership: passed through the existing HTML verification file
 - Sitemap submission: accepted by Search Console
 - URL Inspection: the root page reports `网址已收录到 Google` and `网页已编入索引`. Ordinary Google search returns the Pages root and architecture page.

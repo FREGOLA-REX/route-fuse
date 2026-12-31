@@ -34,7 +34,9 @@ def run():
     discovery = cc_switch.request(native, 'catalog')
     settings_file = Path(discovery['codex_home']) / 'config.toml'
     original_digest = hashlib.sha256(settings_file.read_bytes()).hexdigest()
-    model = os.environ.get('CODEX_ROUTER_TEST_MODEL', 'gpt-6.2-sol')
+    model = os.environ.get('CODEX_ROUTER_TEST_MODEL', '').strip()
+    if not model:
+        raise SystemExit('Set CODEX_ROUTER_TEST_MODEL to an authorized model id in your active catalog.')
     def eligible(item):
         try:
             lease = cc_switch.request(native, 'lease/plan', {'id': item['id']}, 35)

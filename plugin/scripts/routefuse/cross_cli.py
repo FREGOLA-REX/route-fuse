@@ -407,8 +407,10 @@ def _failure_reason(client_id: str, events: list[dict[str, Any]], returncode: in
 
 def _failure_next_action(client_id: str, reason: str) -> str | None:
     if reason == "auth" and client_id == "gemini-cli":
-        return ("Configure a supported Google Cloud or Enterprise Gemini CLI project using "
-                "GOOGLE_CLOUD_PROJECT or GOOGLE_CLOUD_PROJECT_ID, then complete native login.")
+        return ("Personal Code Assist OAuth is no longer supported in standalone Gemini CLI. "
+                "Set GEMINI_API_KEY, configure a supported Google Cloud or Enterprise project "
+                "using GOOGLE_CLOUD_PROJECT or GOOGLE_CLOUD_PROJECT_ID, or use Antigravity CLI (agy) "
+                "for personal Google accounts.")
     if reason == "auth" and client_id == "antigravity-cli":
         return "Complete native Antigravity CLI login, then rerun a short stream-json request."
     if reason == "quota":

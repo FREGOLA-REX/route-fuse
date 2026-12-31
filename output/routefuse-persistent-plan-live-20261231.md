@@ -2,7 +2,7 @@
 
 - Case: `RF-B3-PERSISTENT-20261231`
 - Evidence level: R3
-- Path: real Codex CLI → isolated RouteFuse service → CC Switch Plan lease → `gpt-6.3-astra`
+- Path: real Codex CLI → isolated RouteFuse service → CC Switch Plan lease → `<redacted-model>`
 - Mode: `persistent`
 - API fallback: removed from the temporary test instance
 - Result: completed successfully

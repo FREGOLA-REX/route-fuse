@@ -4,7 +4,7 @@ Date: 2026-12-30
 
 ## Release
 
-- Repository: https://github.com/yyfmi-dot/route-fuse
+- Repository: https://github.com/FREGOLA-REX/route-fuse
 - Release: `v0.3.0-beta.6`
 - Release title: `RouteFuse 0.3.0-beta.6 | No-replay failover`
 - Latest release asset URLs all returned HTTP 200.

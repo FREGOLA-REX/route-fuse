@@ -5,16 +5,17 @@ The first release is a public beta for local, individual macOS workflows.
 ## Release acceptance
 
 - [x] Account/key discovery, credential-generation ownership, and delegated configuration writer
-- [x] User model choice and gpt-6.2-sol Plan/API canary in the local prototype
+- [x] User model choice and Plan/API canary in the local prototype
 - [x] Native model-picker and plugin-loader checks with CLI 0.167 / 0.169
 - [x] Restore paths, native writer leases, catalog rollback, and redacted source audit
 - [x] Real already-exhausted Plan to Plan/API failover with authorized credentials
+- [x] Engine upgrade to CLIProxyAPI 8.1.43 fixing pre-output HTTP 200 SSE quota rotation
 - [ ] Natural quota depletion and reset recovery observation
 - [x] Published installer on a fresh Apple Silicon macOS 15.8.2 hosted VM (18 checks)
-- [x] RouteFuse beta6 release with current cross-CLI compatibility and verified download assets
+- [x] RouteFuse `beta6` historical release (2026-12-30) and `beta7` candidate with `CLIProxyAPI 8.1.43` SSE rotation and bilingual UI
 - [ ] Browser quarantine approval and interactive first login on a physical Mac
 - [ ] Developer ID signing and Apple notarization
-- [ ] English settings UI and localized diagnostics
+- [x] Bilingual EN / Simplified Chinese settings UI
 - [ ] Intel macOS companion, then evaluate other desktop platforms
 
 ## Next product work

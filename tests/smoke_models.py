@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory(prefix="native-model-picker-") as temporary:
     home = root / "codex"
     home.mkdir()
     save(home / "models.json", catalog.client_payload(source))
-    (home / "config.toml").write_text('model="gpt-6.2-sol"\nmodel_provider="custom"\nmodel_catalog_json=' + json.dumps(str(home / "models.json")) + '\n'
+    (home / "config.toml").write_text('model="fixture-model-b"\nmodel_provider="custom"\nmodel_catalog_json=' + json.dumps(str(home / "models.json")) + '\n'
         '[model_providers.custom]\nname="Model picker fixture"\nbase_url="http://127.0.0.1:45678/v1"\nwire_api="responses"\nrequires_openai_auth=false\nexperimental_bearer_token="fixture-only"\n')
     env = dict(os.environ, CODEX_HOME=str(home))
     process = subprocess.Popen([str(cli), "app-server"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory(prefix="native-model-picker-") as temporary:
         rows = models.get("data", [])
         ids = {x.get("id") for x in rows}
         report = {"synthetic_catalog":True,"native_model_picker_has_multiple_choices":len(rows) > 1,
-                  "native_model_picker_has_6_2_sol":"gpt-6.2-sol" in ids,
+                  "native_model_picker_has_fixture_model_b":"fixture-model-b" in ids,
                   "native_model_picker_has_6_1_sol":"gpt-6.1-sol" in ids,
                   "model_count":len(rows)}
         assert all(report.values()), report

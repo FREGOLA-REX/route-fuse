@@ -7,7 +7,7 @@ from routefuse.storage import save
 
 def seed(store):
     native = []
-    for slug in ("gpt-6.1-sol", "gpt-6.2-sol"):
+    for slug in ("gpt-6.1-sol", "fixture-model-b"):
         entry = copy.deepcopy(json.loads((catalog.BUNDLED / "codex_client_models.json").read_text())["models"][0])
         entry["model_messages"] = {"instructions_template": "You are a test-only coding assistant.", "instructions_variables": {}}
         entry.update({"slug": slug, "display_name": slug, "description": "Synthetic catalog fixture",

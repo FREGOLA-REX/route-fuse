@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://yyfmi-dot.github.io/route-fuse/sitemap.xml
+Sitemap: https://fregola-rex.github.io/route-fuse/sitemap.xml

@@ -1,6 +1,6 @@
 {
   "persistent_plan_inference_completed": true,
-  "selected_model": "gpt-6.3-astra",
+  "selected_model": "<redacted-model>",
   "plan_only_isolation_enforced": true,
   "user_model_config_unchanged": true,
   "method": "real Codex CLI persistent mode through CC Switch Plan lease; no API fallback",

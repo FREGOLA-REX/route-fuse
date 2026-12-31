@@ -22,7 +22,7 @@ from smoke_support import router_binary
 if os.environ.get("CODEX_ROUTER_LIVE_PROBE") != "1":
     raise SystemExit("Opt in with CODEX_ROUTER_LIVE_PROBE=1; uses one authorized real Plan request.")
 
-model = os.environ.get("CODEX_ROUTER_TEST_MODEL", "gpt-6.3-astra")
+model = os.environ.get("CODEX_ROUTER_TEST_MODEL", "")
 with tempfile.TemporaryDirectory(prefix="cc-persistent-live-") as temporary:
     root = Path(temporary)
     store = Store(root / "router")
@@ -41,8 +41,17 @@ with tempfile.TemporaryDirectory(prefix="cc-persistent-live-") as temporary:
         process_pid = read(store.data / "development-process.json")["pid"]
         for _ in range(200):
             status = cc_switch.source_status(store)
+            ids = catalog.model_ids(store)
+            if not model and ids:
+                persistent_ids = [
+                    item.get("slug") for item in catalog.client_payload(store).get("models", [])
+                    if item.get("slug") in ids
+                    and (item.get("model_messages") or {}).get("persistent_instructions")
+                ]
+                if persistent_ids:
+                    model = persistent_ids[0]
             if (any(x.get("leased") for x in status.get("accounts", []))
-                    and model in catalog.model_ids(store)):
+                    and model and model in ids):
                 break
             time.sleep(.2)
         else:

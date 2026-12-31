@@ -1,23 +1,35 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RouteFuse</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
 <body><main>
-<header><span class="badge">本机运行 · macOS</span><h1>RouteFuse</h1><p>订阅优先，API 备用。切换账号，保留同一组对话。</p></header>
+<header>
+  <div class="header-top">
+    <span class="badge" data-i18n="badge">Local-only · macOS</span>
+    <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">简体中文</button>
+  </div>
+  <h1>RouteFuse</h1>
+  <p data-i18n="tagline">Subscription-first routing with API standby. Switch credentials while keeping one conversation group.</p>
+</header>
 <div id="notice" role="status" aria-live="polite"></div>
-<section class="summary"><strong id="connection">正在连接…</strong><span id="current"></span><button id="refresh">刷新</button></section>
-<section><h2>1　账号来源</h2><div id="cc-source" hidden><strong id="cc-connection"></strong><p>在 CC Switch 联动版新增、删除账号或更换官方 API Key 后，这里约 5 秒自动同步。登录与刷新由 CC Switch 管理，无需在这里重新登录。</p></div>
-<div id="local-source"><p>在这里重新授权订阅账号。每份登录由本路由独立刷新；不会复制 Codex 或 CC Switch 的登录令牌。</p>
-<button id="login" class="primary">登录 ChatGPT 订阅账号</button><a id="login-link" target="_blank" rel="noopener noreferrer" hidden>打开登录页面</a><p id="login-state"></p>
-<details><summary>添加官方 API 备用 Key（按用量计费）</summary>
-<form id="key-form"><label>名称<input id="key-label" maxlength="60" placeholder="例如：工作 API" required></label>
-<label>API Key<input id="key-value" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" required></label><button type="submit">保存到本机</button></form>
-<p>Key 只保存在这台电脑，不会出现在 Codex 对话或此页面的状态列表中。</p></details></div><div id="accounts" class="list"></div><div id="keys" class="list"></div></section>
-<section><h2>2　启用自动路由</h2><label>路由策略<select id="mode"><option value="plan-first">订阅优先，全部不可用时使用 API</option><option value="api-only">仅使用 API</option></select></label>
-<label>默认模型<select id="model"><option value="">沿用 Codex 当前模型</option></select></label>
-<button id="models-refresh">更新可选模型</button>
-<p id="model-note"></p><p>联动模式由 CC Switch 写入并恢复连接配置；独立模式由插件备份后写入。已有官方会话会备份后并入 custom 分组；活动会话等关闭后自动补迁。首次启用后重启 Codex。</p>
-<button id="activate" class="primary">启用路由并统一历史</button><p id="history"></p></section>
-<section><h2>3　恢复与停用</h2><p>恢复接管前的连接配置和原官方会话分组。对话正文和启用后新增的消息保留；本路由期间新建的会话仍留在 custom 分组。</p>
-<button id="restore">恢复原配置</button><p>跨账号或跨 API 的加密推理上下文可能不兼容，统一历史不代表所有旧任务都能无损切换。已输出内容后，本路由不会从另一账号重放同一请求。</p></section>
-<footer>0.3.0-beta.6 · RouteFuse · 凭据和历史留在本机，模型请求发往你授权的服务。</footer>
+<section class="summary"><strong id="connection" data-i18n="connecting">Connecting…</strong><span id="current"></span><button id="refresh" type="button" data-i18n="refresh">Refresh</button></section>
+<section><h2 data-i18n="s1_title">1  Credential source</h2>
+<div id="cc-source" hidden><strong id="cc-connection"></strong><p data-i18n="cc_desc">Changes to accounts or official API keys in CC Switch sync automatically within ~5 seconds. Sign-ins and refreshes stay owned by CC Switch — no separate login needed here.</p></div>
+<div id="local-source"><p data-i18n="local_desc">Authorize subscription accounts here. Each sign-in is refreshed independently by this router without copying Codex or CC Switch refresh tokens.</p>
+<button id="login" class="primary" type="button" data-i18n="login_btn">Sign in with ChatGPT subscription</button><a id="login-link" target="_blank" rel="noopener noreferrer" hidden data-i18n="open_login">Open sign-in page</a><p id="login-state"></p>
+<details><summary data-i18n="add_key_summary">Add an official API standby key (usage-billed)</summary>
+<form id="key-form"><label><span data-i18n="key_label_title">Label</span><input id="key-label" maxlength="60" placeholder="e.g. Work API" required></label>
+<label><span data-i18n="key_value_title">API Key</span><input id="key-value" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" required></label><button type="submit" data-i18n="save_local">Save locally</button></form>
+<p data-i18n="key_privacy">Keys stay strictly on this Mac and never appear in Codex chats or this page's status list.</p></details></div>
+<div id="accounts" class="list"></div><div id="keys" class="list"></div></section>
+<section><h2 data-i18n="s2_title">2  Enable automatic routing</h2>
+<label><span data-i18n="mode_label">Routing policy</span><select id="mode"><option value="plan-first" data-i18n="mode_plan_first">Subscription first, API standby if unavailable</option><option value="api-only" data-i18n="mode_api_only">API only</option></select></label>
+<label><span data-i18n="model_label">Default model</span><select id="model"><option value="">Keep Codex current model</option></select></label>
+<button id="models-refresh" type="button" data-i18n="models_refresh">Refresh model catalog</button>
+<p id="model-note"></p><p data-i18n="activate_desc">In linked mode, CC Switch writes and restores the connection config. In standalone mode, RouteFuse backs up and writes it directly. Existing official threads are backed up and grouped under custom; active threads migrate automatically after closing. Restart Codex after first activation.</p>
+<button id="activate" class="primary" type="button" data-i18n="activate_btn">Enable routing &amp; unify history</button><p id="history"></p></section>
+<section><h2 data-i18n="s3_title">3  Restore &amp; disable</h2>
+<p data-i18n="restore_desc">Restore the pre-activation connection config and original official thread grouping. Conversation text and newly added messages are preserved; threads created while routing stay in the custom group.</p>
+<button id="restore" type="button" data-i18n="restore_btn">Restore original config</button>
+<p data-i18n="restore_caveat">Encrypted reasoning state may not be portable across accounts or API projects. Once output has started, RouteFuse never replays the same request on another credential.</p></section>
+<footer data-i18n="footer">0.3.0-beta.7 · RouteFuse · Credentials and history stay on this Mac; model requests go only to providers you authorize.</footer>
 </main></body></html>

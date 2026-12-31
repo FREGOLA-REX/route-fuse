@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "caseId": "RF-B4-API-4KEY-ROTATION-20261231",
+  "evidenceLevel": "R3",
+  "testedAt": "2026-12-31",
+  "method": "Real CC Switch leases (healthy Plans + 4 configured OpenAI API keys) via isolated CLIProxyAPI gateway and native Codex CLI; user native config unchanged.",
+  "previousEngine": {
+    "version": "8.0.76",
+    "observedRotation": [
+      "api-1: HTTP 401 expired_secret_key",
+      "api-2: HTTP 200 SSE credit_balance_exhausted (stopped as 502; api-3 and api-4 never reached)"
+    ],
+    "reachedFundedKey4": false
+  },
+  "upgradedEngine": {
+    "version": "8.1.43",
+    "configKey": "oauth.providers.codex.stream-bootstrap-buffering=true",
+    "turn1Plan": {
+      "completed": true,
+      "elapsedSeconds": 3.74
+    },
+    "turn2ApiOnlyFourKeyRotation": {
+      "attemptsObserved": 4,
+      "sequence": [
+        { "alias": "api-1", "outcome": "failed", "httpOrStream": "HTTP 401 expired_secret_key", "rotated": true },
+        { "alias": "api-2", "outcome": "failed", "httpOrStream": "HTTP 200 SSE credit_balance_exhausted", "rotated": true },
+        { "alias": "api-3", "outcome": "failed", "httpOrStream": "HTTP 200 SSE credit_balance_exhausted", "rotated": true },
+        { "alias": "api-4", "outcome": "failed", "httpOrStream": "OpenAI org policy: monthly API Credits benefit enrolled", "rotated": false }
+      ],
+      "reachedFundedKey4": true,
+      "completed": false,
+      "elapsedSeconds": 3.64,
+      "note": "Direct non-Codex /v1/responses call on api-4 returned HTTP 200 completed; Codex CLI continuation is blocked by OpenAI org policy rather than a RouteFuse rotation defect."
+    },
+    "turn3ReturnToPlan": {
+      "completed": true,
+      "sameThreadMarkerRetained": true,
+      "elapsedSeconds": 3.73
+    }
+  },
+  "planAccountAudit": {
+    "totalConfigured": 6,
+    "healthyLeased": 5,
+    "unavailableCount": 1,
+    "unavailableNote": "One Plan account failed lease acquisition in CC Switch; requires user re-authentication in CC Switch."
+  },
+  "nativeConfigUnchanged": true,
+  "receiptScope": "Redacted aliases, status classes, timings, and counts only; no keys, emails, account IDs, org IDs, model codenames, prompts, or raw responses."
+}

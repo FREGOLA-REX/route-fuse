@@ -21,7 +21,7 @@ from smoke_support import router_binary  # noqa: E402
 if os.environ.get('CODEX_ROUTER_LIVE_PROBE') != '1':
     raise SystemExit('Set CODEX_ROUTER_LIVE_PROBE=1; sends one real image request through RouteFuse.')
 
-model = os.environ.get('CODEX_ROUTER_TEST_MODEL', 'gpt-6.3-astra')
+model = os.environ.get('CODEX_ROUTER_TEST_MODEL', '')
 with tempfile.TemporaryDirectory(prefix='routefuse-multimodal-') as temporary:
     root = Path(temporary)
     store = Store(root / 'router')
@@ -49,7 +49,10 @@ with tempfile.TemporaryDirectory(prefix='routefuse-multimodal-') as temporary:
         setup(store, str(native_home), no_service=True, no_browser=True, source='cc-switch')
         process_pid = read(store.data / 'development-process.json')['pid']
         for _ in range(200):
-            if model in catalog.model_ids(store): break
+            ids = catalog.model_ids(store)
+            if not model and ids:
+                model = ids[0]
+            if model and model in ids: break
             time.sleep(.2)
         else: raise RuntimeError('selected model unavailable')
         config = read(store.config_path)

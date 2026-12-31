@@ -4,9 +4,9 @@ Date: 2026-12-31
 
 ## Environment
 
-- Checkout: RouteFuse beta6 maintained checkout
+- Checkout: RouteFuse `0.3.0-beta.7` candidate checkout (`CLIProxyAPI 8.1.43`)
 - Branch: `main`
-- Product: RouteFuse beta6
+- Product: RouteFuse `0.3.0-beta.7`
 - Host: macOS Apple Silicon
 - Real CLIs: Codex, Antigravity CLI 1.6.6, Gemini CLI 0.74.1
 - Evidence policy: local loopback fixtures are labelled separately from real CLI and model requests
@@ -21,6 +21,7 @@ Date: 2026-12-31
 | `smoke_cc_service.py` | PASS | R1 | Access-only lease renewal, refresh-token exclusion, writer ownership, mode changes and deletion cleanup against a loopback CC contract |
 | `smoke_install.py` | PASS | R1/R2 | Native plugin and skill discovery, writer lease and release after closed thread |
 | `smoke_persistent.py` | PASS | R1 | `disabled` engine boundary and developer instruction preservation through local mock upstream |
+| `smoke_retry_boundary.py` | PASS | R1 | Pre-output 4-key HTTP 200 SSE rotation (`RETRY_OK`) and post-output `partial_output_no_retry` halt on `CLIProxyAPI 8.1.43` |
 | `smoke_cross_cli_run.py` | PASS | R2 | Real Antigravity CLI stream normalization and completion |
 | `smoke_gemini_cli.py` | PASS | R2 | Real Gemini CLI 0.74.1 invocation reached native authentication boundary. No model success claim |
 | `smoke_cross_cli_auto.py` | PASS | R3 | Real Codex completion, Gemini native auth failure receipt, Antigravity completion |
@@ -31,7 +32,7 @@ Date: 2026-12-31
 - Natural provider depletion and reset recovery remain open.
 - Gemini successful authenticated model/tool path remains open in this environment.
 - Antigravity and Gemini native route write, restore and tool-call receipts remain deliberately closed.
-- Streaming interruption after output, tool-call interruption, image input and long-context quality remain open.
+- Post-output `partial_output_no_retry` halt is verified in `smoke_retry_boundary.py` (R1) and real interruption tests; live natural mid-turn provider drops across external cohorts remain open.
 - External user cohort and independent-machine stability remain open.
 
 ## Cleanup

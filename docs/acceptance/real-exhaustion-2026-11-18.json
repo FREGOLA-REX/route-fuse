@@ -1,6 +1,7 @@
 {
   "schema": 1,
-  "model": "gpt-6.2-sol",
+  "model": "<redacted-model>",
+  "model_redacted": true,
   "method": "real upstream quota and native client; isolated eligible sets",
   "exhausted_plans_available": 2,
   "exhausted_plan_used_percent": [
@@ -45,15 +46,15 @@
     "usage": [
       {
         "auth_type": "oauth",
-        "model": "gpt-6.2-sol",
+        "model": "<redacted-model>",
         "failed": true,
         "response_model": null
       },
       {
         "auth_type": "oauth",
-        "model": "gpt-6.2-sol",
+        "model": "<redacted-model>",
         "failed": false,
-        "response_model": "gpt-6.2-sol"
+        "response_model": "<redacted-model>"
       }
     ]
   },
@@ -89,21 +90,21 @@
     "usage": [
       {
         "auth_type": "oauth",
-        "model": "gpt-6.2-sol",
+        "model": "<redacted-model>",
         "failed": true,
         "response_model": null
       },
       {
         "auth_type": "oauth",
-        "model": "gpt-6.2-sol",
+        "model": "<redacted-model>",
         "failed": true,
         "response_model": null
       },
       {
         "auth_type": "apikey",
-        "model": "gpt-6.2-sol",
+        "model": "<redacted-model>",
         "failed": false,
-        "response_model": "gpt-6.2-sol"
+        "response_model": "<redacted-model>"
       }
     ]
   },

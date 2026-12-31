@@ -25,14 +25,20 @@ if os.environ.get("CODEX_ROUTER_PERSISTENT_PROBE") != "1":
 
 catalog_path = Path(os.environ.get("CODEX_ROUTER_PERSISTENT_CATALOG", "~/.codex/route-fuse-models.json")).expanduser()
 client_catalog = json.loads(catalog_path.read_text())
-client_model = next((item for item in client_catalog["models"] if item.get("slug") == "gpt-6.3-astra"), None)
+target_slug = os.environ.get("CODEX_ROUTER_TEST_MODEL", "")
+client_model = next(
+    (item for item in client_catalog["models"]
+     if (item.get("slug") == target_slug if target_slug else bool(item.get("model_messages", {}).get("persistent_instructions")))),
+    None,
+)
 if not client_model or not client_model.get("model_messages", {}).get("persistent_instructions"):
-    raise SystemExit("The local Codex catalog does not contain gpt-6.3-astra persistent instructions.")
-routing = {tier: [{"id": "gpt-6.3-astra", "name": "gpt-6.3-astra", "alias": "gpt-6.3-astra",
+    raise SystemExit("The local Codex catalog does not contain a model with persistent instructions.")
+slug = client_model["slug"]
+routing = {tier: [{"id": slug, "name": slug, "alias": slug,
                    "object": "model", "owned_by": "openai", "type": "openai",
-                   "display_name": "GPT 6.3 Astra", "thinking": {"levels": ["low", "max"], "modes": ["persistent"]}}]
+                   "display_name": client_model.get("display_name", slug), "thinking": {"levels": ["low", "max"], "modes": ["persistent"]}}]
            for tier in ("codex-free", "codex-plus", "codex-team", "codex-pro")}
-engine_model = next(x for x in normalize_routing(routing, client_catalog)["codex-pro"] if x["id"] == "gpt-6.3-astra")
+engine_model = next(x for x in normalize_routing(routing, client_catalog)["codex-pro"] if x["id"] == slug)
 
 
 class Upstream(http.server.BaseHTTPRequestHandler):
@@ -45,7 +51,7 @@ class Upstream(http.server.BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", "0"))))
         self.captured.append(body)
         response = {"id": "persistent-fixture", "object": "response", "created_at": int(time.time()),
-                    "model": "gpt-6.3-astra", "status": "completed",
+                    "model": slug, "status": "completed",
                     "output": [{"id": "message-fixture", "type": "message", "status": "completed",
                                 "role": "assistant", "content": [{"type": "output_text", "text": "OK", "annotations": []}]}],
                     "usage": {"input_tokens": 1, "output_tokens": 1, "total_tokens": 2}}
@@ -100,7 +106,7 @@ with tempfile.TemporaryDirectory(prefix="persistent-router-probe-") as temporary
                 time.sleep(.1)
         home.mkdir()
         (home / "config.toml").write_text(
-            f'model="gpt-6.3-astra"\nmodel_reasoning_effort="persistent"\nmodel_provider="custom"\n'
+            f'model="{slug}"\nmodel_reasoning_effort="persistent"\nmodel_provider="custom"\n'
             f'[model_providers.custom]\nname="fixture"\nbase_url="http://127.0.0.1:{gateway_port}/v1"\n'
             'wire_api="responses"\nrequires_openai_auth=false\nexperimental_bearer_token="fixture"\n'
             'supports_websockets=false\n')

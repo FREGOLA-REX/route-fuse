@@ -5,7 +5,7 @@ Date: 2026-12-31
 ## Published
 
 - GitHub Discussions Show and tell
-  - URL: https://github.com/yyfmi-dot/route-fuse/discussions/2
+  - URL: https://github.com/FREGOLA-REX/route-fuse/discussions/2
   - Title: `RouteFuse beta6: local Codex failover with real cross-CLI receipts`
   - Published through Ego Lite using the authenticated repository owner session
   - The post was updated after the public tracked-file audit converged to 133 files and the unit suite reached 42 tests

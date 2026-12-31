@@ -116,15 +116,15 @@
 
 | 批次 | 当前状态 | 证据 |
 |---|---|---|
-| B0 | 部分通过 | 42/42、133-file source audit、compile and diff checks pass. Current `__pycache__` and `.pytest_cache` artifacts were removed after the batch |
-| B1 | 部分通过 | 单元测试覆盖 catalog、CC Switch、history、cross-CLI、site。Router Core 的状态机和 receipt 契约仍需扩大覆盖 |
-| B2 | 部分通过 | Codex、Antigravity 真实请求通过。Gemini 原生个人认证失败已记录。Codex warning/error severity and local path redaction are now enforced at the adapter boundary |
-| B3 | 部分通过 | 真实 Codex persistent Plan canary passed with R3 receipt `output/routefuse-persistent-plan-live-20261231.json`. API fallback 和自然恢复未通过验收 |
-| B4 | 部分通过 | API-only continuation produced a real upstream quota error, the live pre-exhaustion preflight correctly stopped because the required exhausted/healthy/API combination was unavailable, bounded pre-output retry now rotates safely, and real Codex interruption after output produced `partial_output_no_retry` with no Antigravity retry. Natural depletion, reset and tool interruption remain open |
-| B5 | 部分通过 | Plan/API continuation 和 restore 有证据。跨 CLI 原生写入和 restore 明确关闭 |
-| B6 | 部分通过 | Real Codex quality matrix passed 4/4, including read-only tool events and long input. Cross-CLI multimodal and broader tool quality remain open |
-| B7 | 部分通过 | Ego Lite authenticated settings, refresh, GitHub page and Pages screenshots passed. GitHub Discussion #2 was published with bounded claims. Signing boundary is recorded with 0 Developer ID identities. Clean-home install, notarization and ad-hoc first-install friction remain open |
-| B8 | 部分通过 | 已有 malformed、partial-output、timeout、auth 和安全边界测试。需要扩展对抗式批次并形成根因复测 ledger |
+| B0 | 通过（待本地提交） | 42/42、135-file worktree source audit（含旧句柄/无关项目名/内部模型代号拦截）、compile、JS 语法检查及 diff 检查全部通过 |
+| B1 | 部分通过 | 单元测试覆盖 catalog、CC Switch、history、cross-CLI、site。Router Core 状态机和 receipt 契约仍可继续扩大覆盖 |
+| B2 | 部分通过 | Codex、Antigravity 真实请求通过。Gemini `0.74.1`（npm 最新版）个人 OAuth 停用边界及 3 条合规替代路径（`agy`、`GEMINI_API_KEY`、Cloud/Enterprise 项目）已在 `cross_cli.py` 与文档中闭环 |
+| B3 | 部分通过 | 真实 Codex persistent Plan canary passed（`output/routefuse-persistent-plan-live-20261231.json`，模型名已脱敏）。API fallback 因外部 org 策略阻塞，自然恢复未通过验收 |
+| B4 | 部分通过 | **根因已修**：`CLIProxyAPI 8.0.76` 无法越过 HTTP 200 SSE `credit_balance_exhausted`；升级 `8.1.43` + `oauth.providers.codex.stream-bootstrap-buffering: true` 后实测完整轮换全部 4 把真实 API Key 并回到 Plan 保留同线程上下文（`output/routefuse-api-4key-rotation-live-20261231.json`）。`api-4` 的 Codex API 续接当前受限于 OpenAI 月度 API Credits benefit 组织策略。`partial_output_no_retry` 实测通过 |
+| B5 | 部分通过 | Plan → API（轮换到达 key-4）→ Plan 返回及同线程 marker 保留已通过；restore 与 writer lease 在 smoke 批次通过。跨 CLI 原生写入和 restore 明确关闭 |
+| B6 | 部分通过 | Real Codex quality matrix 4/4 及多模态检查已有收据。跨 CLI 多模态和更广工具质量仍开放 |
+| B7 | 部分通过 | 本地设置页已完成 EN / 简体中文双语切换并由 Ego Lite 截图目检；`site/og-image.png`（1200×630）与 3×2 卡片网格已完成目检；README 徽章、Demo GIF/1080p MP4 与 Roadmap/`help wanted` 已补齐。Developer ID 签名与公证仍受外部苹果凭据阻塞 |
+| B8 | 部分通过 | `smoke_retry_boundary.py` 已覆盖 HTTP 429/401、4-key HTTP 200 SSE `credit_balance_exhausted` 轮换与 partial-output 防重放。10/10 smoke 批次在 `CLIProxyAPI 8.1.43` 上通过 |
 
 ## 6. 单个测试记录格式
 
@@ -178,6 +178,9 @@ remaining limitation
 | RC-004 | Gemini completed event 缺少 status 时可能被误判成功 | cross-CLI success owner | require explicit success status or response field | new unit regression plus real cross-CLI batch | fixed |
 | RC-005 | Antigravity normalized payload 可带本机 cwd | cross-CLI event owner | redact home, workspace and temporary prefixes recursively before emission | new unit regression plus real `cross-run` | fixed |
 | RC-006 | Engine disabled all credential retries, so a pre-output 429 could not reach the next source | engine retry owner | enable bounded request/credential retries while retaining CPA no-replay after streamed output | `tests/smoke_retry_boundary.py` pre-output and partial-output cases | fixed |
+| RC-007 | `CLIProxyAPI 8.0.76` stopped at key 2 when OpenAI `/v1/responses?stream=true` emitted HTTP 200 SSE `credit_balance_exhausted` before output | engine version / config owner | upgrade `engine-release.json` to `8.1.43` with canonical `oauth.providers.codex.stream-bootstrap-buffering: true`; make `smoke_support.py` read version dynamically | `tests/smoke_retry_boundary.py` 4-key SSE case + real R3 4-key probe (`output/routefuse-api-4key-rotation-live-20261231.json`) | fixed |
+| RC-008 | Gemini `auth` `nextAction` only cited Cloud/Enterprise project env vars | cross-CLI remediation owner | cover `GEMINI_API_KEY`, Cloud/Enterprise project, and Antigravity CLI (`agy`) for personal accounts | `test_auth_failure_receipt_has_client_specific_next_action` + `docs/ai-setup.md` | fixed |
+| RC-009 | Public release blockers: stale GitHub handles, 404 SVG `og:image`, internal model codenames, duplicate CHANGELOG heading, unrelated project ref, and Chinese-only UI | release / UI owner | migrate to `FREGOLA-REX`, render `1200×630` `site/og-image.png`, update `docs/hero.svg` + `docs/demo.gif`, add EN/ZH toggle, harden `audit_source.py` | 42/42 unit tests, `node --check`, `audit_source.py --worktree` (135 files), Ego Lite visual checks | fixed |
 
 ## 9. 发布门槛
 

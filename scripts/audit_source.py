@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Scan exactly the indexed public source, never local credential stores."""
+"""Scan indexed public source (or --worktree for pre-stage verification)."""
 from pathlib import Path
 import re
 import subprocess
@@ -11,9 +11,14 @@ PATTERNS = {
     "GitHub credential": rb"(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})",
     "private key": rb"-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----",
     "personal macOS path": rb"/Users/(?!<|example(?:/|\b)|test(?:/|\b)|user(?:/|\b)|runner(?:/|\b))[A-Za-z0-9_.-]+/",
+    "internal experimental model codename": rb"gpt-6\.2-" + rb"sol|gpt-6\.3-" + rb"astra",
+    "stale repository handle": rb"yyfmi" + rb"-dot",
+    "unrelated project reference": rb"Agent" + rb" Habitat",
 }
 FORBIDDEN = {"auth.json", "access.json", "settings.json", "engine.json", "codex_oauth_auth.json", ".DS_Store"}
-paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
+use_worktree = "--worktree" in sys.argv[1:]
+cmd = ["git", "ls-files", "-z"] + (["--cached", "--others", "--exclude-standard"] if use_worktree else [])
+paths = sorted(set(subprocess.check_output(cmd, cwd=ROOT).decode().split("\0")))
 failures = []
 count = 0
 for name in filter(None, paths):
@@ -25,7 +30,13 @@ for name in filter(None, paths):
             or name.startswith("companion/cc-switch/")):
         failures.append((name, "private or generated file"))
         continue
-    data = subprocess.check_output(["git", "show", ":" + name], cwd=ROOT)
+    if use_worktree:
+        target = ROOT / name
+        if not target.is_file():
+            continue
+        data = target.read_bytes()
+    else:
+        data = subprocess.check_output(["git", "show", ":" + name], cwd=ROOT)
     count += 1
     for label, pattern in PATTERNS.items():
         if re.search(pattern, data):
@@ -36,4 +47,5 @@ if failures:
     for name, label in failures:
         print(name + ": " + label, file=sys.stderr)
     raise SystemExit(1)
-print("Audited %s indexed source files; no credential or private-path matches." % count)
+scope = "worktree" if use_worktree else "indexed"
+print("Audited %s %s source files; no credential, private-path, codename, or stale-handle matches." % (count, scope))

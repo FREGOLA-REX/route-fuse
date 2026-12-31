@@ -5,8 +5,8 @@
 - Python unit tests cover configuration restore, history provider metadata, native writer leases, access-only lease rotation, source loss, account removal/reauthorization, key rotation, model inheritance, and catalog rollback.
 - Native Rust HTTP tests cover bridge authentication, Origin/Host rejection, access-only responses, model-catalog configuration, preservation of model preferences, route restore, and account removal.
 - Local engine smoke checks exercise live configuration changes and a synthetic new-model catalog generation.
-- CLI 0.167 and 0.169 app-server checks discovered both plugin skills and multiple native model choices, including gpt-6.2-sol.
-- Real gpt-6.2-sol inference completed in a temporary subscription-only route and then an explicitly API-only continuation of the same thread. It retained a synthetic context marker.
+- CLI 0.167 and 0.169 app-server checks discovered both plugin skills and multiple native model choices.
+- Real inference completed in a temporary subscription-only route and then an explicitly API-only continuation of the same thread, retaining a synthetic context marker (model identifiers redacted in public receipts).
 
 ## Real quota failover acceptance — 2026-11-18
 
@@ -19,11 +19,11 @@ The real CC Switch bridge provided access-only leases. The provider usage endpoi
 | Exhausted Plan to available Plan | OAuth failure with usage-limit error, then OAuth success | Same thread completed in 6.38 s and retained the synthetic marker |
 | Two exhausted Plans to official API | Two OAuth quota failures, then `auth_type=apikey` success | Same thread completed in 7.82 s and retained the marker |
 
-Both requests and successful upstream responses retained `gpt-6.2-sol`. The user's native configuration digest remained unchanged. Raw usage records were reduced in memory to nonidentifying fields; public evidence contains no account IDs, login names, keys, tokens, raw headers, or private transcripts. The final opt-in run exited successfully with all assertions passing. Usage telemetry was enabled before each isolated engine started; production telemetry settings were unchanged.
+Both requests and successful upstream responses preserved the requested model (redacted in public receipts). The user's native configuration digest remained unchanged. Raw usage records were reduced in memory to nonidentifying fields; public evidence contains no account IDs, login names, keys, tokens, raw headers, or private transcripts. The final opt-in run exited successfully with all assertions passing. Usage telemetry was enabled before each isolated engine started; production telemetry settings were unchanged.
 
 ## Clean macOS installation acceptance — 2026-11-18
 
-[GitHub run](https://github.com/yyfmi-dot/route-fuse/actions/runs/44253380230) · [redacted report](acceptance/clean-macos-2026-11-18.json) · harness: `tests/clean_macos_install.py`.
+[GitHub run](https://github.com/FREGOLA-REX/route-fuse/actions/runs/44253380230) · [redacted report](acceptance/clean-macos-2026-11-18.json) · harness: `tests/clean_macos_install.py`.
 
 All **18 checks passed** on a new GitHub-hosted Apple Silicon VM running **macOS 15.8.2**, with **official Codex CLI 0.169.0**. The test used the real VM user's home, first asserted no existing CC Switch/router/native authentication/configuration, then downloaded the published `0.3.0-beta.1` share ZIP and verified its SHA-256. No developer checkout, existing engine binary, user login, or credential fixture was used as the installed payload.
 
@@ -35,11 +35,11 @@ Covered: both executable installer commands; full Python installer; companion pl
 
 The local two-hop harness `tests/smoke_persistent.py` runs the installed Codex CLI through CLIProxyAPI and a local mock upstream. It verified that Codex sends `reasoning.effort="disabled"` for the `persistent` client mode, that the router accepts this value after catalog normalization, and that the developer items still contain the persistent instructions. The harness does not call a real upstream model and does not prove natural quota recovery.
 
-The opt-in harness `tests/live_persistent_cc_probe.py` additionally completed one real `gpt-6.3-astra` Plan request through the CC Switch bridge using `model_reasoning_effort="persistent"`, with API routes removed from the temporary Router. The user's native Codex configuration digest remained unchanged. This proves the real Plan path and boundary fix. It does not prove API fallback, natural quota recovery, or a real upstream request body inspection.
+The opt-in harness `tests/live_persistent_cc_probe.py` additionally completed one real Plan request (model redacted) through the CC Switch bridge using `model_reasoning_effort="persistent"`, with API routes removed from the temporary Router. The user's native Codex configuration digest remained unchanged. This proves the real Plan path and boundary fix. It does not prove API fallback, natural quota recovery, or a real upstream request body inspection.
 
-A separate real Plan-to-API continuation canary returned the upstream error `Quota exceeded` on the API route. That result is recorded as an API quota condition and is not counted as a Router protocol failure. API fallback remains unaccepted until an authorized API organization with available quota completes the same continuation case.
+A separate real Plan-to-API continuation canary on CLIProxyAPI `8.0.76` originally stopped after two API credentials because OpenAI `/v1/responses?stream=true` emits HTTP 200 SSE `response.created` → `response.in_progress` → `error` (`credit_balance_exhausted`) → `response.failed`, which `8.0.76` did not rotate past. Upgrading the engine pin to **CLIProxyAPI `8.1.43`** with canonical `oauth.providers.codex.stream-bootstrap-buffering: true` fixed this root cause: in the 2026-12-31 retest, RouteFuse rotated across all four configured API credentials (expired `401`, two SSE `credit_balance_exhausted` failures, and the funded fourth key). The fourth key returned OpenAI's real organization policy error (`monthly API Credits benefit` organizations cannot be used for Codex usage without an owner opt-out), so API-only Codex continuation remains blocked by external org policy rather than a RouteFuse rotation defect. Turn 3 returned cleanly to Plan on the same thread and retained the synthetic context marker.
 
-The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The beta6 source test gate has 42 passing Router unit tests and 133 audited source files. The local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, cross-CLI normalization, in-memory cross-CLI failover, and package scan all passed in the final batch.
+The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex.
 
 ## Cross-CLI adapter acceptance — 2026-12-30
 
@@ -47,9 +47,16 @@ The Router discovers installed `agy` and `gemini` executables and normalizes the
 
 The cross-CLI adapter currently accepts discovery, stream observation and one-shot in-memory failover. Native route writes and restore stay refused until each client has a real write receipt, restore receipt, tool-call receipt and failure/recovery receipt. This is a capability boundary rather than a simulated support claim.
 
-## Current beta6 full-chain acceptance — 2026-12-30
+## Historical beta6 full-chain acceptance — 2026-12-30
 
-The current rename batch passes 42 Router unit tests, a 133-file source audit, a native plugin installer smoke test, a real Codex `cross-auto-run` request, a real Antigravity CLI `cross-run` request, and a real Gemini-to-Antigravity automatic failover request. The Gemini attempt reached the native CLI and returned its current personal-account authentication error. The failover receipt preserved that `auth` failure and selected Antigravity, which returned `OK`. The RouteFuse beta6 package scan, companion build, ad-hoc signature verification, and package SHA-256 manifest also passed.
+The `0.3.0-beta.6` release batch passed 38 Router unit tests, a 133-file source audit, a native plugin installer smoke test, a real Codex `cross-auto-run` request, a real Antigravity CLI `cross-run` request, and a real Gemini-to-Antigravity automatic failover request. The RouteFuse `beta6` package scan, companion build, ad-hoc signature verification, and package SHA-256 manifest were recorded permanently in `docs/acceptance/routefuse-beta6-publication-20261230.md`.
+
+## Current beta7 candidate verification — 2026-12-31
+
+The `0.3.0-beta.7` candidate batch (upgraded to `CLIProxyAPI 8.1.43` with `stream-bootstrap-buffering: true` and bilingual EN/ZH UI) passes:
+- **Unit tests & source audit (`R0`)**: `42/42` Router unit tests (`python3 -m unittest discover -s tests -p "test_*.py"`), `node --check plugin/scripts/ui/app.js`, and `135` audited worktree source files (`python3 scripts/audit_source.py --worktree`, zero credential/path/handle leaks).
+- **10-suite smoke batch (`output/routefuse-smoke-batch-20261231.md`)**: explicitly separated by evidence class — R1 loopback fixtures (`smoke_cc_service.py`, `smoke_persistent.py`, `smoke_retry_boundary.py` including 4-key SSE `RETRY_OK` & `partial_output_no_retry`), R1/R2 hybrid local suites (`smoke_service.py`, `smoke_scheduler.py`, `smoke_install.py`), and R2/R3 real CLI runs (`smoke_cross_cli_run.py`, `smoke_gemini_cli.py`, `smoke_cross_cli_auto.py`, `smoke_cross_cli_soak.py`).
+- **Live 4-key SSE rotation (`R3`, `output/routefuse-api-4key-rotation-live-20261231.md`)**: rotated past expired key #1 (`401`) and SSE-exhausted keys #2/#3 right onto funded key #4 (declined by OpenAI's monthly ChatGPT API Credits org policy, after which Turn 3 resumed on Plan with synthetic marker intact). Release packaging and SHA-256 manifest for `v0.3.0-beta.7` are cut upon publication.
 
 ## What remains unverified
 

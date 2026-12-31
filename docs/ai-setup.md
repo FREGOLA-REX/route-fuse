@@ -48,7 +48,12 @@ python3 plugin/scripts/router.py cross-auto-run "Reply exactly OK. Do not use to
 
 这两个 CLI 保留自己的登录状态和原生配置。Router 的适配器只通过 CLI 的公开非交互协议执行请求和归一化事件。Gemini CLI 使用 `--prompt ... --output-format stream-json`，Antigravity CLI 使用 `--print ... --output-format stream-json`。会话 ID、模型、工具事件和错误都带上原客户端标识后进入统一收据。
 
-个人账号、企业账号、API Key 和项目权限由各 CLI 自己管理。遇到认证错误时，Agent 应引导用户在对应 CLI 的登录流程中完成授权，不能把凭据粘贴到对话、配置提交或日志中。当前 Gemini CLI 0.74.1 的个人账号 headless 请求会由原生 CLI 返回 Gemini Code Assist 个人账号已停止支持的错误。此时应改用受支持的 Google Cloud 或 Enterprise 项目，并设置 `GOOGLE_CLOUD_PROJECT` 或 `GOOGLE_CLOUD_PROJECT_ID` 后重新完成 Gemini 原生登录。RouteFuse 将其记录为 `auth` 失败并继续尝试下一个候选，不把它误报成模型成功。失败 receipt 的 `nextAction` 会保留这条可执行指引。
+个人账号、企业账号、API Key 和项目权限由各 CLI 自己管理。遇到认证错误时，Agent 应引导用户在对应 CLI 的登录流程中完成授权，不能把凭据粘贴到对话、配置提交或日志中。当前 Gemini CLI 0.74.1（npm 最新版）的个人账号 headless 请求会由原生 CLI 返回 Gemini Code Assist 个人账号已停止支持的错误（`UNSUPPORTED_CLIENT`）。此时可通过以下任一合规方式继续：
+1. 为个人 Google 账号改用 **Antigravity CLI（`agy`）**；
+2. 设置付费的 **`GEMINI_API_KEY`** 环境变量；
+3. 使用受支持的 Google Cloud 或 Enterprise 项目，并设置 **`GOOGLE_CLOUD_PROJECT`** 或 **`GOOGLE_CLOUD_PROJECT_ID`** 后重新完成 Gemini 原生登录。
+
+RouteFuse 将其记录为 `auth` 失败并继续尝试下一个候选，不把它误报成模型成功。失败 receipt 的 `nextAction` 会保留这条可执行指引。
 
 ## `persistent` 语义
 

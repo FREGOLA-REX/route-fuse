@@ -2,7 +2,7 @@
   "case_id": "RF-CODEX-MULTIMODAL-20261231",
   "evidence_level": "R3",
   "real_provider": true,
-  "model": "gpt-6.3-astra",
+  "model": "<redacted-model>",
   "process_success": true,
   "turn_completed": true,
   "marker_observed": true,

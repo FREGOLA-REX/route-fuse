@@ -69,18 +69,22 @@ def render(store):
         "management": {"allow-remote": False, "secret-key": access["management"],
                        "disable-control-panel": True},
         "access": {"api-keys": [access["client"]]},
-        "oauth": {"auth-dir": str(store.auths), "auth-auto-refresh-workers": 2},
+        "oauth": {
+            "auth-dir": str(store.auths),
+            "auth-auto-refresh-workers": 2,
+            "providers": {"codex": {"stream-bootstrap-buffering": True}},
+        },
         "routing": {
             "strategy": "fill-first", "session-affinity": False,
             # Retry only before the upstream has emitted a response event. The
             # engine owns this boundary and stops replay after streamed output.
-            # A bounded credential budget lets an initial 401/429 move to the
-            # next eligible Plan/API source without replaying partial output.
+            # A bounded credential budget lets an initial 401/429 or buffered
+            # SSE quota failure move to the next eligible Plan/API source
+            # without replaying partial output.
             "retry": {"request-retry": 1, "max-retry-credentials": 8, "max-retry-interval": 0},
             "cooldown": {"disable-cooling": False, "save-cooldown-status": True},
         },
         "requests": {"streaming": {"bootstrap-retries": 9}},
-        "upstream": {"codex": {"stream-bootstrap-buffering": True}},
         "api-keys": {"codex": [
             {"name": item["label"], "priority": -10 - i, "base-url": "https://api.openai.com/v1",
              "keys": [{"api-key": item["key"], "websockets": False,

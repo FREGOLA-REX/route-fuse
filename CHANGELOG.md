@@ -1,12 +1,17 @@
 # Changelog
 
-## 0.3.0-beta.6 — RouteFuse partial-output failover fix
+## 0.3.0-beta.7 — SSE bootstrap failover, bilingual UI & public launch polish (2026-12-31)
 
-- Stop cross-CLI automatic replay after a failed attempt has emitted model text or tool events.
-- Preserve the failed attempt receipt with `partial_output_no_retry` for caller-visible recovery.
-- Add a regression test for the no-replay boundary and publish RouteFuse beta6 assets.
+- Upgrade bundled engine pin to CLIProxyAPI `8.1.43` with canonical `oauth.providers.codex.stream-bootstrap-buffering: true`, fixing pre-output rotation across HTTP 200 SSE `insufficient_quota` / `credit_balance_exhausted` responses (verified on 4-key loopback fixture + live rotation).
+- Add non-secret native-auth readiness hints to `clients` discovery for Gemini CLI and Antigravity CLI, and expand Gemini `auth` failure `nextAction` to cover `GEMINI_API_KEY`, Google Cloud / Enterprise projects, and Antigravity CLI (`agy`).
+- Add bilingual EN / 简体中文 switcher to the local settings UI with automatic browser-language detection and `localStorage` persistence; localize `plugin/plugin.json` metadata to English.
+- Migrate public repository, Pages, sitemap, robots, and release references to `FREGOLA-REX`, add a `1200×630` PNG social preview card (`site/og-image.png`), and refresh `docs/hero.svg`.
+- Harden `scripts/audit_source.py` (`135` audited worktree source files) to also reject stale handles, unrelated project names, and internal model codenames in public source; expand unit suite to `42/42`.
 
-- Add non-secret native-auth readiness hints to `clients` discovery for Gemini CLI and Antigravity CLI. Hints remain explicitly unverified until a real short request succeeds, and the Gemini auth-boundary probe now records browser-login waits without claiming a model response.
+## 0.3.0-beta.6 — RouteFuse no-replay failover & cross-CLI release (2026-12-30)
+
+- Stop cross-CLI automatic replay after a failed attempt has emitted model text or tool events, preserving `partial_output_no_retry` in the attempt receipt.
+- Unify product naming as RouteFuse across the plugin UI, installer, README, Pages, and release assets (`38` Router unit tests, `133` audited source files, `CLIProxyAPI 8.0.76`).
 
 ## 0.3.0-beta.3 — compatibility maintenance release
 
@@ -21,12 +26,6 @@
 - Persistent Plan compatibility boundary and real cross-CLI E2E evidence.
 - Updated bilingual AI setup instructions and release verification records.
 
-## 0.3.0-beta.6 — RouteFuse unified product release
-
-- Unified product-facing name as RouteFuse across plugin UI, installer, README, Pages and release assets.
-- Added cross-CLI authentication readiness hints and hardened Gemini timeout failover handling.
-- Added 25-suite acceptance evidence, including 54 Agent Habitat tests and 12/12 corner-case E2E.
-
 ## 0.3.0-beta.1 — first public beta
 
 - Product-facing English and Simplified Chinese documentation, use cases, security boundaries, roadmap, and contribution guide.
@@ -37,7 +36,7 @@
 
 ## 0.2.1 — local prototype
 
-- User-controlled default model, including validated gpt-6.2-sol transport and model-picker entries.
+- User-controlled default model, including validated model transport and model-picker entries.
 - Preserve reasoning and model preferences during same-model activation.
 - Persistent catalog updates with rollback, shared client model catalog, and native writer-lease-aware history migration.
 

@@ -1,11 +1,11 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "route-fuse",
-  "version": "0.3.0-beta.6",
+  "version": "0.3.0-beta.7",
   "description": "Local AI CLI router and automatic failover for Codex, Gemini CLI and Antigravity CLI on macOS.",
   "author": {
     "name": "Rex",
-    "url": "https://github.com/yyfmi-dot"
+    "url": "https://github.com/FREGOLA-REX"
   },
   "license": "MIT",
   "extensions": {
@@ -13,8 +13,8 @@
       "onboardingSkill": "./skills/setup-router/SKILL.md",
       "interface": {
         "displayName": "RouteFuse",
-        "shortDescription": "订阅优先、API备用、统一会话历史",
-        "longDescription": "本地 Codex 路由，联动 CC Switch 账号和官方 API Key，订阅优先并保持会话连续。跨 CLI 适配器设计覆盖 Antigravity CLI 和 Gemini CLI，完成真实验收后逐个启用。",
+        "shortDescription": "Subscription-first routing, API standby, unified history",
+        "longDescription": "Local Codex router linked with CC Switch accounts and official API keys, preferring eligible subscriptions with safe pre-output failover and unified conversation history. Cross-CLI adapters discover Antigravity CLI and Gemini CLI and normalize headless stream events without copying credentials.",
         "developerName": "Rex",
         "category": "Productivity",
         "capabilities": [
@@ -25,9 +25,9 @@
         "logo": "./assets/icon.svg",
         "composerIcon": "./assets/icon.svg",
         "defaultPrompt": [
-          "帮我初始化 RouteFuse，打开本机账号设置。",
-          "检查自动切换和历史迁移状态。",
-          "恢复接管前的 Codex 配置。"
+          "Initialize RouteFuse and open local account settings.",
+          "Check automatic failover and history migration status.",
+          "Restore the pre-activation Codex configuration."
         ]
       }
     }

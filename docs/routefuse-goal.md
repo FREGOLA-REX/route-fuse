@@ -77,13 +77,15 @@ Credentials, raw prompts, raw model responses, private paths, account identifier
 
 - Engineering gate: substantially passed for the current macOS beta path.
 - Unit tests: 42/42.
-- Public tracked-file audit: 133 indexed files.
-- Real Codex, Antigravity, persistent Plan, multimodal, retry-boundary and interruption evidence: recorded.
-- Gemini success provider: blocked by the personal Code Assist deprecation boundary. Cloud or Enterprise environment required.
+- Public source audit: 135 worktree files (credentials, private paths, stale handles, unrelated project refs, and internal model codenames rejected).
+- Engine pin: CLIProxyAPI `8.1.43` (`oauth.providers.codex.stream-bootstrap-buffering: true`), verified across 10/10 smoke suites and real 4-key API rotation.
+- Real Codex, Antigravity, persistent Plan, multimodal, SSE bootstrap retry-boundary, and interruption evidence: recorded.
+- API-only Codex continuation: rotated through all 4 configured keys; key 4 blocked externally by OpenAI's monthly API Credits benefit org policy (non-Codex `/v1/responses` succeeds with HTTP 200).
+- Gemini success provider: blocked by upstream personal Code Assist deprecation (`0.74.1` is latest on npm). Remediation updated to cover `agy`, `GEMINI_API_KEY`, or Cloud/Enterprise project.
 - Natural quota reset: open provider-dependent case.
 - Native cross-CLI route write and restore: intentionally refused pending a stable public protocol.
 - Developer ID and notarization: blocked by zero local identities, Command Line Tools only and missing notary credentials.
-- Growth: GitHub Discussion published, Pages visible, HN/Reddit/DEV blocked by external account state.
+- Growth: README badges, bilingual EN/ZH local UI, `1200×630` `site/og-image.png`, updated `docs/hero.svg`, and 35s GIF / 42s 1080p MP4 demo prepared locally (not pushed).
 
 ## Stop rule
 

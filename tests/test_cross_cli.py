@@ -134,8 +134,10 @@ class CrossCliTests(unittest.TestCase):
 
     def test_auth_failure_receipt_has_client_specific_next_action(self):
         action = _failure_next_action("gemini-cli", "auth")
+        self.assertIn("GEMINI_API_KEY", action)
         self.assertIn("Google Cloud or Enterprise", action)
         self.assertIn("GOOGLE_CLOUD_PROJECT", action)
+        self.assertIn("Antigravity CLI (agy)", action)
 
     def test_auto_run_preserves_failed_receipt_before_next_client(self):
         fake_candidates = [("codex", Path("/fake/codex")), ("antigravity-cli", Path("/fake/agy"))]

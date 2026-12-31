@@ -24,7 +24,7 @@ class CatalogTests(unittest.TestCase):
         self.store.save({"codex_home": str(self.home), "gateway_port": 45678,
                          "keys": [{"id": "fixture", "label": "fixture", "key": "sk-test-" + "a" * 60}]})
         save(self.store.access_path, {"client": "fixture", "management": "fixture"})
-        (self.home / "config.toml").write_text('model="gpt-6.2-sol"\nmodel_reasoning_effort="xhigh"\n')
+        (self.home / "config.toml").write_text('model="fixture-model-b"\nmodel_reasoning_effort="xhigh"\n')
         seed(self.store)
 
     def tearDown(self):
@@ -34,9 +34,9 @@ class CatalogTests(unittest.TestCase):
         state = catalog.prepare(self.store)
         routing = read(Path(state["catalog"]))
         client = read(Path(state["codex-catalog"]))
-        self.assertIn("gpt-6.2-sol", {x["id"] for x in routing["codex-pro"]})
-        self.assertIn("gpt-6.2-sol", {x["slug"] for x in client["models"]})
-        self.assertNotIn("gpt-6.2-sol", {x["id"] for x in routing["codex-free"]})
+        self.assertIn("fixture-model-b", {x["id"] for x in routing["codex-pro"]})
+        self.assertIn("fixture-model-b", {x["slug"] for x in client["models"]})
+        self.assertNotIn("fixture-model-b", {x["id"] for x in routing["codex-free"]})
         self.assertEqual(Path(state["catalog"]).stat().st_mode & 0o777, 0o600)
         engine.render(self.store)
         self.assertEqual(read(self.store.config_path)["models"], catalog.sources(self.store))
@@ -45,16 +45,16 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(retry["max-retry-credentials"], 8)
 
     def test_activation_inherits_current_model_and_writes_multiple_client_choices(self):
-        with mock.patch("routefuse.engine.models", return_value=["gpt-6.2-sol", "gpt-6.1-sol"]), \
+        with mock.patch("routefuse.engine.models", return_value=["fixture-model-b", "gpt-6.1-sol"]), \
              mock.patch.object(Controller, "status", return_value={"running": True, "accounts": ["fixture"]}), \
              mock.patch("routefuse.codex.check_competing_writer"):
             Controller(self.store).dispatch("activate", {})
         import tomlkit
         config = tomlkit.parse((self.home / "config.toml").read_text())
-        self.assertEqual(config["model"], "gpt-6.2-sol")
+        self.assertEqual(config["model"], "fixture-model-b")
         self.assertEqual(config["model_reasoning_effort"], "xhigh")
         self.assertEqual(config["model_catalog_json"], str(catalog.client_path(self.store)))
-        self.assertEqual({x["slug"] for x in read(catalog.client_path(self.store))["models"]}, {"gpt-6.2-sol", "gpt-6.1-sol"})
+        self.assertEqual({x["slug"] for x in read(catalog.client_path(self.store))["models"]}, {"fixture-model-b", "gpt-6.1-sol"})
         codex.restore(self.store)
         self.assertNotIn("model_catalog_json", (self.home / "config.toml").read_text())
 
@@ -63,7 +63,7 @@ class CatalogTests(unittest.TestCase):
         with mock.patch("routefuse.engine.models", return_value=["gpt-6.1-sol"]), \
              mock.patch.object(Controller, "status", return_value={"running": True, "accounts": ["fixture"]}):
             with self.assertRaises(ValueError):
-                Controller(self.store).dispatch("activate", {"model": "gpt-6.2-sol"})
+                Controller(self.store).dispatch("activate", {"model": "fixture-model-b"})
         self.assertEqual((self.home / "config.toml").read_bytes(), original)
 
     def test_failed_directory_download_keeps_last_valid_generation(self):
@@ -97,12 +97,12 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(read(self.store.config_path)["models"], catalog.sources(self.store))
 
     def test_persistent_mode_accepts_disabled_at_engine_boundary_and_keeps_client_instructions(self):
-        routing = {tier: [{"id": "gpt-6.3-astra", "thinking": {"levels": ["low", "max"], "modes": ["persistent"]}}]
+        routing = {tier: [{"id": "fixture-persistent-model", "thinking": {"levels": ["low", "max"], "modes": ["persistent"]}}]
                    for tier in ("codex-free", "codex-plus", "codex-team", "codex-pro")}
         instructions = "persistent developer instructions fixture"
         client = {"models": [{
-            "slug": "gpt-6.3-astra", "base_instructions": "fixture",
-            "display_name": "GPT-6.3 Astra", "description": "fixture",
+            "slug": "fixture-persistent-model", "base_instructions": "fixture",
+            "display_name": "Fixture Persistent Model", "description": "fixture",
             "minimal_client_version": "0.177.0", "visibility": "list",
             "default_reasoning_level": "medium", "context_window": 128000,
             "max_context_window": 128000,

@@ -24,8 +24,8 @@
 ### 第 3 周
 
 - 已用 Google Search Console 验证 RouteFuse Pages property 并提交 sitemap。
-- 已对根页面和架构页执行 URL Inspection。根页面当前显示已收录，架构页已能出现在 `site:yyfmi-dot.github.io/route-fuse` 的普通搜索结果中。
-- 后续检查 `site:` 查询、索引覆盖、查询词、下载和 issue 转化。GitHub 仓库本身的 `site:github.com/yyfmi-dot/route-fuse` 结果尚未观察到，不能把 Pages 收录写成仓库页已经收录。
+- 已对根页面和架构页执行 URL Inspection。根页面当前显示已收录，架构页已能出现在 `site:fregola-rex.github.io/route-fuse` 的普通搜索结果中。
+- 后续检查 `site:` 查询、索引覆盖、查询词、下载和 issue 转化。GitHub 仓库本身的 `site:github.com/FREGOLA-REX/route-fuse` 结果尚未观察到，不能把 Pages 收录写成仓库页已经收录。
 - Pages 已加入 IndexNow key 文件。首页和架构页会通过 IndexNow 提交给支持该协议的搜索引擎，提交结果仍按各搜索引擎的实际抓取结果记录。
 - 通过 release、文档引用和真实用户教程获得外部链接，不使用自动评论、批量私信或虚假 star。
 
@@ -53,4 +53,4 @@ The deployed key URL returned HTTP 200. A JSON batch containing the Pages root a
 
 ## 2026-12-31 publication receipt
 
-The first current beta6 Show and tell post was published at [GitHub Discussions #2](https://github.com/yyfmi-dot/route-fuse/discussions/2). Hacker News requires a separate login, Reddit stopped at human verification, and DEV Community requires an explicit GitHub OAuth authorization. No post was sent to those channels without the required account state. The batch receipt is `output/routefuse-growth-publication-20261231.md`.
+The first current beta6 Show and tell post was published at [GitHub Discussions #2](https://github.com/FREGOLA-REX/route-fuse/discussions/2). Hacker News requires a separate login, Reddit stopped at human verification, and DEV Community requires an explicit GitHub OAuth authorization. No post was sent to those channels without the required account state. The batch receipt is `output/routefuse-growth-publication-20261231.md`.

@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory(prefix="catalog-reload-fixture-") as temporary:
     root = Path(temporary)
     home = root / "codex"
     home.mkdir()
-    (home / "config.toml").write_text('model="gpt-6.2-sol"\nmodel_reasoning_effort="xhigh"\n')
+    (home / "config.toml").write_text('model="fixture-model-b"\nmodel_reasoning_effort="xhigh"\n')
     store = Store(root / "router")
     seed(store)
     target = engine.binary(store)
@@ -36,17 +36,17 @@ with tempfile.TemporaryDirectory(prefix="catalog-reload-fixture-") as temporary:
         setup(store, str(home), no_service=True, no_browser=True, source="local")
         Controller(store).dispatch("key-add", {"label":"fixture", "key":"sk-test-" + "x"*60})
         for _ in range(100):
-            if "gpt-6.2-sol" in catalog.model_ids(store):
+            if "fixture-model-b" in catalog.model_ids(store):
                 break
             time.sleep(.1)
-        checks["synthetic_bootstrap_model_registered"] = "gpt-6.2-sol" in catalog.model_ids(store)
+        checks["synthetic_bootstrap_model_registered"] = "fixture-model-b" in catalog.model_ids(store)
         state = catalog.prepare(store)
         routing = read(Path(state["catalog"]))
         client = read(Path(state["codex-catalog"]))
-        added = copy.deepcopy(next(x for x in routing["codex-pro"] if x["id"] == "gpt-6.2-sol"))
+        added = copy.deepcopy(next(x for x in routing["codex-pro"] if x["id"] == "fixture-model-b"))
         added["id"] = "future-model-fixture"
         routing["codex-pro"].append(added)
-        entry = copy.deepcopy(next(x for x in client["models"] if x["slug"] == "gpt-6.2-sol"))
+        entry = copy.deepcopy(next(x for x in client["models"] if x["slug"] == "fixture-model-b"))
         entry["slug"] = "future-model-fixture"
         client["models"].append(entry)
         real_open = urllib.request.urlopen
@@ -65,12 +65,12 @@ with tempfile.TemporaryDirectory(prefix="catalog-reload-fixture-") as temporary:
         Controller(store).dispatch("activate", {})
         import tomlkit
         doc = tomlkit.parse((home / "config.toml").read_text())
-        checks["activation_inherits_current_model_and_effort"] = doc["model"] == "gpt-6.2-sol" and doc["model_reasoning_effort"] == "xhigh"
+        checks["activation_inherits_current_model_and_effort"] = doc["model"] == "fixture-model-b" and doc["model_reasoning_effort"] == "xhigh"
         checks["new_model_reaches_client_selection"] = "future-model-fixture" in {x["slug"] for x in read(catalog.client_path(store))["models"]}
         Controller(store).dispatch("activate", {"model":"future-model-fixture"})
         checks["user_can_change_default_model_without_account_change"] = codex.current_model(store) == "future-model-fixture"
         Controller(store).dispatch("restore", {})
-        checks["restore_returns_original_default_model"] = codex.current_model(store) == "gpt-6.2-sol"
+        checks["restore_returns_original_default_model"] = codex.current_model(store) == "fixture-model-b"
         assert all(checks.values()), checks
         (BASE / "dist/catalog-reload-verification.json").write_text(json.dumps(checks,indent=2)+"\n")
         print(json.dumps(checks))

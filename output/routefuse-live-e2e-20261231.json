@@ -48,7 +48,7 @@
     "persistent_plan": {
       "passed": true,
       "receipt": "output/routefuse-persistent-plan-live-20261231.json",
-      "model": "gpt-6.3-astra",
+      "model": "<redacted-model>",
       "planOnlyIsolation": true,
       "nativeConfigUnchanged": true
     },
@@ -92,7 +92,7 @@
     "codex_multimodal": {
       "passed": true,
       "receipt": "output/routefuse-codex-multimodal-live-20261231.json",
-      "model": "gpt-6.3-astra"
+      "model": "<redacted-model>"
     },
     "gemini_auth_boundary": {
       "passed": true,

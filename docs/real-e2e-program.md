@@ -6,7 +6,7 @@ Date: 2026-12-31
 
 Bring RouteFuse to a measured beta acceptance state through repeated real user-path tests. The acceptance target is a clean local control plane for Codex, Antigravity CLI and Gemini CLI on macOS. Every claim must be reconstructed from a receipt, a versioned environment, and an observed result.
 
-This program has one product scope. Agent Habitat and other products are not part of the RouteFuse acceptance gate. The durable case board is [docs/convergence-ledger.md](convergence-ledger.md).
+This program has one product scope: RouteFuse. Unrelated products are not part of the RouteFuse acceptance gate. The durable case board is [docs/convergence-ledger.md](convergence-ledger.md).
 
 ## Three-dimensional review rule
 
@@ -150,7 +150,7 @@ Do not mark RouteFuse fully accepted when any of these remain unresolved.
 ## Current baseline
 
 - Unit tests: 42/42
-- Source audit: 133 indexed files
+- Source audit: 135 audited worktree source files (`python3 scripts/audit_source.py --worktree`)
 - Real Codex completion: passed
 - Real Antigravity CLI 1.6.6 completion: passed
 - Real Gemini native authentication boundary: recorded

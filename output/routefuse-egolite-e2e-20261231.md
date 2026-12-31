@@ -8,14 +8,14 @@ Ego Lite task space `routefuse-egolite-audit` opened the public GitHub repositor
 
 ### GitHub repository
 
-- URL: `https://github.com/yyfmi-dot/route-fuse`
-- Page title: `yyfmi-dot/route-fuse: RouteFuse: local AI CLI router and automatic provider failover for Codex, Gemini CLI, and Antigravity on macOS.`
+- URL: `https://github.com/FREGOLA-REX/route-fuse`
+- Page title: `FREGOLA-REX/route-fuse: RouteFuse: local AI CLI router and automatic provider failover for Codex, Gemini CLI, and Antigravity on macOS.`
 - Observed: Public repository, 5 stars, main branch, latest commit `263bd97`, README, topics, release and Pages links.
 - Screenshot: `routefuse-egolite-github-20261231.png`
 
 ### Product Pages
 
-- URL: `https://yyfmi-dot.github.io/route-fuse/`
+- URL: `https://fregola-rex.github.io/route-fuse/`
 - Page title: `RouteFuse | Local AI CLI router and automatic failover for macOS`
 - Observed: product headline, Codex Plan failover, native authentication ownership, cross-CLI event boundary, one-shot failover boundary, recovery statement and links to source, releases and architecture story.
 - Screenshot: `routefuse-egolite-pages-20261231.png`

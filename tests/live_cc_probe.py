@@ -21,7 +21,7 @@ from smoke_support import router_binary
 if os.environ.get("CODEX_ROUTER_LIVE_PROBE") != "1":
     raise SystemExit("Opt in with CODEX_ROUTER_LIVE_PROBE=1; uses two short inference requests.")
 
-model = os.environ.get("CODEX_ROUTER_TEST_MODEL", "gpt-6.2-sol")
+model = os.environ.get("CODEX_ROUTER_TEST_MODEL", "")
 
 with tempfile.TemporaryDirectory(prefix="cc-linked-live-") as temporary:
     root = Path(temporary)
@@ -41,8 +41,11 @@ with tempfile.TemporaryDirectory(prefix="cc-linked-live-") as temporary:
         process_pid = read(store.data / "development-process.json")["pid"]
         for _ in range(200):
             status = cc_switch.source_status(store)
+            available_now = catalog.model_ids(store)
+            if not model and available_now:
+                model = available_now[0]
             if (any(x.get("leased") for x in status.get("accounts", [])) and status.get("keys")
-                    and all(x.get("leased") for x in status["keys"]) and model in catalog.model_ids(store)):
+                    and all(x.get("leased") for x in status["keys"]) and model and model in available_now):
                 break
             time.sleep(.2)
         else:
@@ -128,7 +131,7 @@ with tempfile.TemporaryDirectory(prefix="cc-linked-live-") as temporary:
                           api_stderr_bytes=second["stderr_bytes"])
         report["user_model_config_unchanged"] = hashlib.sha256((native_home / "config.toml").read_bytes()).hexdigest() == before
         report["method"] = "CC Switch bridge leases; Plan-only first request; explicit API-only same-thread continuation; not real quota exhaustion"
-        report_file = "live-cc-verification-6.2.json" if model == "gpt-6.2-sol" else "live-cc-verification.json"
+        report_file = "live-cc-verification.json"
         (BASE / "dist" / report_file).write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report))
         assert first["complete"] and report["plan_only_isolation_enforced"] and report.get("api_inference_completed") and report.get("same_thread_context_retained") and report["user_model_config_unchanged"], "Canary did not pass; see redacted verification report."

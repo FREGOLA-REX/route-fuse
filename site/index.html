@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RouteFuse | Local AI CLI router and automatic failover for macOS</title>
   <meta name="description" content="RouteFuse is a local AI CLI router with automatic provider failover for Codex, Gemini CLI and Antigravity CLI on Apple Silicon macOS.">
-  <link rel="canonical" href="https://yyfmi-dot.github.io/route-fuse/">
+  <link rel="canonical" href="https://fregola-rex.github.io/route-fuse/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="RouteFuse · Local AI CLI router">
-  <meta property="og:description" content="Local AI CLI routing and automatic provider failover for Codex, Gemini CLI and Antigravity on macOS.">
-  <meta property="og:url" content="https://yyfmi-dot.github.io/route-fuse/">
-  <meta property="og:image" content="https://yyfmi-dot.github.io/route-fuse/hero.svg">
+  <meta property="og:description" content="Local AI CLI routing, safe pre-output failover, and no-replay protection for Codex, Gemini CLI and Antigravity on macOS.">
+  <meta property="og:url" content="https://fregola-rex.github.io/route-fuse/">
+  <meta property="og:image" content="https://fregola-rex.github.io/route-fuse/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RouteFuse · Local AI CLI router">
+  <meta name="twitter:description" content="Subscription-first routing, SSE bootstrap failover, and partial_output_no_retry safety for macOS AI CLIs.">
+  <meta name="twitter:image" content="https://fregola-rex.github.io/route-fuse/og-image.png">
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
@@ -21,7 +27,7 @@
     "operatingSystem":"macOS",
     "description":"Local AI CLI routing for Codex, Gemini CLI and Antigravity with CC Switch subscription-first routing, automatic provider failover, API standby and recovery on Apple Silicon macOS.",
     "license":"https://opensource.org/licenses/MIT",
-    "codeRepository":"https://github.com/yyfmi-dot/route-fuse"
+    "codeRepository":"https://github.com/FREGOLA-REX/route-fuse"
   }
   </script>
   <style>
@@ -30,26 +36,26 @@
     main{max-width:1020px;margin:auto;padding:72px 24px 90px}.eyebrow{color:#7ee787;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
     h1{font-size:clamp(42px,7vw,78px);line-height:1.04;max-width:820px;margin:16px 0}.lead{font-size:22px;color:#b7c5d6;max-width:760px}
     .actions{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}.button{background:#2f81f7;color:white;padding:11px 17px;border-radius:9px;text-decoration:none;font-weight:700}.button.alt{background:#21262d;border:1px solid #30363d}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:45px}.card{background:#161b22;border:1px solid #30363d;border-radius:15px;padding:22px}.card h2{margin-top:0;color:#9ecbff}.muted{color:#9da7b3}.small{font-size:14px;color:#9da7b3;margin-top:42px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:45px}.card{background:#161b22;border:1px solid #30363d;border-radius:15px;padding:22px}.card h2{margin-top:0;color:#9ecbff}.muted{color:#9da7b3}.small{font-size:14px;color:#9da7b3;margin-top:42px}
   </style>
 </head>
 <body>
 <main>
-  <div class="eyebrow">Open source · beta6 · macOS · Apple Silicon</div>
+  <div class="eyebrow">Open source · beta7 · macOS · Apple Silicon</div>
   <h1>RouteFuse for uninterrupted AI CLI work.</h1>
   <p class="lead">RouteFuse connects Codex, Gemini CLI and Antigravity through one local control plane. RouteFuse keeps CC Switch managed accounts and official OpenAI API standby in one recovery-aware path while every CLI keeps its native authentication.</p>
-  <div class="actions"><a class="button" href="https://github.com/yyfmi-dot/route-fuse">View source</a><a class="button alt" href="https://github.com/yyfmi-dot/route-fuse/releases/latest">Download releases</a><a class="button alt" href="why-route-fuse.html">Read the architecture story</a></div>
+  <div class="actions"><a class="button" href="https://github.com/FREGOLA-REX/route-fuse">View source</a><a class="button alt" href="https://github.com/FREGOLA-REX/route-fuse/releases/latest">Download releases</a><a class="button alt" href="why-route-fuse.html">Read the architecture story</a></div>
   <section class="grid">
-    <article class="card"><h2>Codex Plan failover</h2><p>Eligible Plan credentials are preferred before the configured API standby route.</p></article>
-    <article class="card"><h2>Model stays yours</h2><p>The router keeps the requested Codex model and preserves the local model catalog.</p></article>
+    <article class="card"><h2>Codex Plan failover</h2><p>Eligible Plan credentials are preferred before configured API standby, rotating across HTTP 401/429 and buffered SSE quota errors.</p></article>
+    <article class="card"><h2>No-replay protection</h2><p>Once text or a tool event is emitted, failed attempts stop with <code>partial_output_no_retry</code> instead of duplicating side effects.</p></article>
     <article class="card"><h2>Local ownership</h2><p>CC Switch owns sign-ins and refresh credentials. The router receives short-lived access projections.</p></article>
     <article class="card"><h2>Cross-CLI events</h2><p>Normalize native headless stream events from Codex, Gemini CLI and Antigravity with client-specific receipts.</p></article>
     <article class="card"><h2>One-shot cross-CLI failover</h2><p>Try Codex, Antigravity CLI and Gemini CLI in one in-memory request, retaining failure receipts without editing native configuration.</p></article>
-    <article class="card"><h2>Recovery built in</h2><p>Restore the original connection and history grouping while preserving later settings and messages.</p></article>
+    <article class="card"><h2>Bilingual UI &amp; recovery</h2><p>Switch between English and Simplified Chinese locally, and restore the original config and history grouping anytime.</p></article>
   </section>
   <section class="card" style="margin-top:16px"><h2>Current support</h2><p>Codex has the complete routing, persistence and recovery path. Antigravity CLI and Gemini CLI have native discovery, stream execution and one-shot in-memory failover adapters. Native login, project access and tool permissions remain owned by each CLI, and persistent native route writes require their own write and restore receipts.</p></section>
   <section class="card" style="margin-top:16px"><h2>Measured architecture</h2><p>Read <a href="why-route-fuse.html">Why RouteFuse exists</a> for the persistent compatibility boundary, receipt-based failover, and the capabilities that remain intentionally open.</p></section>
-  <p class="small">RouteFuse is the product name, an independent community project. It is not affiliated with OpenAI, Google or CC Switch maintainers.</p>
+  <p class="small">RouteFuse is an independent community project. It is not affiliated with OpenAI, Google or CC Switch maintainers.</p>
 </main>
 </body>
 </html>

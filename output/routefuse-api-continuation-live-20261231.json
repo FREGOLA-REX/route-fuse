@@ -1,6 +1,6 @@
 {
   "plan_inference_completed": true,
-  "selected_model": "gpt-6.2-sol",
+  "selected_model": "<redacted-model>",
   "multiple_client_model_choices": true,
   "native_login_present_with_local_bearer": true,
   "plan_only_isolation_enforced": true,

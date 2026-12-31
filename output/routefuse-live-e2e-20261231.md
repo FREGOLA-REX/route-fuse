@@ -15,7 +15,7 @@
 - Gemini native request reached the CLI and recorded the native `auth` boundary
 - Gemini → Antigravity automatic fallback completed and preserved the Gemini failure receipt
 - Three real cross-CLI soak iterations passed
-- Real persistent Plan canary completed on `gpt-6.3-astra` with API fallback removed
+- Real persistent Plan canary completed on `<redacted-model>` with API fallback removed
 - Service, scheduler, CC Switch and installer smoke passed
 - Ego Lite real settings-page flow loaded the active linked state and refreshed the model catalog. Screenshot: `output/routefuse-egolite-local-settings-20261231.png`
 

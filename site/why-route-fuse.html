@@ -5,13 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why RouteFuse exists | Local AI CLI routing and automatic failover</title>
   <meta name="description" content="The architecture and measured boundaries behind RouteFuse, a local macOS control plane for Codex, Gemini CLI and Antigravity.">
-  <link rel="canonical" href="https://yyfmi-dot.github.io/route-fuse/why-route-fuse.html">
+  <link rel="canonical" href="https://fregola-rex.github.io/route-fuse/why-route-fuse.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Why RouteFuse exists">
   <meta property="og:description" content="How RouteFuse preserves native CLI ownership while adding local routing and measured cross-CLI failover.">
-  <meta property="og:url" content="https://yyfmi-dot.github.io/route-fuse/why-route-fuse.html">
+  <meta property="og:url" content="https://fregola-rex.github.io/route-fuse/why-route-fuse.html">
+  <meta property="og:image" content="https://fregola-rex.github.io/route-fuse/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why RouteFuse exists">
+  <meta name="twitter:description" content="The architecture, SSE bootstrap failover, and measured boundaries behind RouteFuse.">
+  <meta name="twitter:image" content="https://fregola-rex.github.io/route-fuse/og-image.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Article","headline":"Why RouteFuse exists","description":"The architecture and measured boundaries behind RouteFuse.","author":{"@type":"Person","name":"yyfmi-dot"},"publisher":{"@type":"Organization","name":"yyfmi-dot"},"mainEntityOfPage":"https://yyfmi-dot.github.io/route-fuse/why-route-fuse.html","isPartOf":{"@type":"SoftwareApplication","name":"RouteFuse"}}
+  {"@context":"https://schema.org","@type":"Article","headline":"Why RouteFuse exists","description":"The architecture and measured boundaries behind RouteFuse.","author":{"@type":"Person","name":"FREGOLA-REX"},"publisher":{"@type":"Organization","name":"FREGOLA-REX"},"mainEntityOfPage":"https://fregola-rex.github.io/route-fuse/why-route-fuse.html","isPartOf":{"@type":"SoftwareApplication","name":"RouteFuse"}}
   </script>
   <style>
     :root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#0d1117;color:#f0f6fc}
@@ -28,11 +35,11 @@
   <h2>The persistent boundary</h2>
   <p>A client may expose a developer-facing <code>persistent</code> mode while its upstream request schema accepts a different value. RouteFuse keeps the developer instruction and sends the accepted wire value at the request boundary. For the current Codex path, <code>persistent</code> is represented as <code>reasoning.effort=disabled</code> and the persistent instruction is retained. This is a compatibility boundary, not a claim that every upstream implements persistent semantics natively.</p>
   <h2>Failover with receipts</h2>
-  <p>Each attempted adapter emits a versioned <code>router.cli.event.v1</code> lifecycle. A failed attempt is retained as a redacted receipt, and the next adapter is tried only within the request's in-memory policy. Native route writes and restore stay disabled for clients without client-specific write and restore evidence.</p>
-  <div class="card"><strong>What beta6 actually proves</strong><ul><li>Real Codex Plan requests and persistent compatibility checks</li><li>Real Antigravity CLI 1.6.6 stream execution</li><li>Gemini CLI discovery and authentication-boundary handling</li><li>Cross-CLI automatic failover with redacted failure receipts</li><li>Local macOS acceptance evidence and reproducible release assets</li></ul></div>
+  <p>Each attempted adapter emits a versioned <code>router.cli.event.v1</code> lifecycle. A failed attempt is retained as a redacted receipt, and the next adapter is tried only within the request's in-memory policy and before any output or tool event is emitted. Partial output stops immediately with <code>partial_output_no_retry</code>. Native route writes and restore stay disabled for clients without client-specific write and restore evidence.</p>
+  <div class="card"><strong>What beta7 verifies</strong><ul><li>Real Codex Plan requests, persistent compatibility, and buffered HTTP 200 SSE quota rotation (<code>CLIProxyAPI 8.1.43</code>, 4-key loopback <code>RETRY_OK</code> + live rotation)</li><li>Strict <code>partial_output_no_retry</code> halting once text or a tool event starts</li><li>Real Antigravity CLI 1.6.6 stream execution and Gemini CLI native auth-boundary remediation</li><li>Bilingual EN / 简体中文 local settings UI, <code>42/42</code> unit tests, and <code>135</code>-file zero-leak source audit</li></ul></div>
   <h2>What remains open</h2>
-  <p>Natural quota exhaustion and recovery need a usable external account combination. Gemini personal authentication remains owned by Gemini CLI. Native route writes, notarized distribution and search ranking require their own external evidence. We publish those boundaries so a release can be evaluated from receipts instead of marketing claims.</p>
-  <p><a href="index.html">Back to the product page</a> · <a href="https://github.com/yyfmi-dot/route-fuse">Source and verification</a></p>
+  <p>Natural quota exhaustion and recovery need a usable external account combination. Standalone Gemini personal OAuth was deprecated upstream; use Antigravity CLI (<code>agy</code>), <code>GEMINI_API_KEY</code>, or a Google Cloud/Enterprise project. Native route writes, notarized distribution and search ranking require their own external evidence. See the full <a href="https://github.com/FREGOLA-REX/route-fuse/blob/main/docs/convergence-ledger.md">convergence ledger</a>, <a href="https://github.com/FREGOLA-REX/route-fuse/blob/main/docs/verification.md">verification receipts</a>, and <a href="https://github.com/FREGOLA-REX/route-fuse/blob/main/docs/use-cases.md#boundaries">ToS &amp; usage boundaries</a>.</p>
+  <p><a href="index.html">Back to the product page</a> · <a href="https://github.com/FREGOLA-REX/route-fuse">Source and verification</a></p>
   <p class="small">RouteFuse is an independent community project and is not affiliated with OpenAI, Google or CC Switch maintainers.</p>
 </main></body>
 </html>
