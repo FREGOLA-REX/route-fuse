@@ -1,0 +1,10 @@
+{
+  "case_id": "RF-REL-SIGNING-20261231",
+  "evidence_level": "R2",
+  "codesign_valid_identities": 0,
+  "developer_directory": "/Library/Developer/CommandLineTools",
+  "full_xcode_available": false,
+  "notary_credentials_available": false,
+  "result": "blocked_external_signing_prerequisites",
+  "receipt_scope": "tool availability and boolean status only"
+}
