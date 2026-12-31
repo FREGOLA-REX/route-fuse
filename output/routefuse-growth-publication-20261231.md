@@ -8,8 +8,8 @@ Date: 2026-12-31
   - URL: https://github.com/yyfmi-dot/route-fuse/discussions/2
   - Title: `RouteFuse beta6: local Codex failover with real cross-CLI receipts`
   - Published through Ego Lite using the authenticated repository owner session
-  - The post was updated after the source-only audit converged to 132 files
-  - It now includes the real multimodal, bounded retry and refusal-boundary results, with open limits stated explicitly
+  - The post was updated after the source-only audit converged to 132 files and the unit suite reached 42 tests
+  - It now includes the real multimodal, bounded retry, Gemini remediation and refusal-boundary results, with open limits stated explicitly
 
 ## Prepared but blocked by external account state
 
