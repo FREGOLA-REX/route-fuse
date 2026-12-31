@@ -150,7 +150,7 @@ Do not mark RouteFuse fully accepted when any of these remain unresolved.
 ## Current baseline
 
 - Unit tests: 42/42
-- Source audit: 132 indexed files
+- Source audit: 133 indexed files
 - Real Codex completion: passed
 - Real Antigravity CLI 1.6.6 completion: passed
 - Real Gemini native authentication boundary: recorded

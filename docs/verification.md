@@ -39,7 +39,7 @@ The opt-in harness `tests/live_persistent_cc_probe.py` additionally completed on
 
 A separate real Plan-to-API continuation canary returned the upstream error `Quota exceeded` on the API route. That result is recorded as an API quota condition and is not counted as a Router protocol failure. API fallback remains unaccepted until an authorized API organization with available quota completes the same continuation case.
 
-The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The beta6 source test gate has 42 passing Router unit tests and 132 audited source files. The local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, cross-CLI normalization, in-memory cross-CLI failover, and package scan all passed in the final batch.
+The bundled catalog projection adds `disabled` only for models whose client catalog declares persistent mode or persistent instructions. The client catalog is preserved, so the persistent developer instructions remain available to Codex. The beta6 source test gate has 42 passing Router unit tests and 133 audited source files. The local scheduler, catalog reload, service supervisor, CC Switch bridge, persistent boundary, cross-CLI normalization, in-memory cross-CLI failover, and package scan all passed in the final batch.
 
 ## Cross-CLI adapter acceptance — 2026-12-30
 
@@ -49,7 +49,7 @@ The cross-CLI adapter currently accepts discovery, stream observation and one-sh
 
 ## Current beta6 full-chain acceptance — 2026-12-30
 
-The current rename batch passes 42 Router unit tests, a 132-file source audit, a native plugin installer smoke test, a real Codex `cross-auto-run` request, a real Antigravity CLI `cross-run` request, and a real Gemini-to-Antigravity automatic failover request. The Gemini attempt reached the native CLI and returned its current personal-account authentication error. The failover receipt preserved that `auth` failure and selected Antigravity, which returned `OK`. The RouteFuse beta6 package scan, companion build, ad-hoc signature verification, and package SHA-256 manifest also passed.
+The current rename batch passes 42 Router unit tests, a 133-file source audit, a native plugin installer smoke test, a real Codex `cross-auto-run` request, a real Antigravity CLI `cross-run` request, and a real Gemini-to-Antigravity automatic failover request. The Gemini attempt reached the native CLI and returned its current personal-account authentication error. The failover receipt preserved that `auth` failure and selected Antigravity, which returned `OK`. The RouteFuse beta6 package scan, companion build, ad-hoc signature verification, and package SHA-256 manifest also passed.
 
 ## What remains unverified
 

@@ -116,7 +116,7 @@
 
 | 批次 | 当前状态 | 证据 |
 |---|---|---|
-| B0 | 部分通过 | 42/42、132-file source audit、compile and diff checks pass. Current `__pycache__` and `.pytest_cache` artifacts were removed after the batch |
+| B0 | 部分通过 | 42/42、133-file source audit、compile and diff checks pass. Current `__pycache__` and `.pytest_cache` artifacts were removed after the batch |
 | B1 | 部分通过 | 单元测试覆盖 catalog、CC Switch、history、cross-CLI、site。Router Core 的状态机和 receipt 契约仍需扩大覆盖 |
 | B2 | 部分通过 | Codex、Antigravity 真实请求通过。Gemini 原生个人认证失败已记录。Codex warning/error severity and local path redaction are now enforced at the adapter boundary |
 | B3 | 部分通过 | 真实 Codex persistent Plan canary passed with R3 receipt `output/routefuse-persistent-plan-live-20261231.json`. API fallback 和自然恢复未通过验收 |
@@ -172,7 +172,7 @@ remaining limitation
 
 | Entry | Finding | Owner | Structural action | Retest | Result |
 |---|---|---|---|---|---|
-| RC-001 | 旧 E2E 计划混入已删除产品，并且 source audit 仍写 125 个文件 | documentation owner | 收敛为 RouteFuse-only 计划，统一当前计数为 132，删除重复 ledger | `rg`、文档交叉审阅、`git diff --check` | fixed |
+| RC-001 | 旧 E2E 计划混入已删除产品，并且 source audit 仍写 125 个文件 | documentation owner | 收敛为 RouteFuse-only 计划，统一当前计数为 133，删除重复 ledger | `rg`、文档交叉审阅、`git diff --check` | fixed |
 | RC-002 | Codex 原生流将本机配置弃用诊断作为 error 归一化 | cross-CLI adapter owner | 保留 native severity，warning 不再伪装成 request failure | 42/42 unit tests、real `cross_cli_auto`、3 轮 soak | fixed. The environment warning remains visible |
 | RC-003 | 真实 persistent Plan 证据只在 ignored `dist` 中，无法作为稳定记录引用 | evidence owner | 写入脱敏 R3 JSON 和 Markdown receipt | `output/routefuse-persistent-plan-live-20261231.*` | fixed |
 | RC-004 | Gemini completed event 缺少 status 时可能被误判成功 | cross-CLI success owner | require explicit success status or response field | new unit regression plus real cross-CLI batch | fixed |

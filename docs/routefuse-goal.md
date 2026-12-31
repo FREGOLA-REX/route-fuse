@@ -77,7 +77,7 @@ Credentials, raw prompts, raw model responses, private paths, account identifier
 
 - Engineering gate: substantially passed for the current macOS beta path.
 - Unit tests: 42/42.
-- Source-only audit: 132 indexed files.
+- Public tracked-file audit: 133 indexed files.
 - Real Codex, Antigravity, persistent Plan, multimodal, retry-boundary and interruption evidence: recorded.
 - Gemini success provider: blocked by the personal Code Assist deprecation boundary. Cloud or Enterprise environment required.
 - Natural quota reset: open provider-dependent case.
