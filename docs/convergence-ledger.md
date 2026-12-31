@@ -123,7 +123,7 @@
 | B4 | 部分通过 | API-only continuation produced a real upstream quota error, the live pre-exhaustion preflight correctly stopped because the required exhausted/healthy/API combination was unavailable, bounded pre-output retry now rotates safely, and real Codex interruption after output produced `partial_output_no_retry` with no Antigravity retry. Natural depletion, reset and tool interruption remain open |
 | B5 | 部分通过 | Plan/API continuation 和 restore 有证据。跨 CLI 原生写入和 restore 明确关闭 |
 | B6 | 部分通过 | Real Codex quality matrix passed 4/4, including read-only tool events and long input. Cross-CLI multimodal and broader tool quality remain open |
-| B7 | 部分通过 | Ego Lite authenticated settings, refresh, GitHub page and Pages screenshots passed. GitHub Discussion #2 was published with bounded claims. Clean-home install and ad-hoc first-install friction remain open |
+| B7 | 部分通过 | Ego Lite authenticated settings, refresh, GitHub page and Pages screenshots passed. GitHub Discussion #2 was published with bounded claims. Signing boundary is recorded with 0 Developer ID identities. Clean-home install, notarization and ad-hoc first-install friction remain open |
 | B8 | 部分通过 | 已有 malformed、partial-output、timeout、auth 和安全边界测试。需要扩展对抗式批次并形成根因复测 ledger |
 
 ## 6. 单个测试记录格式
