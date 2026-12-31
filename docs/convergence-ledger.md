@@ -120,7 +120,7 @@
 | B1 | 部分通过 | 单元测试覆盖 catalog、CC Switch、history、cross-CLI、site。Router Core 的状态机和 receipt 契约仍需扩大覆盖 |
 | B2 | 部分通过 | Codex、Antigravity 真实请求通过。Gemini 原生个人认证失败已记录。Codex warning/error severity and local path redaction are now enforced at the adapter boundary |
 | B3 | 部分通过 | 真实 Codex persistent Plan canary passed with R3 receipt `output/routefuse-persistent-plan-live-20261231.json`. API fallback 和自然恢复未通过验收 |
-| B4 | 部分通过 | API-only continuation produced a real upstream quota error and the live pre-exhaustion preflight correctly stopped because the required exhausted/healthy/API combination was unavailable. Natural depletion, reset, stream interruption and tool interruption remain open |
+| B4 | 部分通过 | API-only continuation produced a real upstream quota error, the live pre-exhaustion preflight correctly stopped because the required exhausted/healthy/API combination was unavailable, and real Codex interruption after output produced `partial_output_no_retry` with no Antigravity retry. Natural depletion, reset and tool interruption remain open |
 | B5 | 部分通过 | Plan/API continuation 和 restore 有证据。跨 CLI 原生写入和 restore 明确关闭 |
 | B6 | 部分通过 | Real Codex quality matrix passed 4/4, including read-only tool events and long input. Cross-CLI multimodal and broader tool quality remain open |
 | B7 | 部分通过 | Ego Lite authenticated settings, refresh, GitHub page and Pages screenshots passed. GitHub Discussion #2 was published with bounded claims. Clean-home install and ad-hoc first-install friction remain open |

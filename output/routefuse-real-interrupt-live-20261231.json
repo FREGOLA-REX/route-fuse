@@ -1,0 +1,21 @@
+{
+  "case_id": "RF-FAIL-REAL-INTERRUPT-20261231",
+  "evidence_level": "R3",
+  "process_success": true,
+  "failure_reason": "partial_output_no_retry",
+  "attempt_count": 1,
+  "selected_client": null,
+  "next_candidate_started": false,
+  "event_types": [
+    "session_started",
+    "warning",
+    "warning",
+    "warning",
+    "warning",
+    "progress",
+    "text_delta",
+    "attempt_failed",
+    "auto_failed"
+  ],
+  "receipt_scope": "event types and decision summary only; no raw prompt, response, credentials or private paths"
+}
