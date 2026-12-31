@@ -10,4 +10,4 @@
 - Context continuity: not accepted because the API request did not complete
 - Result: blocked by current API quota, not a Router protocol failure
 
-This evidence closes neither API fallback nor natural quota recovery. The current RouteFuse engine configuration has `max-retry-credentials=0`, so it does not silently rotate across API credentials after this upstream quota failure.
+This evidence closes neither API fallback nor natural quota recovery. The current RouteFuse engine uses bounded pre-output retry with `max-retry-credentials=8`. The available API sources still all returned quota failures, so no fallback inference completed.
