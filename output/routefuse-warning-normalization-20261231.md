@@ -31,7 +31,7 @@ python3 tests/smoke_cross_cli_auto.py
 
 Results:
 
-- Unit tests: 41 passed.
+- Unit tests: 42 passed.
 - Real Codex completion: passed.
 - Codex normalized event sequence changed from four `error` events to four `warning` events, followed by progress, text delta and completed.
 - Real Gemini native authentication failure remained an `auth` attempt receipt.

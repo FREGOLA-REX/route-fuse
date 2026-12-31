@@ -405,6 +405,19 @@ def _failure_reason(client_id: str, events: list[dict[str, Any]], returncode: in
     return "process_exit"
 
 
+def _failure_next_action(client_id: str, reason: str) -> str | None:
+    if reason == "auth" and client_id == "gemini-cli":
+        return ("Configure a supported Google Cloud or Enterprise Gemini CLI project using "
+                "GOOGLE_CLOUD_PROJECT or GOOGLE_CLOUD_PROJECT_ID, then complete native login.")
+    if reason == "auth" and client_id == "antigravity-cli":
+        return "Complete native Antigravity CLI login, then rerun a short stream-json request."
+    if reason == "quota":
+        return "Wait for provider recovery or configure another authorized source; no output was replayed."
+    if reason == "timeout":
+        return "Inspect the native CLI process and retry only if no output or tool event was produced."
+    return None
+
+
 def _text_output(value: str | bytes | None) -> str:
     """Normalize subprocess output, including TimeoutExpired's byte fields."""
     if value is None:
@@ -492,6 +505,9 @@ def auto_run(store, prompt: str, clients: Iterable[str] | None = None,
         receipt["reason"] = (_failure_reason(client_id, events, returncode, stderr)
                              if not _attempt_produced_output(client_id, events)
                              else "partial_output_no_retry")
+        next_action = _failure_next_action(client_id, receipt["reason"])
+        if next_action:
+            receipt["nextAction"] = next_action
         attempts.append(receipt)
         print(json.dumps({"schema": "router.cli.event.v1", "client": client_id,
                           "type": "attempt_failed", "autoRunId": run_id,

@@ -15,7 +15,7 @@ Date: 2026-12-31
 
 | Case | Result | Evidence class | Notes |
 |---|---|---|---|
-| `pytest` | PASS, 41 tests | R0 | Includes Codex warning/error normalization regression |
+| `pytest` | PASS, 42 tests | R0 | Includes Codex warning/error normalization regression |
 | `smoke_service.py` | PASS | R1/R2 | HTTP auth, Origin/Host rejection, OAuth handoff, private key handling, restore, LaunchAgent crash recovery and stop |
 | `smoke_scheduler.py` | PASS | R1/R2 | Plan priority, simulated quota transitions, real Codex client continuation. Upstream quota is a local fixture |
 | `smoke_cc_service.py` | PASS | R1 | Access-only lease renewal, refresh-token exclusion, writer ownership, mode changes and deletion cleanup against a loopback CC contract |

@@ -149,7 +149,7 @@ Do not mark RouteFuse fully accepted when any of these remain unresolved.
 
 ## Current baseline
 
-- Unit tests: 41/41
+- Unit tests: 42/42
 - Source audit: 132 indexed files
 - Real Codex completion: passed
 - Real Antigravity CLI 1.6.6 completion: passed

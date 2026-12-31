@@ -16,7 +16,7 @@ sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor"
 from routefuse import cross_cli
 from routefuse.cross_cli import (AdapterRegistry, ReadOnlyCliAdapter, discover_installed,
                            normalize_event, normalize_stream, version_at_least,
-                           _native_auth_snapshot, _attempt_succeeded)
+                           _native_auth_snapshot, _attempt_succeeded, _failure_next_action)
 
 
 class CrossCliTests(unittest.TestCase):
@@ -131,6 +131,11 @@ class CrossCliTests(unittest.TestCase):
         self.assertTrue(_attempt_succeeded("gemini-cli", [
             {"type": "completed", "payload": {"status": "success"}}
         ], 0))
+
+    def test_auth_failure_receipt_has_client_specific_next_action(self):
+        action = _failure_next_action("gemini-cli", "auth")
+        self.assertIn("Google Cloud or Enterprise", action)
+        self.assertIn("GOOGLE_CLOUD_PROJECT", action)
 
     def test_auto_run_preserves_failed_receipt_before_next_client(self):
         fake_candidates = [("codex", Path("/fake/codex")), ("antigravity-cli", Path("/fake/agy"))]

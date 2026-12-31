@@ -11,7 +11,7 @@ Date: 2026-12-30
 
 ## Build and test gate
 
-- 41 Router unit tests passed.
+- 42 Router unit tests passed.
 - 132 indexed source files passed the credential and private-path audit.
 - Native plugin installer smoke passed, including native plugin and skill discovery and writer-lease handling.
 - The no-replay regression proves that a failed attempt which emitted model text stops automatic replay and emits `partial_output_no_retry`.

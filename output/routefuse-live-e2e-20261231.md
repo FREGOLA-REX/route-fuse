@@ -7,7 +7,7 @@
 
 ## Passed
 
-- Unit suite `41/41`
+- Unit suite `42/42`
 - Source audit `132` indexed files with no credential or private-path matches
 - Real Codex `cross-auto-run` completed with `ROUTEFUSE_REAL_E2E_OK`
 - Codex warning items normalized as `warning`, while request failure remains `error`; machine-specific payload paths are redacted at the adapter boundary

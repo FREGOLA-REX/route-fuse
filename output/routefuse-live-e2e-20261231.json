@@ -11,7 +11,7 @@
   },
   "checks": {
     "unit_tests": {
-      "passed": 41,
+      "passed": 42,
       "command": "python3 -m pytest -q"
     },
     "source_audit": {
