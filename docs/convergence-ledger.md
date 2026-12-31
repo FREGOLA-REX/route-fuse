@@ -2,7 +2,7 @@
 
 日期：2026-12-31
 
-这份 ledger 是 RouteFuse 的唯一持续验收计划和证据索引。它把设计正确性、实际使用正确性和结果质量分开记录。任何一项能力只有三项都通过，才可以标记为 accepted。
+持久目标的唯一入口是 [docs/routefuse-goal.md](routefuse-goal.md)。这份 ledger 是 RouteFuse 的唯一持续验收计划和证据索引。它把设计正确性、实际使用正确性和结果质量分开记录。任何一项能力只有三项都通过，才可以标记为 accepted。
 
 ## 1. 持久目标
 
