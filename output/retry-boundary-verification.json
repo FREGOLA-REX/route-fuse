@@ -11,6 +11,17 @@
     "outputHasPartialMarker": false,
     "outputHasStreamError": false
   },
+  "preOutputAuth": {
+    "partial": false,
+    "calls": [
+      "first",
+      "second"
+    ],
+    "status": "ok",
+    "outputHasRetryMarker": true,
+    "outputHasPartialMarker": false,
+    "outputHasStreamError": false
+  },
   "partialOutputDisconnect": {
     "partial": true,
     "calls": [
@@ -23,6 +34,7 @@
   },
   "checks": {
     "pre_output_rotates_once": true,
+    "pre_output_auth_rotates_once": true,
     "partial_output_does_not_replay": true
   },
   "receiptScope": "local upstream fixture, no credentials, prompts or private paths"

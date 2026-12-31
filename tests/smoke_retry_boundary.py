@@ -20,7 +20,7 @@ from smoke_support import router_binary
 MODEL = {'name': 'gpt-6.1-sol', 'alias': 'gpt-6.1-sol', 'thinking': {'levels': ['low']}}
 
 
-def run_case(partial: bool) -> dict[str, object]:
+def run_case(partial: bool, auth: bool = False) -> dict[str, object]:
     calls: list[str] = []
     class Upstream(BaseHTTPRequestHandler):
         def log_message(self, *_):
@@ -30,7 +30,7 @@ def run_case(partial: bool) -> dict[str, object]:
             calls.append(label)
             if label == 'first' and not partial:
                 body = b'{"error":{"type":"usage_limit_reached","message":"quota"}}'
-                self.send_response(429)
+                self.send_response(401 if auth else 429)
                 self.send_header('Content-Type', 'application/json')
             elif label == 'first' and partial:
                 body = (b'data: {"type":"response.created","response":{"id":"r1","status":"in_progress","output":[]}}\n\n'
@@ -114,13 +114,16 @@ def run_case(partial: bool) -> dict[str, object]:
 
 
 pre_output = run_case(False)
+pre_auth = run_case(False, auth=True)
 partial = run_case(True)
 report = {
     'schema': 1,
     'preOutputQuota': pre_output,
+    'preOutputAuth': pre_auth,
     'partialOutputDisconnect': partial,
     'checks': {
         'pre_output_rotates_once': pre_output['calls'] == ['first', 'second'] and pre_output['outputHasRetryMarker'],
+        'pre_output_auth_rotates_once': pre_auth['calls'] == ['first', 'second'] and pre_auth['outputHasRetryMarker'],
         'partial_output_does_not_replay': partial['calls'] == ['first'] and partial['outputHasPartialMarker'],
     },
     'receiptScope': 'local upstream fixture, no credentials, prompts or private paths',

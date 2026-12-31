@@ -7,6 +7,7 @@
 Results
 
 - A first credential returning 429 before any response event rotated once to the second credential and completed
+- A first credential returning 401 before any response event rotated once to the second credential and completed
 - A first credential emitting partial text and then disconnecting was not replayed to the second credential
 - The partial response retained a stream error boundary
 
