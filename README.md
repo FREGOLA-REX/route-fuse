@@ -133,8 +133,8 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR — all changes must
 
 ## Related Local-First Projects
 
-- [**Keelbay**](https://github.com/FREGOLA-REX/keelbay) — Local-first multi-agent coding workbench for Codex, Claude Code, and Antigravity with isolated Git worktrees, exact-byte SHA-256 blind review, and governed SQLite memory (MIT).
-- [**RAQS**](https://github.com/FREGOLA-REX/RAQS) — Local-first quantitative research studio with bitemporal PIT replay, Qlib ↔ Backtrader Cerebro parity (`2.3e-8`), and 9-layer OS sandboxing (Apache-2.0).
+- [**Keelbay**](https://github.com/FREGOLA-REX/keelbay) — Local-first multi-agent coding workbench for Codex, Claude Code, and Antigravity with isolated Git worktrees, exact-byte SHA-256 blind review, and governed SQLite memory (AGPL-3.0).
+- [**RAQS**](https://github.com/FREGOLA-REX/RAQS) — Local-first quantitative research studio with bitemporal PIT replay, Qlib ↔ Backtrader Cerebro parity (`2.3e-8`), and 9-layer OS sandboxing (AGPL-3.0).
 
 ## Documentation
 

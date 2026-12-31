@@ -133,8 +133,8 @@ API 备用通道由 OpenAI 按用量计费；参与 ChatGPT 月度 API Credits �
 
 ## 同系列本地优先开源项目
 
-- [**Keelbay**](https://github.com/FREGOLA-REX/keelbay) —— 本地多编程 Agent 协作工作台：为 Codex、Claude Code 与 Antigravity 提供隔离 Git Worktree、精确字节 SHA-256 独立盲审与受控本地记忆（MIT）。
-- [**RAQS**](https://github.com/FREGOLA-REX/RAQS) —— 本地优先的量化研究工作室：双时态 PIT 逐日因果回放、Qlib ↔ Backtrader Cerebro 复算一致性（`2.3e-8`）与 9 层 OS 沙箱（Apache-2.0）。
+- [**Keelbay**](https://github.com/FREGOLA-REX/keelbay) —— 本地多编程 Agent 协作工作台：为 Codex、Claude Code 与 Antigravity 提供隔离 Git Worktree、精确字节 SHA-256 独立盲审与受控本地记忆（AGPL-3.0）。
+- [**RAQS**](https://github.com/FREGOLA-REX/RAQS) —— 本地优先的量化研究工作室：双时态 PIT 逐日因果回放、Qlib ↔ Backtrader Cerebro 复算一致性（`2.3e-8`）与 9 层 OS 沙箱（AGPL-3.0）。
 
 ## 文档索引
 
