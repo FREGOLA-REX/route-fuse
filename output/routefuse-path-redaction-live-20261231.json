@@ -1,0 +1,11 @@
+{
+  "case_id": "RF-SEC-PATH-004",
+  "evidence_level": "R2",
+  "real_provider": true,
+  "path": "real Antigravity CLI 1.6.6 through RouteFuse cross-run",
+  "marker_observed": true,
+  "contains_home": false,
+  "contains_workspace": false,
+  "contains_private_var": false,
+  "receipt_scope": "boolean checks only; no raw event payload stored"
+}

@@ -1,6 +1,7 @@
 from tempfile import TemporaryDirectory
 import io
 import json
+import tempfile
 import stat
 import subprocess
 import sys
@@ -15,7 +16,7 @@ sys.path[:0] = [str(BASE / "plugin/scripts"), str(BASE / "plugin/scripts/vendor"
 from routefuse import cross_cli
 from routefuse.cross_cli import (AdapterRegistry, ReadOnlyCliAdapter, discover_installed,
                            normalize_event, normalize_stream, version_at_least,
-                           _native_auth_snapshot)
+                           _native_auth_snapshot, _attempt_succeeded)
 
 
 class CrossCliTests(unittest.TestCase):
@@ -101,6 +102,35 @@ class CrossCliTests(unittest.TestCase):
         ]))
         self.assertEqual([event["type"] for event in events],
                          ["session_started", "progress", "text_delta", "completed"])
+
+    def test_codex_warning_items_are_not_reported_as_failures(self):
+        events = list(normalize_stream("codex", [
+            '{"type":"item.completed","item":{"type":"error","severity":"warning","message":"deprecated setting"}}\n',
+            '{"type":"item.completed","item":{"type":"error","severity":"error","message":"request failed"}}\n',
+        ]))
+        self.assertEqual([event["type"] for event in events], ["warning", "error"])
+        self.assertEqual(events[0]["severity"], "warning")
+
+    def test_normalized_events_redact_home_and_temporary_path_prefixes(self):
+        home_path = str(Path.home() / "private" / "workspace")
+        temp_path = str(Path(tempfile.gettempdir()) / "routefuse-secret")
+        event = normalize_event("antigravity-cli", {
+            "event": "init", "cwd": home_path, "temporary": temp_path,
+            "nested": {"path": home_path},
+        })
+        encoded = json.dumps(event)
+        self.assertNotIn(str(Path.home()), encoded)
+        self.assertNotIn(str(Path(tempfile.gettempdir())), encoded)
+        self.assertIn("<home>", encoded)
+        self.assertIn("<tmp>", encoded)
+
+    def test_gemini_missing_completion_status_does_not_succeed(self):
+        self.assertFalse(_attempt_succeeded("gemini-cli", [
+            {"type": "completed", "payload": {}}
+        ], 0))
+        self.assertTrue(_attempt_succeeded("gemini-cli", [
+            {"type": "completed", "payload": {"status": "success"}}
+        ], 0))
 
     def test_auto_run_preserves_failed_receipt_before_next_client(self):
         fake_candidates = [("codex", Path("/fake/codex")), ("antigravity-cli", Path("/fake/agy"))]

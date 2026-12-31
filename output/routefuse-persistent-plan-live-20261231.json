@@ -1,0 +1,10 @@
+{
+  "persistent_plan_inference_completed": true,
+  "selected_model": "gpt-6.3-astra",
+  "plan_only_isolation_enforced": true,
+  "user_model_config_unchanged": true,
+  "method": "real Codex CLI persistent mode through CC Switch Plan lease; no API fallback",
+  "evidence_level": "R3",
+  "case_id": "RF-B3-PERSISTENT-20261231",
+  "receipt_scope": "redacted summary; no credentials, prompts, headers or account identifiers"
+}

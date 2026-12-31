@@ -99,7 +99,7 @@ python3 plugin/scripts/router.py stop
 - [架构设计](docs/architecture.md)：组件职责与本机联动原理
 - [跨 CLI 架构](docs/cross-cli-architecture.md)：适配器边界与 persistent 字段兼容层
 - [AI 操作说明](docs/ai-setup.md)：Agent 发现、配置、验证和恢复客户端的统一步骤
-- [真实 E2E 计划](docs/real-e2e-program.md)：模型、CLI、手机和恢复验收
+- [真实 E2E 计划](docs/real-e2e-program.md)：RouteFuse convergence ledger、真实 CLI/模型 E2E、恢复和发布门槛；[ledger](docs/convergence-ledger.md)
 - [搜索与发现](docs/search-discovery.md)：可测量的公开发布方案
 - [产品页面](site/index.html)：用于第一方托管的静态 SEO 页面
 - [架构故事](site/why-route-fuse.html)：解释 persistent 兼容边界、接续收据和能力边界

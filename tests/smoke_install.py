@@ -67,7 +67,6 @@ with tempfile.TemporaryDirectory(prefix="route-fuse-installer-") as folder:
         process.stdin.flush()
         listing = rpc(1, "plugin/list", {"cwds": [str(work)]})
         details = rpc(4, "plugin/read", {"marketplacePath":str(work / "marketplace/.agents/plugins/marketplace.json"), "pluginName":"route-fuse"})
-        (BASE / "dist/native-plugin-read-debug.json").write_text(json.dumps(details,indent=2))
         skills = rpc(2, "skills/list", {"cwds": [str(work)], "forceReload": True})
         def objects(value):
             if isinstance(value, dict):
@@ -75,8 +74,7 @@ with tempfile.TemporaryDirectory(prefix="route-fuse-installer-") as folder:
                 for child in value.values(): yield from objects(child)
             elif isinstance(value, list):
                 for child in value: yield from objects(child)
-        (BASE / "dist/native-plugin-list-debug.json").write_text(json.dumps(listing,indent=2))
-        (BASE / "dist/native-skills-list-debug.json").write_text(json.dumps(skills,indent=2))
+        report["native_host_plugin_read_returned"] = isinstance(details, dict)
         names = {d.get("name") for d in objects(skills)}
         report["native_host_discovered_setup_skill"] = "route-fuse:setup-router" in names
         report["native_host_discovered_manage_skill"] = "route-fuse:manage-router" in names

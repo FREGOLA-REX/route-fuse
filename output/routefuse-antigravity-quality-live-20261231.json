@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "case": "RF-AGY-QUALITY-MATRIX-20261231",
+  "evidenceLevel": "R3",
+  "client": "Antigravity CLI 1.6.6 through RouteFuse cross-run",
+  "realProvider": true,
+  "cases": [
+    {
+      "caseId": "RF-AGY-PLAIN-001",
+      "processSuccess": true,
+      "completed": true,
+      "markerObserved": true,
+      "responseSha256": "41fbafa7e0789b04320d3ac89f351b3a7381f5e0da1c33949cce0f2e79622175",
+      "responseLength": 23,
+      "eventTypes": [
+        "session_started",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "completed"
+      ],
+      "toolEventCount": 0,
+      "stderrObserved": false
+    },
+    {
+      "caseId": "RF-AGY-TOOL-002",
+      "processSuccess": true,
+      "completed": true,
+      "markerObserved": true,
+      "responseSha256": "7efc92918199dd68dc7d0b123993788bb883527b81af04c477b4c77dda8b610f",
+      "responseLength": 22,
+      "eventTypes": [
+        "session_started",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "progress",
+        "completed"
+      ],
+      "toolEventCount": 0,
+      "stderrObserved": false
+    }
+  ],
+  "passedCases": 2,
+  "totalCases": 2,
+  "receiptScope": "hashes, lengths and event summaries only"
+}

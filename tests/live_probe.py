@@ -40,7 +40,10 @@ with tempfile.TemporaryDirectory(prefix="route-fuse-live-") as temp:
     shutil.copy2(smoke, target)
     target.chmod(0o700)
     target.with_suffix(".sha256").write_text(hashlib.sha256(target.read_bytes()).hexdigest() + "\n")
-    setup(store, str(ch), no_service=True, no_browser=True)
+    # This probe owns an isolated temporary Codex home and must not inherit the
+    # machine's linked CC Switch source. The bridge correctly rejects a linked
+    # route whose Codex directory differs from CC Switch's owner directory.
+    setup(store, str(ch), no_service=True, no_browser=True, source="local")
     try:
         # Access-only temporary fixture: DO NOT copy or rotate native refresh tokens.
         save(store.auths / "live-plan.json", {
@@ -78,11 +81,13 @@ with tempfile.TemporaryDirectory(prefix="route-fuse-live-") as temp:
                 row.get("item", {}).get("text", "") for row in rows
                 if row.get("item", {}).get("type") == "agent_message")
             error_text = proc.stdout + proc.stderr
-            tags = [tag for tag in ["invalid_encrypted_content","usage_limit_reached",
-                                    "insufficient_quota","invalid_api_key","401","429"]
-                    if tag in error_text]
+            lowered = error_text.lower()
+            tags = [tag for tag in ["invalid_encrypted_content", "usage_limit_reached",
+                                    "insufficient_quota", "quota exceeded", "invalid_api_key", "401", "429"]
+                    if tag.lower() in lowered]
             return {"returncode": proc.returncode, "complete": any(r.get("type")=="turn.completed" for r in rows),
                     "message": text, "error_tags": tags,
+                    "event_types": [r.get("type") for r in rows if isinstance(r, dict) and r.get("type")],
                     "thread_id": next((r.get("thread_id") for r in rows if r.get("type")=="thread.started"), None)}
         first = client(["exec","--json","--skip-git-repo-check",
                         "Remember the marker ROUTER_LIVE_5812. Reply exactly OK. Do not use tools."])
@@ -95,6 +100,8 @@ with tempfile.TemporaryDirectory(prefix="route-fuse-live-") as temp:
             report["same_thread_continued_via_api"] = second["complete"]
             report["context_marker_retained"] = "ROUTER_LIVE_5812" in second["message"]
             report["api_error_tags"] = second["error_tags"]
+            report["api_event_types"] = second["event_types"]
+            report["api_returncode"] = second["returncode"]
         else:
             second = client(["exec","--json","--skip-git-repo-check","Reply exactly OK. Do not use tools."])
             report["fresh_api_request_completed"] = second["complete"]

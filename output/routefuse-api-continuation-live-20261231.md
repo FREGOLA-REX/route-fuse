@@ -1,0 +1,11 @@
+# RouteFuse Plan to API continuation live E2E
+
+- Case: `RF-B4-API-CONTINUATION-20261231`
+- Evidence level: R3
+- Plan request: completed through the CC Switch bridge
+- API-only same-thread continuation: failed with the real upstream response `Quota exceeded. Check your plan and billing details.`
+- User native Codex configuration: unchanged
+- Context continuity: not accepted because the API request did not complete
+- Result: blocked by current API quota, not a Router protocol failure
+
+This evidence closes neither API fallback nor natural quota recovery. The current RouteFuse engine configuration has `max-retry-credentials=0`, so it does not silently rotate across API credentials after this upstream quota failure.

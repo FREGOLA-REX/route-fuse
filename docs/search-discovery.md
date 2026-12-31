@@ -50,3 +50,7 @@
 ## 2026-12-30 IndexNow receipt
 
 The deployed key URL returned HTTP 200. A JSON batch containing the Pages root and architecture page was submitted to `https://api.indexnow.org/indexnow` and returned HTTP 202 on 2026-12-30T13:50:05Z. The complete request and response evidence is stored in `output/indexnow-submission-20261230.json`. HTTP 202 means the request was accepted for processing, not that a page has already been indexed.
+
+## 2026-12-31 publication receipt
+
+The first current beta6 Show and tell post was published at [GitHub Discussions #2](https://github.com/yyfmi-dot/route-fuse/discussions/2). Hacker News requires a separate login, Reddit stopped at human verification, and DEV Community requires an explicit GitHub OAuth authorization. No post was sent to those channels without the required account state. The batch receipt is `output/routefuse-growth-publication-20261231.md`.

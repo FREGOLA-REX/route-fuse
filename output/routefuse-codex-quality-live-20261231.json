@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "case": "RF-CODEX-QUALITY-MATRIX-20261231",
+  "evidenceLevel": "R3",
+  "client": "Codex through RouteFuse cross-auto-run",
+  "realProvider": true,
+  "cases": [
+    {
+      "caseId": "RF-CODEX-PLAIN-001",
+      "processSuccess": true,
+      "completed": true,
+      "markerObserved": true,
+      "responseSha256": "8c2aef6180e2a51945ac7cee27ae9c4a40d78ce1850c3aefad39ee24259b8765",
+      "responseLength": 23,
+      "eventTypes": [
+        "session_started",
+        "warning",
+        "warning",
+        "warning",
+        "warning",
+        "progress",
+        "text_delta",
+        "completed",
+        "auto_completed"
+      ],
+      "itemTypes": [
+        "error",
+        "error",
+        "error",
+        "error",
+        "agent_message"
+      ],
+      "warningCount": 4,
+      "stderrObserved": false
+    },
+    {
+      "caseId": "RF-CODEX-BILINGUAL-002",
+      "processSuccess": true,
+      "completed": true,
+      "markerObserved": true,
+      "responseSha256": "6e2994da8bbb5d146d702e6b7c5558d439b9d00c62419657701bed2133defb3c",
+      "responseLength": 118,
+      "eventTypes": [
+        "session_started",
+        "warning",
+        "warning",
+        "warning",
+        "warning",
+        "progress",
+        "text_delta",
+        "completed",
+        "auto_completed"
+      ],
+      "itemTypes": [
+        "error",
+        "error",
+        "error",
+        "error",
+        "agent_message"
+      ],
+      "warningCount": 4,
+      "stderrObserved": false
+    },
+    {
+      "caseId": "RF-CODEX-TOOL-003",
+      "processSuccess": true,
+      "completed": true,
+      "markerObserved": true,
+      "responseSha256": "28c53a72af2ee0cb4b9c80ec130ba8d815f157dd6386a7271a375a38dc4b9570",
+      "responseLength": 38,
+      "eventTypes": [
+        "session_started",
+        "warning",
+        "warning",
+        "warning",
+        "warning",
+        "progress",
+        "text_delta",
+        "client_event",
+        "client_event",
+        "client_event",
+        "client_event",
+        "text_delta",
+        "completed",
+        "auto_completed"
+      ],
+      "itemTypes": [
+        "error",
+        "error",
+        "error",
+        "error",
+        "agent_message",
+        "tool_call",
+        "command_execution",
+        "command_execution",
+        "tool_call",
+        "agent_message"
+      ],
+      "warningCount": 4,
+      "stderrObserved": false
+    },
+    {
+      "caseId": "RF-CODEX-LONG-004",
+      "processSuccess": true,
+      "completed": true,
+      "markerObserved": true,
+      "responseSha256": "c557e3e01874153e0f7c61b0a6da9cd2cc13adcab4c6f055508144372962d4da",
+      "responseLength": 22,
+      "eventTypes": [
+        "session_started",
+        "warning",
+        "warning",
+        "warning",
+        "warning",
+        "progress",
+        "text_delta",
+        "completed",
+        "auto_completed"
+      ],
+      "itemTypes": [
+        "error",
+        "error",
+        "error",
+        "error",
+        "agent_message"
+      ],
+      "warningCount": 4,
+      "stderrObserved": false
+    }
+  ],
+  "passedCases": 4,
+  "totalCases": 4,
+  "receiptScope": "hashes, lengths and event summaries only; no raw prompt, response, credential or private path"
+}

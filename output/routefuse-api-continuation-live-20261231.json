@@ -1,0 +1,31 @@
+{
+  "plan_inference_completed": true,
+  "selected_model": "gpt-6.2-sol",
+  "multiple_client_model_choices": true,
+  "native_login_present_with_local_bearer": true,
+  "plan_only_isolation_enforced": true,
+  "access_projection_has_no_refresh_token": true,
+  "api_inference_completed": false,
+  "same_thread_context_retained": false,
+  "api_returncode": 1,
+  "api_event_types": [
+    "thread.started",
+    "turn.started",
+    "error",
+    "turn.failed"
+  ],
+  "api_error_tags": [
+    "quota exceeded"
+  ],
+  "api_error_messages": [
+    "Quota exceeded. Check your plan and billing details.",
+    "Quota exceeded. Check your plan and billing details."
+  ],
+  "api_stdout_bytes": 281,
+  "api_stderr_bytes": 510,
+  "user_model_config_unchanged": true,
+  "method": "CC Switch bridge leases; Plan-only first request; explicit API-only same-thread continuation; not real quota exhaustion",
+  "case_id": "RF-B4-API-CONTINUATION-20261231",
+  "evidence_level": "R3",
+  "receipt_scope": "redacted; no credentials, raw prompts, headers or account identifiers"
+}

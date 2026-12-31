@@ -13,10 +13,12 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping, Protocol
 import hashlib
 import json
+import os
 import re
 import secrets
 import shutil
 import subprocess
+import tempfile
 
 
 @dataclass(frozen=True)
@@ -179,6 +181,32 @@ def version_at_least(value: str, minimum: tuple[int, int, int]) -> bool:
     return tuple(int(part) for part in match.groups()) >= minimum
 
 
+def _redact_local_paths(value: Any) -> Any:
+    """Remove machine-specific path prefixes before events leave the adapter."""
+    prefixes = [
+        (str(Path.home()), "<home>"),
+        (str(Path.cwd()), "<workspace>"),
+        (str(Path(tempfile.gettempdir())), "<tmp>"),
+        (os.path.realpath(tempfile.gettempdir()), "<tmp>"),
+    ]
+    prefixes = sorted({item for item in prefixes if item[0]}, key=lambda item: len(item[0]), reverse=True)
+
+    def redact_text(text: str) -> str:
+        for prefix, replacement in prefixes:
+            text = text.replace(prefix, replacement)
+        return text
+
+    if isinstance(value, str):
+        return redact_text(value)
+    if isinstance(value, Mapping):
+        return {key: _redact_local_paths(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_redact_local_paths(item) for item in value]
+    if isinstance(value, tuple):
+        return tuple(_redact_local_paths(item) for item in value)
+    return value
+
+
 def discover_installed() -> list[CliDescriptor]:
     """Discover installed clients without opening or copying credential files."""
     descriptors: list[CliDescriptor] = []
@@ -214,6 +242,7 @@ def _descriptor(client_id: str) -> CliDescriptor:
 
 def normalize_event(client_id: str, event: Mapping[str, Any]) -> dict[str, Any]:
     """Map native JSONL events into a small, loss-aware router event schema."""
+    event = _redact_local_paths(event)
     # Gemini/Codex use `type`, while Antigravity stream-json uses `event`.
     # Resolve both at the boundary so downstream routing sees one lifecycle.
     raw_type = str(event.get("type") or event.get("event") or "unknown")
@@ -255,7 +284,12 @@ def normalize_event(client_id: str, event: Mapping[str, Any]) -> dict[str, Any]:
         if raw_type == "item.completed":
             item = event.get("item") if isinstance(event.get("item"), Mapping) else {}
             normalized_type = "text_delta" if item.get("type") == "agent_message" else (
-                "error" if item.get("type") == "error" else "client_event")
+                ("warning" if str(item.get("severity", "")).lower() == "warning" else "error")
+                if item.get("type") == "error" else "client_event")
+            if item.get("type") == "error":
+                return {"schema": "router.cli.event.v1", "client": client_id,
+                        "type": normalized_type, "rawType": raw_type,
+                        "payload": dict(event), "severity": item.get("severity", "error")}
         return {"schema": "router.cli.event.v1", "client": client_id,
                 "type": normalized_type, "rawType": raw_type, "payload": dict(event)}
     return {"schema": "router.cli.event.v1", "client": client_id,
@@ -351,7 +385,8 @@ def _attempt_succeeded(client_id: str, events: list[dict[str, Any]], returncode:
             return str((result or {}).get("status", "")).upper() == "SUCCESS"
         if client_id == "gemini-cli":
             status = str(payload.get("status", "")) if isinstance(payload, Mapping) else ""
-            return status.lower() in ("success", "completed", "complete", "ok", "")
+            return status.lower() in ("success", "completed", "complete", "ok") or bool(
+                isinstance(payload, Mapping) and payload.get("response"))
         return True
     return False
 

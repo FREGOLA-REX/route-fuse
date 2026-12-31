@@ -99,7 +99,7 @@ Standalone credential management is available through `setup --source local`. Se
 - [Architecture](docs/architecture.md) — component responsibilities and local integration
 - [Cross-CLI architecture](docs/cross-cli-architecture.md) — adapter boundaries and persistent-field compatibility
 - [AI setup guide](docs/ai-setup.md) — one command sequence for an Agent to discover, configure, verify and restore clients
-- [Real E2E program](docs/real-e2e-program.md) — staged model, CLI, mobile, and recovery acceptance
+- [Real E2E program](docs/real-e2e-program.md) — RouteFuse convergence ledger, real CLI/model E2E, recovery and release gates; [ledger](docs/convergence-ledger.md)
 - [Search and discovery](docs/search-discovery.md) — measured public-release visibility plan
 - [Product site](site/index.html) — static SEO landing page for first-party hosting
 - [Why RouteFuse exists](site/why-route-fuse.html) — architecture story and measured capability boundaries

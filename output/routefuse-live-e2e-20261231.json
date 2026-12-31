@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "caseId": "RF-R3-LIVE-E2E-20261231",
+  "recordedAt": "2026-12-31T01:20:43.796623+00:00",
+  "environment": {
+    "platform": "macOS Apple Silicon",
+    "routefuse": "0.3.0-beta.6",
+    "codex": "0.180.0-alpha.5.1",
+    "antigravity": "1.6.6",
+    "gemini": "0.74.1"
+  },
+  "checks": {
+    "unit_tests": {
+      "passed": 41,
+      "command": "python3 -m pytest -q"
+    },
+    "source_audit": {
+      "passed": true,
+      "indexedFiles": 133
+    },
+    "codex_real_cross_auto": {
+      "passed": true,
+      "selected": "codex",
+      "responseMarker": "ROUTEFUSE_REAL_E2E_OK",
+      "warningsNormalized": "warning",
+      "pathRedaction": "adapter boundary"
+    },
+    "antigravity_real_stream": {
+      "passed": true,
+      "selected": "antigravity-cli",
+      "expectedResponse": true
+    },
+    "gemini_native_boundary": {
+      "passed": true,
+      "nativeExit": 1,
+      "boundary": "auth",
+      "missingStatusGuard": "passed by unit regression"
+    },
+    "gemini_to_antigravity_failover": {
+      "passed": true,
+      "failureReason": "auth",
+      "fallback": "antigravity-cli"
+    },
+    "cross_cli_soak": {
+      "passed": true,
+      "iterations": 3
+    },
+    "persistent_plan": {
+      "passed": true,
+      "receipt": "output/routefuse-persistent-plan-live-20261231.json",
+      "model": "gpt-6.3-astra",
+      "planOnlyIsolation": true,
+      "nativeConfigUnchanged": true
+    },
+    "service_smoke": {
+      "passed": true
+    },
+    "scheduler_smoke": {
+      "passed": true,
+      "quotaSource": "local simulated responses"
+    },
+    "cc_switch_smoke": {
+      "passed": true
+    },
+    "installer_smoke": {
+      "passed": true
+    },
+    "egolite_settings_ui": {
+      "passed": true,
+      "status": "active",
+      "ccSwitch": "connected",
+      "model": "gpt-6.1-terra",
+      "modelRefresh": "passed",
+      "screenshot": "output/routefuse-egolite-local-settings-20261231.png"
+    },
+    "codex_quality_matrix": {
+      "passed": true,
+      "cases": 4,
+      "receipt": "output/routefuse-codex-quality-live-20261231.json"
+    },
+    "antigravity_quality_matrix": {
+      "passed": true,
+      "cases": 2,
+      "receipt": "output/routefuse-antigravity-quality-live-20261231.json"
+    }
+  },
+  "openFindings": [
+    {
+      "id": "RF-ENV-API-QUOTA-001",
+      "status": "blocked-by-environment",
+      "finding": "Real Plan request completed, but same-thread Plan-to-API continuation returned provider quota exceeded. The receipt contains no raw credentials or prompts.",
+      "evidence": "output/routefuse-api-continuation-live-20261231.json"
+    },
+    {
+      "id": "RF-ENV-EXHAUSTION-002",
+      "status": "blocked-by-environment",
+      "finding": "Natural exhausted-Plan failover probe stopped because no genuine exhausted Plan + healthy Plan + authorized API combination was available at test time.",
+      "evidence": "output/routefuse-live-failover-preflight-20261231.json"
+    },
+    {
+      "id": "RF-CAP-CLI-WRITE-003",
+      "status": "designed-boundary",
+      "finding": "Antigravity and Gemini route write/restore remain refused until client receipts pass."
+    },
+    {
+      "id": "RF-SEC-PATH-004",
+      "status": "fixed",
+      "finding": "Normalized cross-CLI payloads redact home, workspace and temporary path prefixes before emission."
+    },
+    {
+      "id": "RF-CLI-STATUS-005",
+      "status": "fixed",
+      "finding": "Gemini completed events require an explicit success status or response field."
+    }
+  ],
+  "residualProcesses": "No temporary probe process remained. Existing user RouteFuse service and engine remain running."
+}

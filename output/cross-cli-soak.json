@@ -3,7 +3,7 @@
     {
       "iteration": 1,
       "returncode": 0,
-      "durationSeconds": 18.764,
+      "durationSeconds": 19.913,
       "receipt": {
         "codex": {
           "checks": {
@@ -13,10 +13,10 @@
           },
           "eventTypes": [
             "session_started",
-            "error",
-            "error",
-            "error",
-            "error",
+            "warning",
+            "warning",
+            "warning",
+            "warning",
             "progress",
             "text_delta",
             "completed",
@@ -29,16 +29,16 @@
               "returnCode": 0,
               "eventTypes": [
                 "session_started",
-                "error",
-                "error",
-                "error",
-                "error",
+                "warning",
+                "warning",
+                "warning",
+                "warning",
                 "progress",
                 "text_delta",
                 "completed"
               ],
-              "stdoutBytes": 1588,
-              "stderrSha256": "61c20d964f2f4509d7be2efcfd47ac15d59a723d1c7c4cc0e5b2af7184c7f683",
+              "stdoutBytes": 1587,
+              "stderrSha256": "676753783cd408f7633c837e282d2ca6db847c9c1abe11f177bf3faf8c37ab9a",
               "status": "success",
               "executableName": "codex"
             }
@@ -83,7 +83,7 @@
                 "progress",
                 "completed"
               ],
-              "stdoutBytes": 2262,
+              "stdoutBytes": 2272,
               "status": "success",
               "executableName": "agy"
             }
@@ -95,7 +95,7 @@
     {
       "iteration": 2,
       "returncode": 0,
-      "durationSeconds": 19.433,
+      "durationSeconds": 19.114,
       "receipt": {
         "codex": {
           "checks": {
@@ -105,10 +105,10 @@
           },
           "eventTypes": [
             "session_started",
-            "error",
-            "error",
-            "error",
-            "error",
+            "warning",
+            "warning",
+            "warning",
+            "warning",
             "progress",
             "text_delta",
             "completed",
@@ -121,16 +121,16 @@
               "returnCode": 0,
               "eventTypes": [
                 "session_started",
-                "error",
-                "error",
-                "error",
-                "error",
+                "warning",
+                "warning",
+                "warning",
+                "warning",
                 "progress",
                 "text_delta",
                 "completed"
               ],
-              "stdoutBytes": 1584,
-              "stderrSha256": "a3a4b329c5aa6b265b242301dff1dd91ffe83fd1c62af1a2ebe99b8701aee116",
+              "stdoutBytes": 1587,
+              "stderrSha256": "3d6a627f6b44a9475149f00770eb9578c17d0f83076442619f84b1b752f4eedc",
               "status": "success",
               "executableName": "codex"
             }
@@ -187,7 +187,7 @@
     {
       "iteration": 3,
       "returncode": 0,
-      "durationSeconds": 20.44,
+      "durationSeconds": 20.245,
       "receipt": {
         "codex": {
           "checks": {
@@ -197,10 +197,10 @@
           },
           "eventTypes": [
             "session_started",
-            "error",
-            "error",
-            "error",
-            "error",
+            "warning",
+            "warning",
+            "warning",
+            "warning",
             "progress",
             "text_delta",
             "completed",
@@ -213,16 +213,16 @@
               "returnCode": 0,
               "eventTypes": [
                 "session_started",
-                "error",
-                "error",
-                "error",
-                "error",
+                "warning",
+                "warning",
+                "warning",
+                "warning",
                 "progress",
                 "text_delta",
                 "completed"
               ],
-              "stdoutBytes": 1588,
-              "stderrSha256": "a75b9020a479e5fc85dc31a81580430221deee2851dac9427851b4408cdac8e9",
+              "stdoutBytes": 1584,
+              "stderrSha256": "d03bb66520af5abe77ce13051d73237dbf7e369666a18bcaf001ffc3ee259bae",
               "status": "success",
               "executableName": "codex"
             }

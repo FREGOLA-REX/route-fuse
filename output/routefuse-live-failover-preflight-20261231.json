@@ -1,0 +1,10 @@
+{
+  "case_id": "RF-B4-PREEXHAUSTION-PREFLIGHT-20261231",
+  "evidence_level": "R2",
+  "result": "blocked_external_precondition",
+  "precondition": "genuinely exhausted Plan + available Plan + authorized official API source",
+  "observed": "required combination was not present in the current CC Switch environment",
+  "real_provider_attempted": false,
+  "claims_closed": [],
+  "receipt_scope": "no credentials, account identifiers, tokens or raw headers"
+}

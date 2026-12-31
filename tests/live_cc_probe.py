@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -82,7 +83,26 @@ with tempfile.TemporaryDirectory(prefix="cc-linked-live-") as temporary:
                     rows.append(json.loads(line))
                 except ValueError:
                     pass
+            error_text = (result.stdout + result.stderr).lower()
+            error_tags = [tag for tag in ("usage_limit_reached", "insufficient_quota", "quota exceeded", "invalid_api_key", "401", "429", "invalid_encrypted_content")
+                          if tag.lower() in error_text]
+            error_messages = []
+            for row in rows:
+                if row.get("type") not in ("error", "turn.failed"):
+                    continue
+                message = row.get("message") or (row.get("error") or {}).get("message")
+                if isinstance(message, str):
+                    message = re.sub(r"/Users/[^\s]+", "<path>", message)
+                    message = re.sub(r"https?://[^\s]+", "<url>", message)
+                    message = re.sub(r"[A-Za-z0-9_\-]{40,}", "<token>", message)
+                    error_messages.append(" ".join(message.split())[:240])
             return {"complete": result.returncode == 0 and any(x.get("type") == "turn.completed" for x in rows),
+                "returncode": result.returncode,
+                "event_types": [x.get("type") for x in rows if isinstance(x, dict) and x.get("type")],
+                "error_tags": error_tags,
+                "error_messages": error_messages,
+                "stdout_bytes": len(result.stdout.encode()),
+                "stderr_bytes": len(result.stderr.encode()),
                 "thread": next((x.get("thread_id") for x in rows if x.get("type") == "thread.started"), None),
                 "message": "\n".join(x.get("item", {}).get("text", "") for x in rows if x.get("item", {}).get("type") == "agent_message")}
         first = client(["exec", "--json", "--skip-git-repo-check",
@@ -99,7 +119,13 @@ with tempfile.TemporaryDirectory(prefix="cc-linked-live-") as temporary:
             second = client(["exec", "resume", first["thread"], "--json", "--skip-git-repo-check",
                              "Repeat the marker I gave you, and nothing else. Do not use tools."])
             report.update(api_inference_completed=second["complete"],
-                          same_thread_context_retained="CC_LINKED_CONTEXT_24971" in second["message"])
+                          same_thread_context_retained="CC_LINKED_CONTEXT_24971" in second["message"],
+                          api_returncode=second["returncode"],
+                          api_event_types=second["event_types"],
+                          api_error_tags=second["error_tags"],
+                          api_error_messages=second["error_messages"],
+                          api_stdout_bytes=second["stdout_bytes"],
+                          api_stderr_bytes=second["stderr_bytes"])
         report["user_model_config_unchanged"] = hashlib.sha256((native_home / "config.toml").read_bytes()).hexdigest() == before
         report["method"] = "CC Switch bridge leases; Plan-only first request; explicit API-only same-thread continuation; not real quota exhaustion"
         report_file = "live-cc-verification-6.2.json" if model == "gpt-6.2-sol" else "live-cc-verification.json"
